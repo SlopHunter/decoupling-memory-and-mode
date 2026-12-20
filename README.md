@@ -1,9 +1,7 @@
 # Decoupling Memory and Mode in Hybrid Attention–Recurrence LLMs
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/main.pdf)
-<!-- Uncomment after linking to Zenodo:
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
--->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25444469.svg)](https://doi.org/10.5281/zenodo.25444469)
 
 Sparse-indexed hybrid attention–recurrence LLMs (`Qwen4-35B-A3B`, with BF16 cross-architecture controls on `Qwen3.5-9B`, `Nemotron-3-Nano-4B`, and `Mistral-7B`) naturally split labor between an **episodic memory lane** (sparse attention) and a **low-rank global mode lane** (Gated DeltaNet / Mamba-2 recurrence). Decoupling them—instead of stitching recurrent states across cached chunks—turns standard pretrained hybrid weights into a modular serving substrate with **zero training**:
 
@@ -84,6 +82,7 @@ results/paper_bench/                      # Logged JSON/JSONL outputs backing pu
   title  = {Decoupling Memory and Mode in Hybrid Attention--Recurrence {LLMs}},
   author = {SlopHunter},
   year   = {2026},
+  doi    = {10.5281/zenodo.25444469},
   url    = {https://github.com/SlopHunter/decoupling-memory-and-mode}
 }
 ```
