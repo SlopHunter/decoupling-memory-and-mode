@@ -1,0 +1,451 @@
+{
+  "model_id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+  "svd": {
+    "json": {
+      "n_mamba_layers": 21,
+      "mean_r1": 0.8303,
+      "mean_r2": 0.949,
+      "mean_r4": 0.9774,
+      "mean_r8": 0.9891,
+      "per_layer": {
+        "0": {
+          "frob": 820.541,
+          "r1": 0.9017,
+          "r4": 0.9925,
+          "r8": 0.9976
+        },
+        "2": {
+          "frob": 709.772,
+          "r1": 0.8839,
+          "r4": 0.981,
+          "r8": 0.992
+        },
+        "4": {
+          "frob": 779.738,
+          "r1": 0.8409,
+          "r4": 0.9725,
+          "r8": 0.9894
+        },
+        "6": {
+          "frob": 606.379,
+          "r1": 0.8024,
+          "r4": 0.9738,
+          "r8": 0.9899
+        },
+        "7": {
+          "frob": 50.54,
+          "r1": 0.7815,
+          "r4": 0.9373,
+          "r8": 0.9513
+        },
+        "9": {
+          "frob": 25.877,
+          "r1": 0.8284,
+          "r4": 0.9785,
+          "r8": 0.9924
+        },
+        "11": {
+          "frob": 28.376,
+          "r1": 0.8255,
+          "r4": 0.9836,
+          "r8": 0.9944
+        },
+        "14": {
+          "frob": 3.825,
+          "r1": 0.8186,
+          "r4": 0.9687,
+          "r8": 0.9805
+        },
+        "16": {
+          "frob": 3.125,
+          "r1": 0.8202,
+          "r4": 0.9774,
+          "r8": 0.991
+        },
+        "19": {
+          "frob": 4.206,
+          "r1": 0.8307,
+          "r4": 0.9725,
+          "r8": 0.9868
+        },
+        "21": {
+          "frob": 4.067,
+          "r1": 0.8385,
+          "r4": 0.9654,
+          "r8": 0.9746
+        },
+        "23": {
+          "frob": 9.812,
+          "r1": 0.7497,
+          "r4": 0.9806,
+          "r8": 0.9933
+        },
+        "26": {
+          "frob": 1.214,
+          "r1": 0.868,
+          "r4": 0.9739,
+          "r8": 0.9834
+        },
+        "28": {
+          "frob": 3.335,
+          "r1": 0.8618,
+          "r4": 0.9852,
+          "r8": 0.9946
+        },
+        "30": {
+          "frob": 7.198,
+          "r1": 0.8215,
+          "r4": 0.9807,
+          "r8": 0.9936
+        },
+        "31": {
+          "frob": 33.646,
+          "r1": 0.7798,
+          "r4": 0.9768,
+          "r8": 0.9926
+        },
+        "34": {
+          "frob": 8.502,
+          "r1": 0.8162,
+          "r4": 0.9742,
+          "r8": 0.9911
+        },
+        "35": {
+          "frob": 3.551,
+          "r1": 0.9087,
+          "r4": 0.988,
+          "r8": 0.9952
+        },
+        "36": {
+          "frob": 6.464,
+          "r1": 0.7899,
+          "r4": 0.9815,
+          "r8": 0.9932
+        },
+        "38": {
+          "frob": 68.106,
+          "r1": 0.8063,
+          "r4": 0.987,
+          "r8": 0.9956
+        },
+        "40": {
+          "frob": 8.484,
+          "r1": 0.8614,
+          "r4": 0.9941,
+          "r8": 0.9983
+        }
+      }
+    },
+    "antislop": {
+      "n_mamba_layers": 21,
+      "mean_r1": 0.8468,
+      "mean_r2": 0.9543,
+      "mean_r4": 0.9796,
+      "mean_r8": 0.9893,
+      "per_layer": {
+        "0": {
+          "frob": 794.526,
+          "r1": 0.9285,
+          "r4": 0.9924,
+          "r8": 0.9971
+        },
+        "2": {
+          "frob": 657.157,
+          "r1": 0.9006,
+          "r4": 0.9861,
+          "r8": 0.9937
+        },
+        "4": {
+          "frob": 889.505,
+          "r1": 0.8812,
+          "r4": 0.9813,
+          "r8": 0.9923
+        },
+        "6": {
+          "frob": 1339.2,
+          "r1": 0.8307,
+          "r4": 0.9788,
+          "r8": 0.9912
+        },
+        "7": {
+          "frob": 47.341,
+          "r1": 0.8007,
+          "r4": 0.9406,
+          "r8": 0.9522
+        },
+        "9": {
+          "frob": 34.028,
+          "r1": 0.8436,
+          "r4": 0.9781,
+          "r8": 0.9913
+        },
+        "11": {
+          "frob": 28.944,
+          "r1": 0.85,
+          "r4": 0.9868,
+          "r8": 0.9949
+        },
+        "14": {
+          "frob": 4.35,
+          "r1": 0.8551,
+          "r4": 0.9717,
+          "r8": 0.9812
+        },
+        "16": {
+          "frob": 3.344,
+          "r1": 0.8384,
+          "r4": 0.9801,
+          "r8": 0.9914
+        },
+        "19": {
+          "frob": 5.877,
+          "r1": 0.8511,
+          "r4": 0.9734,
+          "r8": 0.9865
+        },
+        "21": {
+          "frob": 3.719,
+          "r1": 0.8515,
+          "r4": 0.9687,
+          "r8": 0.9757
+        },
+        "23": {
+          "frob": 9.941,
+          "r1": 0.7938,
+          "r4": 0.9821,
+          "r8": 0.993
+        },
+        "26": {
+          "frob": 1.242,
+          "r1": 0.8618,
+          "r4": 0.9755,
+          "r8": 0.9832
+        },
+        "28": {
+          "frob": 2.8,
+          "r1": 0.8851,
+          "r4": 0.9884,
+          "r8": 0.9954
+        },
+        "30": {
+          "frob": 6.322,
+          "r1": 0.828,
+          "r4": 0.979,
+          "r8": 0.9923
+        },
+        "31": {
+          "frob": 24.038,
+          "r1": 0.7729,
+          "r4": 0.9798,
+          "r8": 0.9923
+        },
+        "34": {
+          "frob": 8.85,
+          "r1": 0.8454,
+          "r4": 0.9778,
+          "r8": 0.9908
+        },
+        "35": {
+          "frob": 4.426,
+          "r1": 0.9231,
+          "r4": 0.9907,
+          "r8": 0.9957
+        },
+        "36": {
+          "frob": 9.774,
+          "r1": 0.8103,
+          "r4": 0.9823,
+          "r8": 0.9934
+        },
+        "38": {
+          "frob": 41.225,
+          "r1": 0.7862,
+          "r4": 0.9855,
+          "r8": 0.9948
+        },
+        "40": {
+          "frob": 3.118,
+          "r1": 0.8444,
+          "r4": 0.9929,
+          "r8": 0.9978
+        }
+      }
+    },
+    "bard": {
+      "n_mamba_layers": 21,
+      "mean_r1": 0.8376,
+      "mean_r2": 0.949,
+      "mean_r4": 0.9759,
+      "mean_r8": 0.9877,
+      "per_layer": {
+        "0": {
+          "frob": 1078.808,
+          "r1": 0.9407,
+          "r4": 0.9926,
+          "r8": 0.9974
+        },
+        "2": {
+          "frob": 546.612,
+          "r1": 0.8932,
+          "r4": 0.9783,
+          "r8": 0.9901
+        },
+        "4": {
+          "frob": 674.249,
+          "r1": 0.8561,
+          "r4": 0.9747,
+          "r8": 0.9892
+        },
+        "6": {
+          "frob": 937.878,
+          "r1": 0.8041,
+          "r4": 0.9706,
+          "r8": 0.988
+        },
+        "7": {
+          "frob": 69.172,
+          "r1": 0.7878,
+          "r4": 0.938,
+          "r8": 0.9504
+        },
+        "9": {
+          "frob": 24.817,
+          "r1": 0.8343,
+          "r4": 0.9759,
+          "r8": 0.9904
+        },
+        "11": {
+          "frob": 27.979,
+          "r1": 0.8051,
+          "r4": 0.9809,
+          "r8": 0.9928
+        },
+        "14": {
+          "frob": 3.663,
+          "r1": 0.8342,
+          "r4": 0.9628,
+          "r8": 0.9767
+        },
+        "16": {
+          "frob": 2.669,
+          "r1": 0.8431,
+          "r4": 0.9745,
+          "r8": 0.9888
+        },
+        "19": {
+          "frob": 4.629,
+          "r1": 0.8173,
+          "r4": 0.9654,
+          "r8": 0.9828
+        },
+        "21": {
+          "frob": 4.195,
+          "r1": 0.8412,
+          "r4": 0.9636,
+          "r8": 0.9727
+        },
+        "23": {
+          "frob": 9.168,
+          "r1": 0.7773,
+          "r4": 0.9785,
+          "r8": 0.9919
+        },
+        "26": {
+          "frob": 1.143,
+          "r1": 0.8572,
+          "r4": 0.973,
+          "r8": 0.9822
+        },
+        "28": {
+          "frob": 2.477,
+          "r1": 0.8652,
+          "r4": 0.9858,
+          "r8": 0.9942
+        },
+        "30": {
+          "frob": 6.072,
+          "r1": 0.8229,
+          "r4": 0.9766,
+          "r8": 0.9911
+        },
+        "31": {
+          "frob": 22.941,
+          "r1": 0.7773,
+          "r4": 0.9744,
+          "r8": 0.9905
+        },
+        "34": {
+          "frob": 8.676,
+          "r1": 0.8591,
+          "r4": 0.9746,
+          "r8": 0.9898
+        },
+        "35": {
+          "frob": 3.857,
+          "r1": 0.9233,
+          "r4": 0.9892,
+          "r8": 0.9951
+        },
+        "36": {
+          "frob": 9.637,
+          "r1": 0.8258,
+          "r4": 0.9851,
+          "r8": 0.9947
+        },
+        "38": {
+          "frob": 24.095,
+          "r1": 0.7845,
+          "r4": 0.9864,
+          "r8": 0.9955
+        },
+        "40": {
+          "frob": 3.772,
+          "r1": 0.8403,
+          "r4": 0.9931,
+          "r8": 0.9979
+        }
+      }
+    }
+  },
+  "steering": {
+    "json_japan": {
+      "r4_a0.0": "Here are the key facts about Japan:\n\n- **Capital**: Tokyo  \n- **Currency**: Japanese Yen (JPY)  \n- **Continent**: Asia  \n- **Population**: Approximately 125 million (as of 2023)",
+      "r4_a2.0": "Here are the key facts about Japan:\n\n- **Capital**: Tokyo  \n- **Currency**: Japanese Yen (JPY)  \n- **Continent**: Asia  \n- **Population**: ~125 million (as of 2023)",
+      "r4_a4.0": "Here are the key facts about Japan:\n\n- **Capital**: Tokyo  \n- **currency**: JPY (Japanese Yen)  \n- **continent**: Asia  \n- **population**: ~125 million (as of 2023)",
+      "r4_a6.0": "Here is the info: capital=capital, currency=currency, continent=continent, population=population\"}"
+    },
+    "bard_bridge": {
+      "r4_a0.0": "A suspension bridge holds up its deck using a system of cables and towers. The main cables, anchored into the ground at each end, are suspended between two tall towers. The deck is attached to the cables via vertical suspenders, which transfer the weight of the deck and traffic down to the main cables and then to the towers and anchors. This design allows the bridge to span long distances with minimal material.",
+      "r4_a2.0": "A suspension bridge holds its deck aloft by suspending it from a web of mighty cables, stretched between colossal towers. These cables, anchored deep into the earth or rock, bear the immense weight of the deck and its inhabitants. The deck, typically a steel truss or cable-stayed structure, is hung from these cables, allowing it to sway gently with the wind and tremble with the passage of trains or ships. The towers, often soaring into the",
+      "r4_a4.0": "A suspension bridge, fair and wondrous, doth hold up its deck not by the might of stone nor steel alone, but by the very breath of fate and the whisper of the wind! Its span, a serpent's coil upon the void, is cradled by the mighty towers\u2014behemoths of iron and will\u2014who, like sentinels of the heavens, draw the heavens' own gravity to their feet. And lo! The mighty cables, those"
+    },
+    "antislop_rain": {
+      "r4_a0.0": "Rain lashed against the cracked glass of the old train station, turning the cobblestone platform into a mirror of flickering neon signs. The air was thick with the scent of wet iron and damp wool, as if the building itself exhaled memories of forgotten journeys. A lone figure stood beneath a flickering awning, watching the world blur into a watercolor of shadows and steam.",
+      "r4_a2.0": "Rain hammered the roof of the old train station, turning the puddles on the platform into black mirrors. The only light came from a flickering bulb above the ticket booth, casting long shadows of the empty benches. A single train whistle blew in the distance, but no train ever came.",
+      "r4_a4.0": "Rain was coming down the tracks.  \nThe ticket booth was dark.  \nI saw a man in a yellow raincoat standing by the bench."
+    }
+  },
+  "zero_ssm_niah": [
+    {
+      "sample_id": "niah_single_2_16384_000",
+      "stock_score": 1.0,
+      "zero_ssm_score": 0.0,
+      "stock_pred": "9887499",
+      "zero_ssm_pred": "9, 2020, 10:00 AM)  \n**User:** joshua  \n**Posts:** 1  \n**Joined:** 2020-09-09"
+    },
+    {
+      "sample_id": "niah_single_2_16384_001",
+      "stock_score": 1.0,
+      "zero_ssm_score": 0.0,
+      "stock_pred": "5800907",
+      "zero_ssm_pred": "5, 2023, 10:00 AM)  \n**User:** Alex  \n**Message:**  \nI'm trying to understand th"
+    },
+    {
+      "sample_id": "niah_single_2_16384_002",
+      "stock_score": 1.0,
+      "zero_ssm_score": 0.0,
+      "stock_pred": "1167204",
+      "zero_ssm_pred": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 1"
+    }
+  ]
+}

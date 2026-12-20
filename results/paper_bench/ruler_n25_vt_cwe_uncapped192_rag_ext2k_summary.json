@@ -1,0 +1,102 @@
+{
+  "total_samples": 100,
+  "cells": {
+    "cwe@16384": {
+      "n": 25,
+      "mean_score": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "exact_rate": 1.0,
+      "median_mount_ms": 29795.1,
+      "median_ttft_ms": 226.7,
+      "median_decode_tok_s": 11.88,
+      "max_vram_gb": 57.14,
+      "mean_needle_chunk_recall": 1.0,
+      "mean_needle_window_recall": null
+    },
+    "cwe@65536": {
+      "n": 25,
+      "mean_score": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "exact_rate": 1.0,
+      "median_mount_ms": 30429.5,
+      "median_ttft_ms": 230.5,
+      "median_decode_tok_s": 11.75,
+      "max_vram_gb": 57.179,
+      "mean_needle_chunk_recall": 0.5333,
+      "mean_needle_window_recall": null
+    },
+    "vt@16384": {
+      "n": 25,
+      "mean_score": 0.808,
+      "ci95": [
+        0.704,
+        0.896
+      ],
+      "exact_rate": 0.48,
+      "median_mount_ms": 8256.0,
+      "median_ttft_ms": 158.4,
+      "median_decode_tok_s": 15.86,
+      "max_vram_gb": 56.158,
+      "mean_needle_chunk_recall": 0.8567,
+      "mean_needle_window_recall": null
+    },
+    "vt@65536": {
+      "n": 25,
+      "mean_score": 0.376,
+      "ci95": [
+        0.264,
+        0.488
+      ],
+      "exact_rate": 0.04,
+      "median_mount_ms": 8738.1,
+      "median_ttft_ms": 161.5,
+      "median_decode_tok_s": 15.68,
+      "max_vram_gb": 56.161,
+      "mean_needle_chunk_recall": 0.258,
+      "mean_needle_window_recall": null
+    }
+  },
+  "config": {
+    "suite": "ruler",
+    "backend": "rag_ext_qwen4",
+    "model": "Qwen/Qwen4-35B-A3B-FP8",
+    "embed_model": "Qwen/Qwen3-Embedding-0.6B",
+    "tasks": [
+      "vt",
+      "cwe"
+    ],
+    "nolima_subset": "hard",
+    "lengths": [
+      16384,
+      65536
+    ],
+    "n": 25,
+    "seed": 42,
+    "chunk_tokens": 2048,
+    "max_new_tokens": 192,
+    "effort": "off",
+    "l12_scale": 0.25,
+    "top_windows": 48,
+    "pad_neighbors": 1,
+    "window_tokens": 128,
+    "top_slots": 3,
+    "qsa_modes": [
+      "direct",
+      "paged",
+      "debiased"
+    ],
+    "temp_limit": 82,
+    "rag_top_k": 8,
+    "rag_mode": "dense",
+    "rag_subchunk_words": null,
+    "out": "results/paper_bench/ruler_n25_vt_cwe_uncapped192_rag_ext2k",
+    "resume": true,
+    "dry_run": false
+  }
+}

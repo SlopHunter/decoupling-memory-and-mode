@@ -1,0 +1,77 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.84\textwidth,
+    height=5.2cm,
+    xlabel={SVD Truncation Rank $r$ (per head)},
+    ylabel={Cumulative Energy Retained (\%)},
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    symbolic x coords={R1, R2, R4, R8},
+    xtick=data,
+    xticklabels={Rank-1, Rank-2, Rank-4, Rank-8},
+    ytick={35, 50, 65, 80, 95},
+    xticklabel style={font=\small},
+    yticklabel style={font=\small},
+    enlarge x limits=0.10,
+    ymin=32, ymax=102,
+    ymajorgrids=true,
+    xmajorgrids=true,
+    grid style={dashed, gray!35},
+    legend style={at={(0.5,-0.25)}, anchor=north, font=\scriptsize, draw=black!35, fill=white, legend columns=2, column sep=8pt, cells={anchor=west}},
+]
+% Min-max behavioral envelopes (shaded bands, excluded from legend)
+\addplot[draw=none, fill=red!18, forget plot] coordinates {
+    (R1, 80.84) (R2, 93.76) (R4, 97.13) (R8, 98.62)
+    (R8, 98.77) (R4, 97.62) (R2, 94.87) (R1, 82.17)
+} -- cycle;
+\addplot[draw=none, fill=teal!18, forget plot] coordinates {
+    (R1, 59.61) (R2, 76.17) (R4, 86.13) (R8, 93.19)
+    (R8, 94.55) (R4, 88.21) (R2, 78.48) (R1, 62.44)
+} -- cycle;
+\addplot[draw=none, fill=blue!16, forget plot] coordinates {
+    (R1, 47.70) (R2, 65.40) (R4, 76.60) (R8, 86.10)
+    (R8, 88.39) (R4, 78.83) (R2, 66.99) (R1, 49.74)
+} -- cycle;
+
+% Nemotron-3-Nano-4B-BF16 (Mamba-2): behavioral mean (3 behaviors) + sign-null
+\addplot[very thick, red!75!black, mark=*, mark size=2pt] coordinates {
+    (R1, 81.66) (R2, 94.44) (R4, 97.43) (R8, 98.71)
+};
+\addplot[thick, red!65!black, dashed, mark=o, mark size=2pt, mark options={solid}] coordinates {
+    (R1, 72.60) (R2, 86.50) (R4, 93.20) (R8, 96.80)
+};
+
+% Qwen3.5-9B-BF16 (GDN): behavioral mean (3 behaviors) + sign-null
+\addplot[very thick, teal!75!black, mark=square*, mark size=2pt] coordinates {
+    (R1, 60.62) (R2, 77.06) (R4, 87.09) (R8, 93.93)
+};
+\addplot[thick, teal!65!black, dashed, mark=square, mark size=2pt, mark options={solid}] coordinates {
+    (R1, 45.90) (R2, 60.90) (R4, 74.60) (R8, 86.20)
+};
+
+% Qwen4-35B-A3B-FP8 (GDN): behavioral mean (5 behaviors) + sign-null
+\addplot[very thick, blue!75!black, mark=triangle*, mark size=2.3pt] coordinates {
+    (R1, 48.94) (R2, 66.17) (R4, 78.05) (R8, 87.64)
+};
+\addplot[thick, blue!65!black, dashed, mark=triangle, mark size=2.3pt, mark options={solid}] coordinates {
+    (R1, 36.20) (R2, 50.60) (R4, 64.70) (R8, 78.50)
+};
+
+\legend{
+    \texttt{Nemotron-3-Nano-4B} Mamba-2 (3 behaviors),
+    \texttt{Nemotron-3-Nano-4B} (\emph{sign-null}),
+    \texttt{Qwen3.5-9B} GDN (3 behaviors),
+    \texttt{Qwen3.5-9B} (\emph{sign-null}),
+    \texttt{Qwen4-35B} GDN (5 behaviors),
+    \texttt{Qwen4-35B} (\emph{sign-null})
+}
+% Vertical highlight at Rank-4
+\draw[dashed, black!50] (axis cs:R4, 32) -- (axis cs:R4, 102);
+\node[font=\scriptsize, fill=white, inner sep=1.5pt] at (axis cs:R4, 41) {\texttt{Rank-4} (\textbf{1.97\,MB} Qwen 4)};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Consistent Low-Rank Behavioral $\deltaS$ SVD Spectra vs.\ Sign-Canceled Null Controls (\S\ref{sec:steering}).} Solid curves show the mean (with narrow min--max shaded bands, $\le 2.9$\,pp width) across unrelated semantic behaviors (\texttt{json}, \texttt{antislop}, \texttt{bard} under the unified chat-template protocol, plus \texttt{compendium}, \texttt{grounded} from Qwen 4 domain probes); dashed curves show each architecture's sign-canceled null control ($K{=}4$; exact per-behavior values and unmatched-prose nulls in Appendix Table~\ref{tab:app_svd_full}). Contrastive $\deltaS$ sits $+12\text{--}14$\,pp above sign-null on Gated DeltaNet and $+3.9\text{--}4.4$\,pp above Mamba-2's intrinsically low-rank $93.2\%$ null, with $1.4\text{--}3.9\times$ larger $\|\deltaS\|_F$.}
+\label{fig:svd_spectra}
+\end{figure}

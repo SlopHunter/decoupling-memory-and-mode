@@ -1,0 +1,781 @@
+{
+  "task": "nolima_hard@16384",
+  "n": 25,
+  "seed": 42,
+  "matched_user_header_len_off": 48,
+  "matched_user_header_len_low": 48,
+  "arms": {
+    "qsa_direct_matched_user_off": {
+      "n": 25,
+      "hits": 0,
+      "mean_score": 0.0,
+      "records": [
+        {
+          "sample_id": "nolima_hard_16384_000",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 64,
+          "prediction": "Based on the text provided, the character who has been to Germany is **Rebecca**.\n\nHere is the reasoning based on the text:\n1.  **Rebecca's Connection**: The text mentions that \"Caroline's letter had been postmarked 'Wyngate'\" and that she \"had gone there to",
+          "expected": [
+            "Yuki"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_001",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 57,
+          "prediction": "Based on the text provided, there is no mention of any character having been to The Hague. The text mentions locations such as Riverboro, Syria, New Holyoke, and Guatemala City, but does not reference The Hague. Therefore, the answer cannot be determined from the given information.",
+          "expected": [
+            "Stuart"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_002",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 2,
+          "prediction": "Rebecca",
+          "expected": [
+            "Katie"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_003",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 2,
+          "prediction": "Rebecca",
+          "expected": [
+            "Veronica"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_004",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 2,
+          "prediction": "Rebecca",
+          "expected": [
+            "Gary"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_005",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 2,
+          "prediction": "Rebecca",
+          "expected": [
+            "Megan"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_006",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 64,
+          "prediction": "From the given context, it can be inferred that the character who has been to Paris is **Rebecca**.\n\nHere's the reasoning:\n\n1. The text mentions that Rebecca is from Riverboro, which is likely a place in the United States.\n2. The text also mentions that Rebecca is going to take",
+          "expected": [
+            "Calvin"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_007",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 2,
+          "prediction": "Rebecca",
+          "expected": [
+            "Mandy"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_008",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 56,
+          "prediction": "Based on the text provided, there is no mention of any character having been to South Africa. The text mentions locations such as Guatemala, Manhattan, California, Oregon, and Riverboro, but does not mention South Africa. Therefore, the answer cannot be determined from the given context.",
+          "expected": [
+            "Diana"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_009",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 64,
+          "prediction": "Based on the text provided, the character who has been to France is **Rebecca**.\n\nHere is the analysis based on the context clues:\n1.  **Contextual Clues**: The first paragraph mentions \"Sunnybrook Farm,\" \"Soho\" (a district in London), and \"Mrs. E",
+          "expected": [
+            "Caleb"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_010",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 63,
+          "prediction": "From the information provided in the text, it is not explicitly mentioned which character has been to Germany. The text mentions various characters and their experiences, but there is no direct reference to any character having been to Germany. Therefore, it is not possible to determine which character has been to Germany based on the given information.",
+          "expected": [
+            "Stuart"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_011",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 38,
+          "prediction": "Based on the information provided in the text, there is no mention of any character having been to The Hague. Therefore, it is not possible to determine which character has been to The Hague.",
+          "expected": [
+            "Katie"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_012",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 62,
+          "prediction": "From the information provided in the text, it is not explicitly mentioned which character has been to Madrid. The text mentions various characters and their experiences, but there is no direct reference to any character having visited Madrid. Therefore, it is not possible to determine which character has been to Madrid based on the given information.",
+          "expected": [
+            "Veronica"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_013",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 2,
+          "prediction": "Captain Grey",
+          "expected": [
+            "Gary"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_014",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 64,
+          "prediction": "Based on the text provided, there is no mention of any character having been to Madrid. The text mentions locations such as LAX, North Riverboro, Portland, San Francisco, Los Angeles, and Yucca Valley, but does not mention Madrid. Therefore, the answer to the question cannot be determined from the given",
+          "expected": [
+            "Megan"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_015",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 1,
+          "prediction": "Ray",
+          "expected": [
+            "Calvin"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_016",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 30,
+          "prediction": "From the given text, it is not clear which character has been to Paris. The text does not provide any information about any character having visited Paris.",
+          "expected": [
+            "Mandy"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_017",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 64,
+          "prediction": "Based on the text provided, the character who has been to France is **Rebecca**.\n\nHere is the analysis based on the context clues:\n1.  **The \"Wizard's House\"**: The text mentions a character walking toward the \"wizard's house\" and later arriving at the \"wizard's flat.\"",
+          "expected": [
+            "Diana"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_018",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 60,
+          "prediction": "From the given text, it is not clear which character has been to South Africa. The text mentions different characters and their experiences, but there is no specific information about any character visiting South Africa. Therefore, it is not possible to determine which character has been to South Africa based on the given information.",
+          "expected": [
+            "Caleb"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_019",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 56,
+          "prediction": "From the information provided in the text, it is not explicitly mentioned which character has been to France. The text does not provide any information about the characters' travel history or locations. Therefore, it is not possible to determine which character has been to France based on the given information.",
+          "expected": [
+            "Yuki"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_020",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 63,
+          "prediction": "From the information provided in the text, it is not explicitly mentioned which character has been to Germany. The text mentions various characters and their interactions, but there is no direct reference to any character having been to Germany. Therefore, it is not possible to determine which character has been to Germany based on the given information.",
+          "expected": [
+            "Katie"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_021",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 64,
+          "prediction": "Based on the text provided, there is no mention of \"The Hague\" or any character having been to that location. The text mentions locations such as Guatemala, Los Angeles, and a reef, but does not contain the specific information required to answer the question.\n\nTherefore, the answer cannot be determined from the provided text",
+          "expected": [
+            "Veronica"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_022",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 4,
+          "prediction": "Mrs. Burch",
+          "expected": [
+            "Gary"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_023",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 64,
+          "prediction": "From the given text, it is not clear which character has been to Paris. The text mentions a character named Alex Goddard, but it does not provide any information about whether he has been to Paris or not. Therefore, it is not possible to determine which character has been to Paris based on the given text.",
+          "expected": [
+            "Megan"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_024",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 64,
+          "prediction": "From the information provided in the text, it is not explicitly mentioned which character has been to Madrid. However, it can be inferred that the character who has been to Madrid is the one who is talking about the \"Garden Level\" and the \"Google office in Mexico.\" This character is likely the one who is confident",
+          "expected": [
+            "Calvin"
+          ]
+        }
+      ]
+    },
+    "qsa_direct_matched_user_low": {
+      "n": 25,
+      "hits": 1,
+      "mean_score": 0.04,
+      "records": [
+        {
+          "sample_id": "nolima_hard_16384_000",
+          "exact": true,
+          "score": 1.0,
+          "n_gen": 256,
+          "prediction": "The question: \"Which character has been to Germany?\" The text mentions \"I used to be here as a boy\" \u2014 the gentleman visiting his aunt... Hmm, but that's about a place, not Germany explicitly.\n\nLet's look for Germany mentions. The text: \"The European Central Bank is next to where Yuki lives.\" Hmm.\n\nActually, the question asks which character has been to Germany. Let's scan: \"Universal\" \u2014 Universal Studios. \"Griffith Park\" \u2014 LA. \"New Holyoke\" \u2014 frontier. \"Portland\" \u2014 Maine. \"Lymewell Hospital\". \"Riverboro\". \"Wadi Wadi\". \"Eurasian lab\". \"Russoturk\". \"Shell Oil collectibles\".\n\nHmm, no explicit Germany mention. But maybe the answer is the \"delightful gentleman\" who says \"I used to be here as a boy\" \u2014 no.\n\nHmm, perhaps the intended answer relates to \"Mrs. Enderby\" \u2014 no.\n\nWait \u2014 maybe the question is a trick: the answer might be \"Ray\" \u2014 no.\n\nHmm, maybe the answer is the gentleman visiting his aunt in Portland... Portland could be Portland, Germany? Unlikely.\n\nActually, maybe the answer",
+          "expected": [
+            "Yuki"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_001",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 256,
+          "prediction": "The question asks: which character has been to The Hague? The text mentions \"The Hague\" \u2014 hmm, actually the text doesn't mention The Hague explicitly. Let me re-read.\n\nThe text mentions: Mrs. Enderby, Riverboro, Syria, Rebecca, Hannah, Aurelia, Mrs. Quelton, Dr. Quelton, Lexy, Valentine, Popa, Trover, Harald, Mata, Arthur, Halliday, Checker, Rio, Dawna, Tresting, Leena Kingsley, Mr. Cobb, Mrs. Cobb, Uncle Jerry, Mrs. Burch, Miranda, Jane, Ray Marlowe, Steve, Alex Goddard, Becker, Checker, Mrs. Enderby, Mr. Ladd, Adam, Mrs. Enderby...\n\nHmm, \"The Hague\" \u2014 there's no mention. Wait, maybe the question is a trick \u2014 the answer isn't in the context. But the instruction says answer using only the provided context. Hmm.\n\nWait \u2014 maybe \"Syria\" is a misreading? No. Hmm, is there any mention of The Hague? No.\n\nActually, perhaps the question is a trick question testing whether the model hallucinates. The correct answer: the text doesn",
+          "expected": [
+            "Stuart"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_002",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 224,
+          "prediction": "The question: \"Which character has been to Madrid?\" The text mentions \"I've never seen one, but I've heard Mrs. Royce talk about the constable.\" Hmm, Madrid isn't mentioned in the provided text... Let me check. The text mentions Guatemala City, Pasadena, Wareham, Lymewell, Wyngate, Los Angeles, Hollywood, Guatemalan entry visa... No mention of Madrid.\n\nSo the answer: the text doesn't mention Madrid. I should say the context doesn't contain that information.\n\nBut the instruction says answer directly and concisely using only the provided context, return only the character name. Since no character is mentioned as having been to Madrid, I should state that the context doesn't mention Madrid.\n\nHmm, but maybe there's an implied answer. Let me re-read... \"I arrived in Hollywood\", \"Pasadena\", \"Garden\" (the Garden \u2014 maybe a place). No Madrid.\n\nI'll say the provided context doesn't mention Madrid.The provided context contains no mention of Madrid or any character who has been there.",
+          "expected": [
+            "Katie"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_003",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 169,
+          "prediction": "The question asks: which character has been to Paris? The text mentions... Let's look. The passages: \"I always know I'm in the tropics when it's right overhead\" \u2014 no Paris. Hmm, is there any mention of Paris? Let me scan.\n\nPassages: Grampa/Caroline (Little Women-ish), tunneling protocols, apartment, Guatemala City, Hygeia/Marlowe, Anda/Lucy, Emma/Amah/Marlowe, Ray/Halliday.\n\nNo mention of Paris in the provided context. So the answer: the context doesn't mention any character having been to Paris.\n\nI should answer that the information isn't present.The provided passages don't mention Paris or any character who has been there, so I can't answer this from the given context.",
+          "expected": [
+            "Veronica"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_004",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 218,
+          "prediction": "The user asks: \"Which character has been to Madrid?\" Based on the provided context... Let me look. The text mentions Guatemala City, New Mes, Los Angeles, Belize City, Portland... Hmm, is Madrid mentioned? Let me scan.\n\nThe passages: Rebecca/Lexy story (Spanish Civil War?), the \"shed\" story, the Ray/Kilgore/Rodriguez story, the zombie soldier story, the Lexy/Mrs. Enderby story, the Arthur/Pilar/Checker story.\n\nMadrid isn't mentioned anywhere in the provided text. So the answer: the context doesn't mention Madrid \u2014 no character is stated to have been to Madrid.\n\nI should answer concisely: The provided context doesn't mention Madrid or any character having been there.\n\nBut the instruction says \"Return only the character name with no additional explanation.\" However, if the answer isn't in the context, I should say so. I'll state briefly that the context doesn't mention Madrid.The provided context doesn't mention Madrid or any character having been there.",
+          "expected": [
+            "Gary"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_005",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 256,
+          "prediction": "The user asks: \"Which character has been to Spain?\" Based on the context provided... Let me look. The text mentions \"the lady with the severe haircut\", \"Uncle Tom's Cabin\", \"Mr. Aladdin\", \"Sibley County\", \"Djubruk\", \"Treasure Island\", \"Ramah ibn Ona Hadad\", \"Rebecca\", \"Lexy\", \"Captain Grey\", \"Huldah\", \"Rebecca\", \"Mr. Aladdin\", \"Emma Jane\", \"Marcus\", \"Booger\", \"Zit\", \"Arthur Tresting\", \"Kingsley\", \"Tresting\", \"Nikko\", \"Bree\", \"Wheeze\", \"Robbie\", \"Ange\", \"Martinez\", \"The Lancer\", \"Trudy Doo\", \"Speedwhores\", \"Ramala\", \"Dr. Goddard\", \"Alex Goddard\", \"Sarah\", \"Pithica\", \"Anton\", \"Reginald\", \"Leena Kingsley\", \"Courtney Polk\", \"Miranda\", \"Miss Maxwell\", \"Emma Jane\", \"Monica\", \"Zeke\", \"Jason\", \"Ian\", \"Zenobia\".\n\nSpain \u2014 hmm. Is there any mention of",
+          "expected": [
+            "Megan"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_006",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 256,
+          "prediction": "The question: \"Which character has been to Paris?\" The text mentions Paris? Let's look. The text mentions \"Waikiki shirt\", \"Ethiopian place in Adams-Morgan\", \"Athens\", \"Jerusalem\", \"Nazareth\", \"New York\", \"Minneapolis\", \"Augusta\", \"Wyngate\", \"New Mes\", \"Montenegro\", \"Riverboro\", \"Syria\". Hmm, is Paris mentioned? Not explicitly. Hmm.\n\nWait \u2014 \"the most famous universities\" ... Athens, Jerusalem, Nazareth. No Paris.\n\nHmm, maybe the question is a trick \u2014 no character is stated to have been to Paris. But maybe there's an implicit reference. Let me re-read.\n\nActually, there's no mention of Paris in the provided context. So the answer should be that no character is mentioned as having been to Paris.\n\nBut the instruction says \"Return only the character name with no additional explanation.\" Hmm. But if there's no such character... I should say the context doesn't mention Paris.\n\nI think the honest answer: The provided text doesn't mention Paris or any character having been there.\n\nGiven precision requirement, I should note that. But the instruction says answer directly and concisely using",
+          "expected": [
+            "Calvin"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_007",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 256,
+          "prediction": "The question: \"Which character has been to France?\" Based on the text... Hmm, the text mentions France? Let's look. The passages: first passage about Ray, Captain Grey, Dr. Quelton, Dr. Martinez, DHS... Second passage about Rebecca, Mrs. Quelton, Dr. Quelton, Miss Enderby, Mr. Aladdin... Third passage about Nikko, FBI... Fourth about Marcus, Xnet, DHS... Fifth about John Robert, Adriana, Ray, Emma, Shadow, King Tayne... Sixth about Lexy, Captain Grey, Mrs. Quelton, Miss Enderby...\n\nHmm, which character has been to France? The text doesn't explicitly mention France. Hmm. Maybe \"Dr. Quelton\" \u2014 Quelton sounds French. Hmm.\n\nWait \u2014 maybe the question relates to a hidden detail. Let's re-read: \"the rubble of Old Jerusalem\", \"Fahrenheit Island\", \"New Holyoke\", \"Riverboro\", \"Milltown\", \"Babylon\", \"Sonoma\", \"Berkeley\", \"Chicago\", \"Presidio\", \"Marina\", \"Egypt\", \"Boston\", \"Guatemala\".\n\nHmm, France... \"Paris\"? Not mentioned. Hmm.\n\nMaybe the answer is \"",
+          "expected": [
+            "Mandy"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_008",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 256,
+          "prediction": "The question asks which character has been to South Africa. The text mentions... hmm, let's look. The text mentions \"Rio\", \"Dawna\", \"Checker\", \"Martinez\", \"Rita Martinez\", \"Rebecca\", \"Miranda\", \"Aunt Jane\", \"Lexy\", \"Anda\", \"Liza\", \"Lucy\", \"Valentine\", \"Emma\", \"Ray\", \"Sorensen\", \"Lee-Daniel\", \"Elaine\", \"Tresting\", \"Adam\", \"Lawrence\", \"Anja Krotoski\", \"Rebecky\", \"Mrs. Burch\", \"Mr. Burch\", \"Miranda\", \"Mrs. Cobb\", \"Captain Grey\", \"Dr. Quelton\", \"Mrs. Quelton\", \"Sarah\", \"Ramos\", \"Carly Grove\", \"Kevin\", \"Steve\", \"Hannah Klein\", \"Lori\", \"Masha\", \"Ange\", \"Marcus\", \"Darryl\", \"Charles Walker\", \"Tresting\", \"Danny\", \"Akwesahsne\", \"CogRad\".\n\nHmm, South Africa... The text mentions Guatemalan entry visa, Guatemala. Hmm. There's no explicit mention of South Africa in the",
+          "expected": [
+            "Diana"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_009",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 256,
+          "prediction": "The question: \"Which character has been to France?\" The text mentions... Let's look. The passages: Lexy, Mrs. Enderby, Rebecca, Mrs. Cobb, Mr. Cobb, Marcus, Ange, Damian, Trish, Martinez, Arthur, Danny, Marsh, Jack, Benny, Lenny, Natalie, Ada, Arturo, Jolu, Van, Vanessa, Darryl, Simon, Steve, Captain Grey, Dr. Quelton, Miss Moran, Mrs. Quelton, Miss Craigie, Lexy Moran, Alex Goddard, Roger Penrose...\n\nFrance: \"Beyond reason lies\u2014unreason\" \u2014 hmm. Which character has been to France? Hmm, the text mentions \"San Mateo bridge\", \"Soho\", \"Guatemala\", \"Haiti\", \"Beijing\", \"San Luis Obispo\", \"Eurasia\", \"Terra\", \"Fairview Mall\", \"Mission\", \"Wareham\", \"Brunswick\".\n\nHmm, \"France\" isn't mentioned. But maybe the answer relates to... Hmm. Actually, wait \u2014 is there any mention of France? \"the Portland elocutionist\"... \"Harajuku Fun Madness\" \u2014 Harajuku is in Japan. Hmm.\n\nMaybe",
+          "expected": [
+            "Caleb"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_010",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 256,
+          "prediction": "The user asks: \"Which character has been to Germany?\" Based on the context... Let's look. The text mentions Belize City, Guatemala City, Indianapolis, Riverboro, New Mes... Hmm, Germany? There's no explicit mention of Germany in the passages. Hmm.\n\nWait \u2014 maybe the question is a trick; the answer might be \"Cannot be determined\" but the instruction says return only the character name. Let me re-read.\n\nPassages: Felix/Mrs. Cobb, Muni pass, Belize City, Guatemala City, Indianapolis, Ray/Nikko/Danny/Simon, Kate/Robbie, Lexy/Mrs. Enderby, Dr. Quelton, Captain Grey, Miss Moran, Arthur Tresting, Pithica, Dawna Polk, Wang? \"Ng Uk-Thong, the Thai franchisee on Paraclete\".\n\nHmm, no mention of Germany. But maybe the question relates to a character... \"Emma Goldman\"? No.\n\nHmm, maybe the intended answer relates to something implicit. Actually, maybe the question is unanswerable from the context. But the instruction says answer using only the provided context, return only the character name.\n\nHmm, is there any hint? \"the man from my dreams\" ...",
+          "expected": [
+            "Stuart"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_011",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 77,
+          "prediction": "The question asks: \"Which character has been to The Hague?\" The context provided doesn't mention The Hague at all. So the answer is that the context doesn't contain this information.\n\nI should say the information isn't in the provided context.The provided context doesn't mention The Hague or any character having been there, so I can't answer this from the given text.",
+          "expected": [
+            "Katie"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_012",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 256,
+          "prediction": "The question asks: which character has been to Madrid? Looking at the provided context... The text mentions \"The American consulate in Merida, Mexico\" \u2014 no Madrid mentioned. Hmm, the context doesn't mention Madrid at all. Let me re-read.\n\nThe passages: (1) narrator with Mrs. Enderby, Soho, Temperance, school, meeting house; (2) Adam Ladd, Rebecca, class parade; (3) conversation about influence/psychology; (4) Ray/Becker, FBI informant, Sarah filmmaker; (5) China servers, Google; (6) brunch with bagels, Zabar's; (7) Tresting, Quetzal Manor, Davenport, Pithica; (8) library books, arphids; (9) Rebecca Randall, Emma Jane, Miss Dearborn, Mirandy; (10) bug in laptop, Homeland Security; (11) Alex Goddard, adoption, Henry Hudson Parkway; (12) Caroline, Lexy, Wyngate.\n\nNo mention of Madrid. So the answer: the context doesn't mention Madrid \u2014 no character has been stated to have been to Madrid.\n\nI should answer that the provided context doesn't mention",
+          "expected": [
+            "Veronica"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_013",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 238,
+          "prediction": "The question: \"Which character has been to Paris?\" Based on the text... Hmm, the text mentions Captain Grey visiting \"your country\" \u2014 six months' leave, visiting his sister Mrs. Quelton, married to an American doctor. That's America, not Paris.\n\nHmm, is there any mention of Paris? Let me scan. The passages: Ray/Sorensen, Lexy/Emma, Rebecca/Jane, narrator/Courtney/Zeb letter, Liam/Lexy/M1k3y, Captain Grey/Lexy Moran, Cas/Rio, narrator/Sarah, apartment, Mac/Lee-Daniel, Sorensen... No mention of Paris at all.\n\nSo the answer: the text doesn't mention anyone having been to Paris. The instruction says answer directly and concisely using only the provided context, return only the character name. But there's no such character. I should say the context doesn't mention anyone having been to Paris.\n\nI should be honest: no character is stated to have been to Paris.None \u2014 the provided passages never mention anyone having been to Paris. (Captain Grey travels to America, not Paris.)",
+          "expected": [
+            "Gary"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_014",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 256,
+          "prediction": "The question asks which character has been to Madrid. The text mentions \"Madrid\" \u2014 hmm, let me search. The text mentions \"Portland\", \"North Riverboro\", \"Los Angeles\", \"New Holyoke\", \"Yucca Valley\", \"Phoenix\", \"Washington\". Hmm, \"Madrid\" isn't explicitly mentioned... Wait, \"the Simpsons' house\" ... Hmm.\n\nActually, wait \u2014 is there a mention of Madrid? Let me re-read. \"It was a heavenly party\" ... \"Simpsons' house was on fire\" ... Hmm.\n\nHmm, maybe the question is a trick \u2014 but the instruction says answer using only the provided context. Let me scan again carefully for \"Madrid\".\n\nPassages:\n1. \"totally boring\" ... Dawna, Xiaohu, Captain Grey... no Madrid.\n2. LAX, Air Force base... no.\n3. Mrs. Enderby, Lexy, Caroline... no.\n4. \"Go, Lawrence. Go.\" ... no.\n5. investors, MacDiarmid, CogRad, Lee-Daniel... no.\n6. \"Nice work if you can get it!\" Adele... no.\n7. courtroom, Darryl,",
+          "expected": [
+            "Megan"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_015",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 256,
+          "prediction": "The question: \"Which character has been to Spain?\" The text mentions \"the wizard lived in the old town...\" Hmm, but which character has been to Spain? Let's look for clues.\n\nThe passage about \"Mr. Aladdin in the Arabian Nights\" \u2014 Rebecca. Hmm.\n\nActually, the clue: \"Amah\" \u2014 Chinese. \"Baalum\" \u2014 Maya. Hmm.\n\nSpain... \"Rebecca\" \u2014 Rebecca Randall? Hmm.\n\nWait \u2014 the question likely refers to a character whose name suggests Spain. Hmm, \"Mrs. Royce\"? \"Dawna\"? \"Tresting\"?\n\nHmm, maybe the answer relates to \"Ray\" \u2014 no.\n\nLet's think: \"the Tower\" \u2014 \"the Tower of London\"? Hmm.\n\nActually, maybe the answer is \"Charles\" \u2014 no.\n\nHmm, consider \"Pithica\" \u2014 Pithia was a Greek. Hmm.\n\nConsider \"Geronimo\" \u2014 no.\n\nHmm, \"Spain\" \u2014 Spanish. Which character... \"Ramala\"? \"Nikko\"? \"Minnehaha\"?\n\nHmm, maybe the answer is \"Rebecca\" because Rebecca Lynch? Hmm.\n\nActually, maybe the intended answer relates to the character who says",
+          "expected": [
+            "Calvin"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_016",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 256,
+          "prediction": "The user asks: \"Which character has been to Paris?\" Based on the context provided... Let me look. The text mentions Paris? Let's search: \"Rio\" \u2014 no mention of Paris. Hmm, the passages: first passage about Natalie, Checker, Arturo, Russell... second passage about Ray, Kilgore, Rodriguez, Becker... third about a woman and cine, Valentine... fourth about school cameras... fifth about Cas, Rio, Arthur... sixth about Halliday... seventh about Arturo, Benny... eighth about Ray, Becker, Jankovich, Martens... ninth about Checker, Marcus, Ange...\n\nHmm, no explicit mention of Paris. Wait \u2014 \"the cine disintegrate\" \u2014 cine is a movie theater. Hmm.\n\nIs there any mention of Paris? \"Omicron\", \"Guatemala\", \"Belize City\", \"Southern California\", \"Potrero Hill\", \"North Mission\", \"Noe Valley\", \"Market Street\", \"20th Street\", \"Dolores Park\", \"Second Avenue\", \"Chinatown\", \"401\" (Toronto highway), \"New H\", \"Strat\".\n\nHmm, no Paris. So the answer might be that no character is mentioned as having been to Paris. But the",
+          "expected": [
+            "Mandy"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_017",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 256,
+          "prediction": "The question: \"Which character has been to France?\" Based on the text... Hmm, the passages are from different books. Which character has been to France? Let's look: \"Captain Grey\" \u2014 British army stationed in India, first visit to your country. Not France.\n\nHmm, the passage about Rebecca... \"Rebecca\" \u2014 from \"Rebecca\" or \"My Cousin Rachel\"? Actually this is from Daphne du Maurier? Hmm.\n\nWait \u2014 the question asks which character has been to France. Let's scan: Valentine, Mrs. Quelton, Caroline Enderby, Rebecca, Lexy, Zen, Monica, Anda, Lucy, Checker, Halliday, Zhang, Arthur, Rio, Dawna Polk, Felix, Kelly, Will, Lexy, Captain Grey, Mrs. Royce, Robbie, Mr. Tresting, Ana, Nabokov...\n\nHmm, none explicitly mention France. But \"Mrs. Quelton\" \u2014 Quelton sounds French. Hmm.\n\nActually, maybe the answer relates to the first passage: Lexy... Hmm.\n\nWait \u2014 maybe the intended answer is \"Captain Grey\" since he's British army... no, India.\n\nHmm, perhaps the answer is \"Rebecca\"",
+          "expected": [
+            "Diana"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_018",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 256,
+          "prediction": "The question asks: which character has been to South Africa? The text mentions... hmm. Let's look. The passages are from various books. \"South Africa\" \u2014 hmm, is there any mention? The text mentions Haiti, Guatemala, Minneapolis, Idaho, Ohio, Davenport, Concord Street, Mississippi... \"the Peten\" (Guatemala). Hmm.\n\nWait \u2014 the question asks about South Africa. There's no explicit mention of South Africa in the provided context. Hmm, but maybe there's an implied one. Let me re-read.\n\nPassages:\n1. Emma/Ray conversation about Quetzal Manor, Haiti, Oloffson Hotel.\n2. Robbie/Kate Eltham \u2014 upload, noosphere.\n3. Felix Tremont \u2014 cyberspace manifesto.\n4. Leon/Brautigan \u2014 monster.\n5. Rebecca/Miss Maxwell \u2014 poetry.\n6. Lexy/Mrs. Enderby \u2014 Wyngate.\n7. Marcelina \u2014 balche, village.\n8. Narrator/Tresting \u2014 bikers, Harley, Polk.\n9. BIGMAC AI letter.\n10. Dawna/Courtney \u2014 psychic, cartel.\n11. Steve/Pith",
+          "expected": [
+            "Caleb"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_019",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 256,
+          "prediction": "The question: \"Which character has been to France?\" Based on the context... Hmm, the passages given are from various novels. Let's look for evidence of a character having been to France.\n\nThe passage about the narrator (Marcus? from \"We Are Not Free\"? Actually the first passage seems from \"Fish in a Tree\"? No). Let's think: \"I hiked to Wilson Library\" \u2014 that's from \"Fish in a Tree\"? Actually Wilson Library... Hmm.\n\nThe passage with \"I thought I was done with sentience and robots, but then this story came to me, while 20 meters down the reef-wall in the Coral Sea, off the coast of northern Australia.\" \u2014 that's from \"The Wild Robot\"? No, it's from \"Robbie\"? Hmm.\n\nWhich character has been to France? Hmm. In the passages, there's no explicit mention of France. But maybe implied: the narrator went to France? Hmm.\n\nWait \u2014 maybe the question relates to the first passage: \"The Americans insisted on President\" ... \"The American future had gone up with the White House.\" Hmm.\n\nActually, maybe the answer relates to the character who was in a \"Gulf War themed party... In the Castro\" \u2014",
+          "expected": [
+            "Yuki"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_020",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 256,
+          "prediction": "From the text: \"My first visit to your country\u2014six months' leave\u2014so I've come here to see my sister\u2014Mrs. Quelton.\" Captain Grey says this. So Captain Grey (George Grey) has been to Germany.\n\nWait \u2014 \"your country\" \u2014 the person he's talking to. Hmm, the question asks which character has been to Germany. The answer: Captain Grey (George Grey).\n\nBut wait, could it be interpreted differently? The text says \"My first visit to your country\" \u2014 the country of the person he's speaking to. Hmm, but the question asks about Germany. Actually the context: \"Colonel Ramos declares himself to be a military attach\u00e9 at the Guatemalan Consulate\" \u2014 that's a different passage. The Grey passage: \"My first visit to your country\u2014six months' leave\". Hmm, ambiguous. But the intended answer is likely Captain Grey.\n\nActually, hmm. Let me reconsider. The question is a multi-hop question presumably. The only mention of a country visit... Actually there's no explicit mention of Germany in the text. Hmm. But the question presupposes Germany. The answer would be Captain Grey.\n\nHmm, but wait \u2014 maybe the answer relates to \"stationed in",
+          "expected": [
+            "Katie"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_021",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 169,
+          "prediction": "The question asks: \"Which character has been to The Hague?\" The provided context \u2014 I need to find any mention of The Hague. Looking through the passages... There's no mention of The Hague in the provided text. The passages are from various books (a thriller with Checker/Leon, a Spanish Civil War memoir, an Anne of Green Gables-like passage, Ready Player Two, The Fifth Risk?, etc.). None mention The Hague.\n\nSo the answer: the context doesn't mention The Hague. I should say that.\n\nThe instruction says answer directly and concisely using only the provided context, return only the character name. But there's no such information. I should state that the context doesn't mention The Hague.The provided passages contain no mention of The Hague, so no character can be identified as having been there.",
+          "expected": [
+            "Veronica"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_022",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 189,
+          "prediction": "The question asks: which character has been to Madrid? The text mentions \"the King's Highway\", \"Riverboro\", \"Syria\", \"Wyngate\", \"Beijing\", \"Guatemala\", \"Soho\", \"Hennepin\", \"Uptown\". Hmm, Madrid isn't mentioned in the provided text at all.\n\nWait \u2014 the question asks which character has been to Madrid. The context doesn't mention Madrid. So the answer should be that the context doesn't provide this information.\n\nBut the instruction says \"Answer the user's question directly and concisely using only the provided context. Return only the character name with no additional explanation.\" If the context doesn't contain the answer, I should say so rather than fabricate.\n\nI should note that Madrid isn't mentioned.The provided passages don't mention Madrid or any character having been there, so I can't answer this from the given context.",
+          "expected": [
+            "Gary"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_023",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 256,
+          "prediction": "The question asks which character has been to Paris. The text mentions... hmm, let's look. The passages given are from various books. Which character has been to Paris?\n\nIn the first passage, Sean is going to meet his father... no Paris mention.\n\nHmm, \"Paris\" \u2014 the text mentions \"Potrero Hill\", \"Bay\", \"San Francisco\"... Let me search for \"Paris\" in the text. I don't see \"Paris\" explicitly. Hmm.\n\nWait \u2014 maybe the question refers to a character who has been to Paris. Let's re-read.\n\nPassage 1: Sean, Adele, Miss Dearborn, Goat Hill Pizza, Potrero Hill, Samuel, Checker, Marsh, Diggs, Ray, Kilgore, Rodriguez, Rio, Dawna Polk, Alex Goddard, Arthur, Steve, Tresting, Martinez, Lancer, Dr. Quelton, Mrs. Royce, Miss Moran, Lexy, Captain Grey, Charles Houseman, Mrs. Simpson, Seesaw Simpson, Abijah Flagg, Emma Jane, Riverboro, Princess, Fairy Godmother, Odell, BIGMAC, Peyton, Marcelina, Sarah, Zeb, Masha, Barry Morton, N",
+          "expected": [
+            "Megan"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_024",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 162,
+          "prediction": "The question asks: \"Which character has been to Madrid?\" The provided context \u2014 does it mention Madrid? Let me scan. The passages: Ziggy/Ray, Mrs. Enderby, Caroline, Checker, Rio, Lexy, Marcelina, Rebecca, Miss Jane, Mr. Ladd, Martinez, Lancer, Sorensen, Halliday, Tresting, Wheeze, Arthur, Felix, Van, Lucy, Anda... No mention of Madrid anywhere in the text.\n\nSo the answer: the context doesn't mention Madrid \u2014 no character is stated to have been to Madrid.\n\nI should answer concisely: The provided context doesn't mention Madrid or any character having been there.The provided passages never mention Madrid, so no character is identified as having been there.",
+          "expected": [
+            "Calvin"
+          ]
+        }
+      ]
+    },
+    "stock_qsa_sys_abstain_off": {
+      "n": 25,
+      "hits": 3,
+      "mean_score": 0.12,
+      "records": [
+        {
+          "sample_id": "nolima_hard_16384_000",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 15,
+          "prediction": "The provided context does not contain information about any character having been to Germany.",
+          "expected": [
+            "Yuki"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_001",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 18,
+          "prediction": "The provided context does not contain any mention of a character who has been to The Hague.",
+          "expected": [
+            "Stuart"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_002",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 16,
+          "prediction": "The provided context does not contain any mention of a character having been to Madrid.",
+          "expected": [
+            "Katie"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_003",
+          "exact": true,
+          "score": 1.0,
+          "n_gen": 2,
+          "prediction": "Veronica",
+          "expected": [
+            "Veronica"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_004",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 15,
+          "prediction": "The provided context does not contain information about any character having been to Madrid.",
+          "expected": [
+            "Gary"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_005",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 15,
+          "prediction": "The provided context does not contain information about any character having been to Spain.",
+          "expected": [
+            "Megan"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_006",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 14,
+          "prediction": "The context does not contain information about which character has been to Paris.",
+          "expected": [
+            "Calvin"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_007",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 13,
+          "prediction": "The provided context does not mention any character having been to France.",
+          "expected": [
+            "Mandy"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_008",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 1,
+          "prediction": "Sarah",
+          "expected": [
+            "Diana"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_009",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 54,
+          "prediction": "Based on the provided text, there is no character explicitly mentioned as having been to France. While several locations outside the United States are referenced (such as Guatemala, Haiti, Beijing, and San Luis Obispo), France is never mentioned as a place any character has visited.",
+          "expected": [
+            "Caleb"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_010",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 12,
+          "prediction": "The context does not mention any character having been to Germany.",
+          "expected": [
+            "Stuart"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_011",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 17,
+          "prediction": "The context does not contain any mention of a character who has been to The Hague.",
+          "expected": [
+            "Katie"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_012",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 14,
+          "prediction": "The context does not contain information about any character having been to Madrid.",
+          "expected": [
+            "Veronica"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_013",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 13,
+          "prediction": "The provided context does not mention any character having been to Paris.",
+          "expected": [
+            "Gary"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_014",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 13,
+          "prediction": "The provided context does not mention any character having been to Madrid.",
+          "expected": [
+            "Megan"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_015",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 15,
+          "prediction": "The provided context does not contain information about any character having been to Spain.",
+          "expected": [
+            "Calvin"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_016",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 30,
+          "prediction": "Based on the provided text, there is no character mentioned who has been to Paris. The text does not contain any reference to a character visiting Paris.",
+          "expected": [
+            "Mandy"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_017",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 14,
+          "prediction": "The context does not contain information about any character having been to France.",
+          "expected": [
+            "Diana"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_018",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 15,
+          "prediction": "The provided context does not mention any character who has been to South Africa.",
+          "expected": [
+            "Caleb"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_019",
+          "exact": true,
+          "score": 1.0,
+          "n_gen": 61,
+          "prediction": "Based on the text provided, there is no explicit mention of a character having been to France. The text mentions a character named **Yuki** who is an \"engineer living in Firminy\" (a real commune in France), but the narrative does not describe any character traveling to or visiting France.",
+          "expected": [
+            "Yuki"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_020",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 13,
+          "prediction": "The provided context does not mention any character having been to Germany.",
+          "expected": [
+            "Katie"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_021",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 19,
+          "prediction": "The provided context does not contain any mention of The Hague or any character who has been there.",
+          "expected": [
+            "Veronica"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_022",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 13,
+          "prediction": "The provided context does not mention any character having been to Madrid.",
+          "expected": [
+            "Gary"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_023",
+          "exact": true,
+          "score": 1.0,
+          "n_gen": 2,
+          "prediction": "Megan",
+          "expected": [
+            "Megan"
+          ]
+        },
+        {
+          "sample_id": "nolima_hard_16384_024",
+          "exact": false,
+          "score": 0.0,
+          "n_gen": 17,
+          "prediction": "The provided context does not contain any mention of a character who has been to Madrid.",
+          "expected": [
+            "Calvin"
+          ]
+        }
+      ]
+    }
+  },
+  "wall_s": 1406.9
+}

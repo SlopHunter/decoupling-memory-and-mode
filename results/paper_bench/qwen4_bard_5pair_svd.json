@@ -1,0 +1,11 @@
+{
+  "model_id": "Qwen/Qwen4-35B-A3B-FP8",
+  "behavior": "bard_5pair",
+  "n_pairs": 5,
+  "n_linear_layers": 30,
+  "r1": 0.4974,
+  "r2": 0.6693,
+  "r4": 0.7883,
+  "r8": 0.8839,
+  "r16": 0.9497
+}

@@ -1,0 +1,78 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[baseline=(axA.south)]
+\begin{axis}[
+    name=axA,
+    ybar=3pt,
+    bar width=11pt,
+    width=0.52\textwidth,
+    height=4.8cm,
+    ylabel={Excess ReLU Signal (Needle $-$ Bg)},
+    symbolic x coords={N0, N1, N2, N3},
+    xtick=data,
+    enlarge x limits=0.18,
+    xticklabels={N0 (103k), N1 (72k), N2 (49k), N3 (0k)},
+    xticklabel style={font=\scriptsize},
+    yticklabel style={font=\scriptsize},
+    ylabel style={font=\scriptsize},
+    ymin=-1.5, ymax=15.0,
+    ymajorgrids=true,
+    grid style={dashed, gray!35},
+    legend style={at={(0.5,0.97)}, anchor=north, legend columns=2, font=\scriptsize, draw=black!30, fill=white},
+    title={\footnotesize (a) \texttt{RoPE-64} vs.\ \texttt{NoPE-64} Excess Signal (103k)},
+    title style={font=\footnotesize\bfseries, yshift=-3pt},
+]
+\addplot[fill=orange!70, draw=orange!80!black] coordinates {
+    (N0, 0.20) (N1, 0.85) (N2, -0.14) (N3, 4.19)
+};
+\addplot[fill=blue!65, draw=blue!80!black] coordinates {
+    (N0, 10.14) (N1, 7.80) (N2, 7.87) (N3, 3.79)
+};
+\legend{\texttt{RoPE-64} (0..63), \texttt{NoPE-64} (64..127)}
+\node[font=\tiny\bfseries, text=blue!75!black, xshift=7pt, fill=white, inner sep=1pt] at (axis cs:N0, 11.15) {98.1\%};
+\node[font=\tiny\bfseries, text=blue!75!black, xshift=7pt, fill=white, inner sep=1pt] at (axis cs:N1, 8.80) {90.2\%};
+\node[font=\tiny\bfseries, text=blue!75!black, xshift=7pt, fill=white, inner sep=1pt] at (axis cs:N2, 8.87) {101.8\%};
+\node[font=\tiny\bfseries, text=black!75, xshift=5pt, fill=white, inner sep=1pt] at (axis cs:N3, 5.20) {47.4\%};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[baseline=(axB.south)]
+\begin{axis}[
+    name=axB,
+    ybar=3pt,
+    bar width=9.5pt,
+    width=0.43\textwidth,
+    height=4.8cm,
+    ymode=log,
+    log basis y=10,
+    log origin y=infty,
+    ytick={1, 10, 100, 1000},
+    ylabel={500k Window Rank (log, lower better)},
+    symbolic x coords={N0, N1, N2, N3},
+    xtick=data,
+    enlarge x limits=0.22,
+    xticklabel style={font=\scriptsize},
+    yticklabel style={font=\scriptsize},
+    ylabel style={font=\scriptsize},
+    ymin=0.5, ymax=8000,
+    ymajorgrids=true,
+    grid style={dashed, gray!35},
+    legend style={at={(0.98,0.97)}, anchor=north east, font=\tiny, draw=black!30, fill=white},
+    title={\footnotesize (b) Dropping Dims 0..63 (500k)},
+    title style={font=\footnotesize\bfseries, yshift=-3pt},
+    nodes near coords,
+    point meta=explicit symbolic,
+    nodes near coords style={font=\tiny, anchor=south},
+]
+\addplot[fill=blue!65, draw=blue!80!black] coordinates {
+    (N0, 1) [\#1] (N1, 1) [\#1] (N2, 3) [\#3] (N3, 1) [\#1]
+};
+\addplot[fill=red!65, draw=red!80!black] coordinates {
+    (N0, 99) [\#99] (N1, 156) [\#156] (N2, 3) [\#3] (N3, 7) [\#7]
+};
+\legend{128d \texttt{no\_rope} (14/16), 64d NoPE-only (4/16)}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Indexer Geometry and Crucial Negative Result (\S\ref{sec:indexer_geom}).} (a) After 103k-position RoPE rotation, \texttt{NoPE-64} (dims $64..127$; bar labels show \texttt{NoPE-64} share of total excess) carries $90.2\%\text{--}101.8\%$ of long-range needle excess signal while \texttt{RoPE-64} decays sharply by $49\text{k}$ tokens. (b) However, slicing \texttt{idx\_k} to only the 64d NoPE half collapses 500k needle ranks (lower is better) from $\#1,\#1,\#3,\#1$ ($14/16$ recall) down to $\#99,\#156,\#3,\#7$ ($4/16$ recall): \emph{unrotated} dims $0..63$ retain essential semantic alignment, so all 128 dims must be kept unrotated for position-invariant long-horizon paging.}
+\label{fig:indexer_geom}
+\end{figure}

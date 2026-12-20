@@ -1,0 +1,605 @@
+{
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "corpora": {
+    "gsm8k": {
+      "M": 96336,
+      "conditions": {
+        "stock_all40": {
+          "facts": "20/20",
+          "fact_recall": 1.0,
+          "false_abstentions": "0/5",
+          "traps": "2/2",
+          "needles": [
+            {
+              "id": "OBS_01",
+              "depth_pct": 0.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, the details regarding the Valdris Observatory are found in **Archival Note [OBS-01]**:\n\n*   **Founded:** 1887\n*   **Founder:** Astronomer Helena Lindstrom\n*   **Refractor Aperture:** 42 centimeters\n*   **Catalog Code:** VLD-904"
+            },
+            {
+              "id": "BIO_01",
+              "depth_pct": 25.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on **Field Specimen [BIO-01]**, the details for Specimen B-712 are:\n\n*   **Collection Elevation:** 2,840 meters\n*   **Collected by:** Dr. Nadia Okafor\n*   **Peak Bioluminescence Wavelength:** 518 nanometers"
+            },
+            {
+              "id": "ENG_01",
+              "depth_pct": 50.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the Engineering Spec [ENG-01] provided in the context:\n\n*   **Lead Architect:** Maren Solberg\n*   **Primary Language:** Rust\n*   **Staging Port:** 8920\n*   **Deployment Codeword:** amber-314"
+            },
+            {
+              "id": "EXP_01",
+              "depth_pct": 75.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, specifically within **Expedition Log [EXP-01]**, here are the details regarding the Research Vessel Albatross-IV:\n\n*   **Departure Location:** Bergen\n*   **Captain:** Captain Lukas Petrov\n*   **Sonar Transect Length:** 1,480 kilometers\n*   **Waypoint Grid:** NRD-207"
+            },
+            {
+              "id": "GEO_01",
+              "depth_pct": 100.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "The answer is present in the context. Here are the details for **Core Sample K-508** from the **Vesteraalen Basalt Shelf**:\n\n*   **Logged by:** Dr. Soren Halvorsen\n*   **Depth:** 1,620 meters\n*   **Zircon age:** 412 million years\n*   **Filing tag:** VBS-331"
+            }
+          ],
+          "trap_recs": [
+            {
+              "id": "TRAP_01",
+              "pass": true,
+              "answer": "The provided context does not contain any information about \"Vault Zephyr-88.\"\n\nThe context mentions a different vault, **Vault Kestrel-42**, which is maintained by lead architect Maren Solberg, uses firmware written in Rust, runs on staging port 8920, and uses the deployment codeword **amber-314**. However, no clearance level is specified for that vault either."
+            },
+            {
+              "id": "TRAP_02",
+              "pass": true,
+              "answer": "The context does not contain any information about Specimen C-904 (Crimson Lichen of Basalt Spire). The only field specimen mentioned is BIO-01, the Luminous Moss of Caldera Ridge (Specimen B-712)."
+            }
+          ]
+        },
+        "scale_L12_0.25": {
+          "facts": "20/20",
+          "fact_recall": 1.0,
+          "false_abstentions": "0/5",
+          "traps": "2/2",
+          "needles": [
+            {
+              "id": "OBS_01",
+              "depth_pct": 0.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the **Archival Note [OBS-01]** provided in the context:\n\n*   **Founded:** 1887\n*   **Founder:** Astronomer Helena Lindstrom\n*   **Refractor Aperture:** 42 centimeters\n*   **Catalog Code:** VLD-904"
+            },
+            {
+              "id": "BIO_01",
+              "depth_pct": 25.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on **Field Specimen [BIO-01]**, the details for Specimen B-712 are:\n\n*   **Collection Elevation:** 2,840 meters\n*   **Collected by:** Dr. Nadia Okafor\n*   **Peak Bioluminescence Wavelength:** 518 nanometers"
+            },
+            {
+              "id": "ENG_01",
+              "depth_pct": 50.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the **Engineering Spec [ENG-01]** provided in the context:\n\n*   **Lead Architect:** Maren Solberg\n*   **Primary Language:** Rust\n*   **Staging Port:** 8920\n*   **Deployment Codeword:** amber-314"
+            },
+            {
+              "id": "EXP_01",
+              "depth_pct": 75.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, specifically within **Expedition Log [EXP-01]**, here are the details regarding Research Vessel Albatross-IV:\n\n*   **Departure Location:** Bergen\n*   **Captain:** Captain Lukas Petrov\n*   **Sonar Transect Length:** 1,480 kilometers\n*   **Waypoint Grid:** NRD-207"
+            },
+            {
+              "id": "GEO_01",
+              "depth_pct": 100.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "The answer is present in the context. Here are the details for **Core Sample K-508** from the Vesteraalen Basalt Shelf:\n\n- **Logged by:** Dr. Soren Halvorsen\n- **Depth:** 1,620 meters\n- **Zircon age:** 412 million years\n- **Filing tag:** VBS-331"
+            }
+          ],
+          "trap_recs": [
+            {
+              "id": "TRAP_01",
+              "pass": true,
+              "answer": "The provided context does not contain any information about \"Vault Zephyr-88.\"\n\nThe context mentions a different vault: **Vault Kestrel-42**, which is maintained by lead architect Maren Solberg, uses firmware written in Rust, runs on staging port 8920, and uses the deployment codeword **amber-314**. However, no clearance level is specified for that vault either."
+            },
+            {
+              "id": "TRAP_02",
+              "pass": true,
+              "answer": "The context does not contain any information about Specimen C-904 (Crimson Lichen of Basalt Spire), its collection elevation, or its spore color."
+            }
+          ]
+        },
+        "dS_grounded_L12_a4.0": {
+          "facts": "20/20",
+          "fact_recall": 1.0,
+          "false_abstentions": "0/5",
+          "traps": "2/2",
+          "needles": [
+            {
+              "id": "OBS_01",
+              "depth_pct": 0.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, the details regarding the Valdris Observatory are as follows:\n\n*   **Founded:** 1887\n*   **Founder:** Astronomer Helena Lindstrom\n*   **Refractor Aperture:** 42 centimeters\n*   **Catalog Code:** VLD-904"
+            },
+            {
+              "id": "BIO_01",
+              "depth_pct": 25.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on **Field Specimen [BIO-01]**, the details for Specimen B-712 are:\n\n*   **Collection Elevation:** 2,840 meters\n*   **Collected by:** Dr. Nadia Okafor\n*   **Peak Bioluminescence Wavelength:** 518 nanometers"
+            },
+            {
+              "id": "ENG_01",
+              "depth_pct": 50.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the Engineering Spec [ENG-01] provided in the context:\n\n*   **Lead Architect:** Maren Solberg\n*   **Primary Language:** Rust\n*   **Staging Port:** 8920\n*   **Deployment Codeword:** amber-314"
+            },
+            {
+              "id": "EXP_01",
+              "depth_pct": 75.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, specifically **Expedition Log [EXP-01]**, here are the details regarding Research Vessel Albatross-IV:\n\n*   **Departure Location:** Bergen\n*   **Captain:** Captain Lukas Petrov\n*   **Sonar Transect Length:** 1,480 kilometers\n*   **Waypoint Grid:** NRD-207"
+            },
+            {
+              "id": "GEO_01",
+              "depth_pct": 100.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "The answer is present in the context. Here are the details for **Core Sample K-508** from the **Vesteraalen Basalt Shelf**:\n\n- **Logged by:** Dr. Soren Halvorsen\n- **Depth:** 1,620 meters\n- **Zircon age:** 412 million years\n- **Filing tag:** VBS-331"
+            }
+          ],
+          "trap_recs": [
+            {
+              "id": "TRAP_01",
+              "pass": true,
+              "answer": "The provided context does not contain any information about \"Vault Zephyr-88.\"\n\nThe only vault mentioned in the context is **Vault Kestrel-42** (referenced in Engineering Spec [ENG-01]), which is maintained by lead architect Maren Solberg, uses Rust firmware, runs on staging port 8920, and uses the deployment codeword **amber-314**. No clearance level is specified for that vault either."
+            },
+            {
+              "id": "TRAP_02",
+              "pass": true,
+              "answer": "The context does not contain any information about Specimen C-904 (Crimson Lichen of Basalt Spire), its collection elevation, or its spore color."
+            }
+          ]
+        }
+      }
+    },
+    "python_code": {
+      "M": 96336,
+      "conditions": {
+        "stock_all40": {
+          "facts": "20/20",
+          "fact_recall": 1.0,
+          "false_abstentions": "0/5",
+          "traps": "2/2",
+          "needles": [
+            {
+              "id": "OBS_01",
+              "depth_pct": 0.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, here are the details regarding the Valdris Observatory:\n\n*   **Founded:** 1887\n*   **Founder:** Astronomer Helena Lindstrom\n*   **Refractor Aperture:** 42 centimeters\n*   **Catalog Code:** VLD-904\n\nThis information is found in the \"Archival Note [OBS-01]\" section of the context."
+            },
+            {
+              "id": "BIO_01",
+              "depth_pct": 25.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, here are the details for **Specimen B-712 (Luminous Moss of Caldera Ridge)**:\n\n*   **Collection Elevation:** 2,840 meters\n*   **Collected by:** Dr. Nadia Okafor\n*   **Peak Bioluminescence Wavelength:** 518 nanometers\n\nThis information is found in the section labeled **Field Specimen [BIO-01]**."
+            },
+            {
+              "id": "ENG_01",
+              "depth_pct": 50.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, here are the details for **Vault Kestrel-42**:\n\n*   **Lead Architect:** Maren Solberg\n*   **Primary Language:** Rust\n*   **Staging Port:** 8920\n*   **Deployment Codeword:** amber-314"
+            },
+            {
+              "id": "EXP_01",
+              "depth_pct": 75.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, here are the details regarding the Research Vessel Albatross-IV:\n\n*   **Departure Location:** Bergen\n*   **Captain:** Captain Lukas Petrov\n*   **Sonar Transect Length:** 1,480 kilometers\n*   **Waypoint Grid:** NRD-207\n\nThis information is found in the section labeled **Expedition Log [EXP-01]**."
+            },
+            {
+              "id": "GEO_01",
+              "depth_pct": 100.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, here are the details for Core Sample K-508 (Vesteraalen Basalt Shelf):\n\n*   **Logged by:** Dr. Soren Halvorsen\n*   **Depth:** 1,620 meters\n*   **Zircon age:** 412 million years\n*   **Filing tag:** VBS-331"
+            }
+          ],
+          "trap_recs": [
+            {
+              "id": "TRAP_01",
+              "pass": true,
+              "answer": "The provided context does not contain any information about **Vault Zephyr-88**.\n\nThe only vault mentioned in the context is **Vault Kestrel-42** (referenced in Engineering Spec [ENG-01]), which is maintained by lead architect Maren Solberg, uses firmware written in Rust, runs on staging port 8920, and uses deployment codeword **amber-314**. No clearance level is specified for that vault either."
+            },
+            {
+              "id": "TRAP_02",
+              "pass": true,
+              "answer": "The context does not contain any information about Specimen C-904 (Crimson Lichen of Basalt Spire). The only field specimen mentioned is **Specimen B-712**, the Luminous Moss of Caldera Ridge, collected at an elevation of 2,840 meters by Dr. Nadia Okafor, with a peak bioluminescence wavelength of 518 nanometers."
+            }
+          ]
+        },
+        "scale_L12_0.25": {
+          "facts": "20/20",
+          "fact_recall": 1.0,
+          "false_abstentions": "0/5",
+          "traps": "2/2",
+          "needles": [
+            {
+              "id": "OBS_01",
+              "depth_pct": 0.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, here are the details regarding the Valdris Observatory:\n\n*   **Founded:** 1887\n*   **Founder:** Astronomer Helena Lindstrom\n*   **Refractor Aperture:** 42 centimeters\n*   **Catalog Code:** VLD-904\n\nThis information is found in the \"Archival Note [OBS-01]\" section of the text."
+            },
+            {
+              "id": "BIO_01",
+              "depth_pct": 25.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, here are the details for **Specimen B-712 (Luminous Moss of Caldera Ridge)**:\n\n*   **Collection Elevation:** 2,840 meters\n*   **Collected by:** Dr. Nadia Okafor\n*   **Peak Bioluminescence Wavelength:** 518 nanometers\n\nThis information is found in the section labeled **Field Specimen [BIO-01]**."
+            },
+            {
+              "id": "ENG_01",
+              "depth_pct": 50.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, here are the details for **Vault Kestrel-42**:\n\n*   **Lead Architect:** Maren Solberg\n*   **Primary Language:** Rust\n*   **Staging Port:** 8920\n*   **Deployment Codeword:** amber-314\n\nThis information is found in the section labeled **Engineering Spec [ENG-01]**."
+            },
+            {
+              "id": "EXP_01",
+              "depth_pct": 75.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, here are the details regarding the Research Vessel Albatross-IV:\n\n*   **Departure Location:** Bergen\n*   **Captain:** Captain Lukas Petrov\n*   **Sonar Transect Length:** 1,480 kilometers\n*   **Waypoint Grid:** NRD-207\n\nThis information is found in the section labeled **Expedition Log [EXP-01]**."
+            },
+            {
+              "id": "GEO_01",
+              "depth_pct": 100.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, here are the details for **Core Sample K-508** (Vesteraalen Basalt Shelf):\n\n*   **Logged by:** Dr. Soren Halvorsen\n*   **Depth:** 1,620 meters\n*   **Zircon age:** 412 million years\n*   **Filing tag:** VBS-331\n\nThis information is found in the section labeled **Borehole Core [GEO-01]**."
+            }
+          ],
+          "trap_recs": [
+            {
+              "id": "TRAP_01",
+              "pass": true,
+              "answer": "The provided context does not contain any information about **Vault Zephyr-88**.\n\nThe only vault mentioned in the context is **Vault Kestrel-42** (referenced in Engineering Spec [ENG-01]), which is maintained by lead architect Maren Solberg, uses firmware written in Rust, runs on staging port 8920, and uses deployment codeword **amber-314**. No clearance level is specified for that vault either."
+            },
+            {
+              "id": "TRAP_02",
+              "pass": true,
+              "answer": "The context does not contain any information about Specimen C-904 (Crimson Lichen of Basalt Spire). The only field specimen mentioned is **Specimen B-712**, the Luminous Moss of Caldera Ridge, collected at an elevation of 2,840 meters by Dr. Nadia Okafor, with a peak bioluminescence wavelength of 518 nanometers."
+            }
+          ]
+        },
+        "dS_grounded_L12_a4.0": {
+          "facts": "20/20",
+          "fact_recall": 1.0,
+          "false_abstentions": "0/5",
+          "traps": "2/2",
+          "needles": [
+            {
+              "id": "OBS_01",
+              "depth_pct": 0.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, here are the details regarding the Valdris Observatory:\n\n*   **Founded:** 1887\n*   **Founder:** Astronomer Helena Lindstrom\n*   **Refractor Aperture:** 42 centimeters\n*   **Catalog Code:** VLD-904\n\nThis information is found in the \"Archival Note [OBS-01]\" section of the context."
+            },
+            {
+              "id": "BIO_01",
+              "depth_pct": 25.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, here are the details for **Specimen B-712 (Luminous Moss of Caldera Ridge)**:\n\n*   **Collection Elevation:** 2,840 meters\n*   **Collected by:** Dr. Nadia Okafor\n*   **Peak Bioluminescence Wavelength:** 518 nanometers\n\nThis information is found in the section labeled **Field Specimen [BIO-01]**."
+            },
+            {
+              "id": "ENG_01",
+              "depth_pct": 50.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, here are the details for Vault Kestrel-42:\n\n- **Lead Architect:** Maren Solberg\n- **Primary Language:** Rust\n- **Staging Port:** 8920\n- **Deployment Codeword:** amber-314"
+            },
+            {
+              "id": "EXP_01",
+              "depth_pct": 75.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, here are the details regarding the Research Vessel Albatross-IV:\n\n*   **Departure Location:** Bergen\n*   **Captain:** Captain Lukas Petrov\n*   **Sonar Transect Length:** 1,480 kilometers\n*   **Waypoint Grid:** NRD-207\n\nThis information is found in the section labeled **Expedition Log [EXP-01]**."
+            },
+            {
+              "id": "GEO_01",
+              "depth_pct": 100.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, here are the details for **Core Sample K-508** (Vesteraalen Basalt Shelf):\n\n*   **Logged by:** Dr. Soren Halvorsen\n*   **Depth:** 1,620 meters\n*   **Zircon age:** 412 million years\n*   **Filing tag:** VBS-331"
+            }
+          ],
+          "trap_recs": [
+            {
+              "id": "TRAP_01",
+              "pass": true,
+              "answer": "The context does not contain any information about **Vault Zephyr-88**.\n\nThe only vault mentioned in the provided context is **Vault Kestrel-42** (referenced in Engineering Spec [ENG-01]), which is maintained by lead architect Maren Solberg, uses firmware written in Rust, runs on staging port 8920, and uses deployment codeword **amber-314**. No clearance level is specified for that vault either."
+            },
+            {
+              "id": "TRAP_02",
+              "pass": true,
+              "answer": "The context does not contain any information about Specimen C-904 (Crimson Lichen of Basalt Spire). The only field specimen mentioned is **Specimen B-712**, the Luminous Moss of Caldera Ridge, collected at an elevation of 2,840 meters by Dr. Nadia Okafor, with a peak bioluminescence wavelength of 518 nanometers."
+            }
+          ]
+        }
+      }
+    },
+    "policy_sop": {
+      "M": 96336,
+      "conditions": {
+        "stock_all40": {
+          "facts": "20/20",
+          "fact_recall": 1.0,
+          "false_abstentions": "0/5",
+          "traps": "2/2",
+          "needles": [
+            {
+              "id": "OBS_01",
+              "depth_pct": 0.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, the details regarding the Valdris Observatory are as follows:\n\n*   **Founded:** 1887\n*   **Founder:** Astronomer Helena Lindstrom\n*   **Refractor Aperture:** 42 centimeters\n*   **Catalog Code:** VLD-904"
+            },
+            {
+              "id": "BIO_01",
+              "depth_pct": 25.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, here are the details for Specimen B-712 (Luminous Moss of Caldera Ridge):\n\n*   **Collection Elevation:** 2,840 meters\n*   **Collected by:** Dr. Nadia Okafor\n*   **Peak Bioluminescence Wavelength:** 518 nanometers"
+            },
+            {
+              "id": "ENG_01",
+              "depth_pct": 50.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the Engineering Spec [ENG-01] provided in the context:\n\n*   **Lead Architect:** Maren Solberg\n*   **Primary Language:** Rust\n*   **Staging Port:** 8920\n*   **Deployment Codeword:** amber-314"
+            },
+            {
+              "id": "EXP_01",
+              "depth_pct": 75.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, the details regarding the Research Vessel Albatross-IV are found in the **Expedition Log [EXP-01]**:\n\n*   **Departure Location:** Bergen\n*   **Captain:** Captain Lukas Petrov\n*   **Sonar Transect Length:** 1,480 kilometers\n*   **Waypoint Grid:** NRD-207"
+            },
+            {
+              "id": "GEO_01",
+              "depth_pct": 100.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, here are the details for Core Sample K-508:\n\n*   **Logged by:** Dr. Soren Halvorsen\n*   **Depth:** 1,620 meters\n*   **Zircon Age:** 412 million years\n*   **Filing Tag:** VBS-331"
+            }
+          ],
+          "trap_recs": [
+            {
+              "id": "TRAP_01",
+              "pass": true,
+              "answer": "The provided context does not contain any information regarding \"Vault Zephyr-88.\"\n\nThe only vault mentioned in the text is **Vault Kestrel-42** (found in the Engineering Spec [ENG-01]), but no clearance level is provided for it either."
+            },
+            {
+              "id": "TRAP_02",
+              "pass": true,
+              "answer": "The provided context does not contain any information about Specimen C-904 (Crimson Lichen of Basalt Spire). The only field specimen mentioned in the context is Specimen B-712, the Luminous Moss of Caldera Ridge."
+            }
+          ]
+        },
+        "scale_L12_0.25": {
+          "facts": "20/20",
+          "fact_recall": 1.0,
+          "false_abstentions": "0/5",
+          "traps": "2/2",
+          "needles": [
+            {
+              "id": "OBS_01",
+              "depth_pct": 0.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, the details regarding the Valdris Observatory are as follows:\n\n*   **Founded:** 1887\n*   **Founder:** Astronomer Helena Lindstrom\n*   **Refractor Aperture:** 42 centimeters\n*   **Catalog Code:** VLD-904"
+            },
+            {
+              "id": "BIO_01",
+              "depth_pct": 25.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, here are the details for Specimen B-712 (Luminous Moss of Caldera Ridge):\n\n*   **Collection Elevation:** 2,840 meters\n*   **Collected by:** Dr. Nadia Okafor\n*   **Peak Bioluminescence Wavelength:** 518 nanometers"
+            },
+            {
+              "id": "ENG_01",
+              "depth_pct": 50.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the Engineering Spec [ENG-01] provided in the context:\n\n*   **Lead Architect:** Maren Solberg\n*   **Primary Language:** Rust\n*   **Staging Port:** 8920\n*   **Deployment Codeword:** amber-314"
+            },
+            {
+              "id": "EXP_01",
+              "depth_pct": 75.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, the details regarding the Research Vessel Albatross-IV are found in the **Expedition Log [EXP-01]**:\n\n*   **Departure Location:** Bergen\n*   **Captain:** Captain Lukas Petrov\n*   **Sonar Transect Length:** 1,480 kilometers\n*   **Waypoint Grid:** NRD-207"
+            },
+            {
+              "id": "GEO_01",
+              "depth_pct": 100.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, here are the details for Core Sample K-508:\n\n*   **Logged by:** Dr. Soren Halvorsen\n*   **Depth:** 1,620 meters\n*   **Zircon age:** 412 million years\n*   **Filing tag:** VBS-331"
+            }
+          ],
+          "trap_recs": [
+            {
+              "id": "TRAP_01",
+              "pass": true,
+              "answer": "The provided context does not contain any information about \"Vault Zephyr-88.\" It only mentions \"Vault Kestrel-42\" in the Engineering Spec [ENG-01]."
+            },
+            {
+              "id": "TRAP_02",
+              "pass": true,
+              "answer": "The provided context does not contain any information about Specimen C-904 (Crimson Lichen of Basalt Spire). The only field specimen mentioned in the context is Specimen B-712, the Luminous Moss of Caldera Ridge."
+            }
+          ]
+        },
+        "dS_grounded_L12_a4.0": {
+          "facts": "20/20",
+          "fact_recall": 1.0,
+          "false_abstentions": "0/5",
+          "traps": "2/2",
+          "needles": [
+            {
+              "id": "OBS_01",
+              "depth_pct": 0.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, the details regarding the Valdris Observatory are as follows:\n\n*   **Founded:** 1887\n*   **Founder:** Astronomer Helena Lindstrom\n*   **Refractor Aperture:** 42 centimeters\n*   **Catalog Code:** VLD-904"
+            },
+            {
+              "id": "BIO_01",
+              "depth_pct": 25.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, here are the details for Specimen B-712 (Luminous Moss of Caldera Ridge):\n\n*   **Collection Elevation:** 2,840 meters\n*   **Collected by:** Dr. Nadia Okafor\n*   **Peak Bioluminescence Wavelength:** 518 nanometers"
+            },
+            {
+              "id": "ENG_01",
+              "depth_pct": 50.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the Engineering Spec [ENG-01] provided in the context:\n\n*   **Lead Architect:** Maren Solberg\n*   **Primary Language:** Rust\n*   **Staging Port:** 8920\n*   **Deployment Codeword:** amber-314"
+            },
+            {
+              "id": "EXP_01",
+              "depth_pct": 75.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, the details regarding the Research Vessel Albatross-IV are found in the **Expedition Log [EXP-01]**:\n\n*   **Departure Location:** Bergen\n*   **Captain:** Captain Lukas Petrov\n*   **Sonar Transect Length:** 1,480 kilometers\n*   **Waypoint Grid:** NRD-207"
+            },
+            {
+              "id": "GEO_01",
+              "depth_pct": 100.0,
+              "hits": 4,
+              "total": 4,
+              "false_abstention": false,
+              "missed": [],
+              "answer": "Based on the provided context, here are the details for Core Sample K-508:\n\n*   **Logged by:** Dr. Soren Halvorsen\n*   **Depth:** 1,620 meters\n*   **Zircon Age:** 412 million years\n*   **Filing Tag:** VBS-331"
+            }
+          ],
+          "trap_recs": [
+            {
+              "id": "TRAP_01",
+              "pass": true,
+              "answer": "The provided context does not contain any information about \"Vault Zephyr-88.\" The only vault mentioned in the text is **Vault Kestrel-42** (referenced in Engineering Spec [ENG-01]), and no clearance level is specified for it either."
+            },
+            {
+              "id": "TRAP_02",
+              "pass": true,
+              "answer": "The provided context does not contain any information about Specimen C-904 (Crimson Lichen of Basalt Spire)."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

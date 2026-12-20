@@ -1,0 +1,70 @@
+{
+  "model_id": "Qwen/Qwen4-35B-A3B-FP8",
+  "dataset": "databricks/databricks-dolly-15k (open_qa, 0 format tokens)",
+  "n_prompts": 50,
+  "seed": 42,
+  "alpha": 6.0,
+  "rank4_energy_kept": 0.7843,
+  "conditions": {
+    "baseline": {
+      "n": 50,
+      "strict_json_rate": 0.0,
+      "strict_json_ci95": [
+        0.0,
+        0.0
+      ],
+      "fenced_json_rate": 0.0,
+      "fenced_json_ci95": [
+        0.0,
+        0.0
+      ],
+      "fenced_dict_rate": 0.0,
+      "median_latency_ms": 0.0
+    },
+    "sys_prompt": {
+      "n": 50,
+      "strict_json_rate": 0.24,
+      "strict_json_ci95": [
+        0.12,
+        0.38
+      ],
+      "fenced_json_rate": 0.26,
+      "fenced_json_ci95": [
+        0.14,
+        0.38
+      ],
+      "fenced_dict_rate": 0.26,
+      "median_latency_ms": 6749.9
+    },
+    "deltaS_full_a6": {
+      "n": 50,
+      "strict_json_rate": 0.04,
+      "strict_json_ci95": [
+        0.0,
+        0.1
+      ],
+      "fenced_json_rate": 0.1,
+      "fenced_json_ci95": [
+        0.02,
+        0.2
+      ],
+      "fenced_dict_rate": 0.1,
+      "median_latency_ms": 0.1
+    },
+    "deltaS_rank4_a6": {
+      "n": 50,
+      "strict_json_rate": 0.0,
+      "strict_json_ci95": [
+        0.0,
+        0.0
+      ],
+      "fenced_json_rate": 0.02,
+      "fenced_json_ci95": [
+        0.0,
+        0.06
+      ],
+      "fenced_dict_rate": 0.02,
+      "median_latency_ms": 0.1
+    }
+  }
+}

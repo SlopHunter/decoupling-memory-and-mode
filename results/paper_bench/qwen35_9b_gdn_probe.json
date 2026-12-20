@@ -1,0 +1,709 @@
+{
+  "model_id": "Qwen/Qwen3.5-9B",
+  "svd": {
+    "json": {
+      "n_gdn_layers": 24,
+      "state_shape": "[32, 128, 128]",
+      "mean_r1": 0.6158,
+      "mean_r2": 0.7946,
+      "mean_r4": 0.8923,
+      "mean_r8": 0.9544,
+      "mean_r16": 0.9854,
+      "mean_curve_r1_16": {
+        "r1": 0.6158,
+        "r2": 0.7946,
+        "r3": 0.856,
+        "r4": 0.8923,
+        "r5": 0.916,
+        "r6": 0.9328,
+        "r7": 0.9451,
+        "r8": 0.9544,
+        "r9": 0.9616,
+        "r10": 0.9673,
+        "r11": 0.9719,
+        "r12": 0.9756,
+        "r13": 0.9787,
+        "r14": 0.9813,
+        "r15": 0.9835,
+        "r16": 0.9854
+      },
+      "per_layer": {
+        "0": {
+          "frob": 105.32,
+          "r1": 0.9955,
+          "r2": 0.9989,
+          "r4": 0.9999,
+          "r8": 1.0,
+          "r16": 1.0
+        },
+        "1": {
+          "frob": 2.054,
+          "r1": 0.7003,
+          "r2": 0.8474,
+          "r4": 0.9359,
+          "r8": 0.9745,
+          "r16": 0.9912
+        },
+        "2": {
+          "frob": 2.169,
+          "r1": 0.8689,
+          "r2": 0.9486,
+          "r4": 0.9749,
+          "r8": 0.9895,
+          "r16": 0.9967
+        },
+        "4": {
+          "frob": 1.695,
+          "r1": 0.7191,
+          "r2": 0.8516,
+          "r4": 0.9245,
+          "r8": 0.9715,
+          "r16": 0.9927
+        },
+        "5": {
+          "frob": 1.832,
+          "r1": 0.6203,
+          "r2": 0.768,
+          "r4": 0.8859,
+          "r8": 0.9579,
+          "r16": 0.9892
+        },
+        "6": {
+          "frob": 2.163,
+          "r1": 0.6053,
+          "r2": 0.7366,
+          "r4": 0.8478,
+          "r8": 0.93,
+          "r16": 0.977
+        },
+        "8": {
+          "frob": 4.171,
+          "r1": 0.6469,
+          "r2": 0.7859,
+          "r4": 0.8867,
+          "r8": 0.9531,
+          "r16": 0.9844
+        },
+        "9": {
+          "frob": 2.154,
+          "r1": 0.6074,
+          "r2": 0.7635,
+          "r4": 0.8695,
+          "r8": 0.9428,
+          "r16": 0.9818
+        },
+        "10": {
+          "frob": 2.015,
+          "r1": 0.5808,
+          "r2": 0.7494,
+          "r4": 0.8726,
+          "r8": 0.9463,
+          "r16": 0.9825
+        },
+        "12": {
+          "frob": 1.746,
+          "r1": 0.5447,
+          "r2": 0.7244,
+          "r4": 0.8444,
+          "r8": 0.9291,
+          "r16": 0.9761
+        },
+        "13": {
+          "frob": 1.826,
+          "r1": 0.4977,
+          "r2": 0.6793,
+          "r4": 0.8383,
+          "r8": 0.9286,
+          "r16": 0.9763
+        },
+        "14": {
+          "frob": 2.244,
+          "r1": 0.5706,
+          "r2": 0.7384,
+          "r4": 0.8549,
+          "r8": 0.9386,
+          "r16": 0.9814
+        },
+        "16": {
+          "frob": 1.675,
+          "r1": 0.5092,
+          "r2": 0.7131,
+          "r4": 0.8458,
+          "r8": 0.934,
+          "r16": 0.9793
+        },
+        "17": {
+          "frob": 2.092,
+          "r1": 0.5307,
+          "r2": 0.7292,
+          "r4": 0.8678,
+          "r8": 0.9466,
+          "r16": 0.9849
+        },
+        "18": {
+          "frob": 2.362,
+          "r1": 0.6149,
+          "r2": 0.7999,
+          "r4": 0.8959,
+          "r8": 0.9571,
+          "r16": 0.9872
+        },
+        "20": {
+          "frob": 7.78,
+          "r1": 0.5316,
+          "r2": 0.7728,
+          "r4": 0.8827,
+          "r8": 0.9522,
+          "r16": 0.986
+        },
+        "21": {
+          "frob": 7.57,
+          "r1": 0.5773,
+          "r2": 0.8232,
+          "r4": 0.9137,
+          "r8": 0.968,
+          "r16": 0.9912
+        },
+        "22": {
+          "frob": 4.98,
+          "r1": 0.5705,
+          "r2": 0.7961,
+          "r4": 0.8948,
+          "r8": 0.9565,
+          "r16": 0.9863
+        },
+        "24": {
+          "frob": 8.464,
+          "r1": 0.535,
+          "r2": 0.7874,
+          "r4": 0.8954,
+          "r8": 0.9589,
+          "r16": 0.9868
+        },
+        "25": {
+          "frob": 7.937,
+          "r1": 0.5798,
+          "r2": 0.804,
+          "r4": 0.903,
+          "r8": 0.9602,
+          "r16": 0.9865
+        },
+        "26": {
+          "frob": 7.502,
+          "r1": 0.6362,
+          "r2": 0.8527,
+          "r4": 0.9229,
+          "r8": 0.9662,
+          "r16": 0.9879
+        },
+        "28": {
+          "frob": 8.773,
+          "r1": 0.5432,
+          "r2": 0.7562,
+          "r4": 0.855,
+          "r8": 0.9297,
+          "r16": 0.9731
+        },
+        "29": {
+          "frob": 5.008,
+          "r1": 0.5966,
+          "r2": 0.8256,
+          "r4": 0.9018,
+          "r8": 0.9541,
+          "r16": 0.9838
+        },
+        "30": {
+          "frob": 6.268,
+          "r1": 0.5962,
+          "r2": 0.8182,
+          "r4": 0.901,
+          "r8": 0.9601,
+          "r16": 0.9863
+        }
+      }
+    },
+    "antislop": {
+      "n_gdn_layers": 24,
+      "state_shape": "[32, 128, 128]",
+      "mean_r1": 0.6035,
+      "mean_r2": 0.7793,
+      "mean_r4": 0.8775,
+      "mean_r8": 0.9422,
+      "mean_r16": 0.9788,
+      "mean_curve_r1_16": {
+        "r1": 0.6035,
+        "r2": 0.7793,
+        "r3": 0.8422,
+        "r4": 0.8775,
+        "r5": 0.9017,
+        "r6": 0.9191,
+        "r7": 0.932,
+        "r8": 0.9422,
+        "r9": 0.9503,
+        "r10": 0.9567,
+        "r11": 0.9621,
+        "r12": 0.9666,
+        "r13": 0.9704,
+        "r14": 0.9736,
+        "r15": 0.9764,
+        "r16": 0.9788
+      },
+      "per_layer": {
+        "0": {
+          "frob": 57.097,
+          "r1": 0.9915,
+          "r2": 0.9994,
+          "r4": 0.9997,
+          "r8": 0.9999,
+          "r16": 1.0
+        },
+        "1": {
+          "frob": 1.412,
+          "r1": 0.7558,
+          "r2": 0.8796,
+          "r4": 0.9394,
+          "r8": 0.9688,
+          "r16": 0.9851
+        },
+        "2": {
+          "frob": 1.402,
+          "r1": 0.8446,
+          "r2": 0.9422,
+          "r4": 0.9733,
+          "r8": 0.9875,
+          "r16": 0.9954
+        },
+        "4": {
+          "frob": 1.587,
+          "r1": 0.7273,
+          "r2": 0.8679,
+          "r4": 0.9365,
+          "r8": 0.9722,
+          "r16": 0.9908
+        },
+        "5": {
+          "frob": 1.609,
+          "r1": 0.6313,
+          "r2": 0.7814,
+          "r4": 0.8847,
+          "r8": 0.9546,
+          "r16": 0.9858
+        },
+        "6": {
+          "frob": 2.153,
+          "r1": 0.5526,
+          "r2": 0.7109,
+          "r4": 0.8265,
+          "r8": 0.9156,
+          "r16": 0.9714
+        },
+        "8": {
+          "frob": 3.53,
+          "r1": 0.6045,
+          "r2": 0.776,
+          "r4": 0.8794,
+          "r8": 0.9436,
+          "r16": 0.9785
+        },
+        "9": {
+          "frob": 2.326,
+          "r1": 0.5632,
+          "r2": 0.7558,
+          "r4": 0.867,
+          "r8": 0.9388,
+          "r16": 0.9787
+        },
+        "10": {
+          "frob": 2.322,
+          "r1": 0.6197,
+          "r2": 0.7791,
+          "r4": 0.8731,
+          "r8": 0.939,
+          "r16": 0.9787
+        },
+        "12": {
+          "frob": 1.851,
+          "r1": 0.5091,
+          "r2": 0.7135,
+          "r4": 0.8373,
+          "r8": 0.9217,
+          "r16": 0.9725
+        },
+        "13": {
+          "frob": 2.057,
+          "r1": 0.5456,
+          "r2": 0.7394,
+          "r4": 0.8563,
+          "r8": 0.9338,
+          "r16": 0.9774
+        },
+        "14": {
+          "frob": 2.527,
+          "r1": 0.537,
+          "r2": 0.7333,
+          "r4": 0.8501,
+          "r8": 0.9321,
+          "r16": 0.9787
+        },
+        "16": {
+          "frob": 1.738,
+          "r1": 0.5278,
+          "r2": 0.7435,
+          "r4": 0.8559,
+          "r8": 0.9332,
+          "r16": 0.9773
+        },
+        "17": {
+          "frob": 2.207,
+          "r1": 0.5396,
+          "r2": 0.7392,
+          "r4": 0.8644,
+          "r8": 0.9425,
+          "r16": 0.9829
+        },
+        "18": {
+          "frob": 2.134,
+          "r1": 0.5998,
+          "r2": 0.781,
+          "r4": 0.8781,
+          "r8": 0.9455,
+          "r16": 0.9821
+        },
+        "20": {
+          "frob": 6.134,
+          "r1": 0.5059,
+          "r2": 0.7265,
+          "r4": 0.8506,
+          "r8": 0.93,
+          "r16": 0.9744
+        },
+        "21": {
+          "frob": 4.989,
+          "r1": 0.5685,
+          "r2": 0.7668,
+          "r4": 0.8752,
+          "r8": 0.9431,
+          "r16": 0.9794
+        },
+        "22": {
+          "frob": 4.086,
+          "r1": 0.4959,
+          "r2": 0.7086,
+          "r4": 0.8436,
+          "r8": 0.9259,
+          "r16": 0.9723
+        },
+        "24": {
+          "frob": 6.877,
+          "r1": 0.4979,
+          "r2": 0.7202,
+          "r4": 0.8491,
+          "r8": 0.9289,
+          "r16": 0.972
+        },
+        "25": {
+          "frob": 5.897,
+          "r1": 0.5664,
+          "r2": 0.7456,
+          "r4": 0.8653,
+          "r8": 0.9381,
+          "r16": 0.9783
+        },
+        "26": {
+          "frob": 6.071,
+          "r1": 0.6708,
+          "r2": 0.8283,
+          "r4": 0.9026,
+          "r8": 0.9513,
+          "r16": 0.9804
+        },
+        "28": {
+          "frob": 6.912,
+          "r1": 0.5399,
+          "r2": 0.7291,
+          "r4": 0.8315,
+          "r8": 0.9092,
+          "r16": 0.9599
+        },
+        "29": {
+          "frob": 3.582,
+          "r1": 0.5721,
+          "r2": 0.7895,
+          "r4": 0.8731,
+          "r8": 0.935,
+          "r16": 0.9731
+        },
+        "30": {
+          "frob": 4.313,
+          "r1": 0.5165,
+          "r2": 0.7453,
+          "r4": 0.847,
+          "r8": 0.9217,
+          "r16": 0.9668
+        }
+      }
+    },
+    "bard": {
+      "n_gdn_layers": 24,
+      "state_shape": "[32, 128, 128]",
+      "mean_r1": 0.6243,
+      "mean_r2": 0.7914,
+      "mean_r4": 0.8853,
+      "mean_r8": 0.9464,
+      "mean_r16": 0.9808,
+      "mean_curve_r1_16": {
+        "r1": 0.6243,
+        "r2": 0.7914,
+        "r3": 0.851,
+        "r4": 0.8853,
+        "r5": 0.9081,
+        "r6": 0.9245,
+        "r7": 0.9368,
+        "r8": 0.9464,
+        "r9": 0.9539,
+        "r10": 0.96,
+        "r11": 0.9651,
+        "r12": 0.9693,
+        "r13": 0.9729,
+        "r14": 0.976,
+        "r15": 0.9786,
+        "r16": 0.9808
+      },
+      "per_layer": {
+        "0": {
+          "frob": 57.416,
+          "r1": 0.9958,
+          "r2": 0.9996,
+          "r4": 0.9998,
+          "r8": 0.9999,
+          "r16": 1.0
+        },
+        "1": {
+          "frob": 1.314,
+          "r1": 0.697,
+          "r2": 0.8306,
+          "r4": 0.9185,
+          "r8": 0.9656,
+          "r16": 0.9857
+        },
+        "2": {
+          "frob": 1.588,
+          "r1": 0.8452,
+          "r2": 0.9444,
+          "r4": 0.9735,
+          "r8": 0.9874,
+          "r16": 0.9953
+        },
+        "4": {
+          "frob": 1.509,
+          "r1": 0.7396,
+          "r2": 0.858,
+          "r4": 0.9305,
+          "r8": 0.9716,
+          "r16": 0.9915
+        },
+        "5": {
+          "frob": 1.464,
+          "r1": 0.6039,
+          "r2": 0.7528,
+          "r4": 0.8646,
+          "r8": 0.941,
+          "r16": 0.9812
+        },
+        "6": {
+          "frob": 1.892,
+          "r1": 0.5801,
+          "r2": 0.7137,
+          "r4": 0.8206,
+          "r8": 0.91,
+          "r16": 0.9687
+        },
+        "8": {
+          "frob": 2.492,
+          "r1": 0.596,
+          "r2": 0.7674,
+          "r4": 0.8683,
+          "r8": 0.9366,
+          "r16": 0.9763
+        },
+        "9": {
+          "frob": 2.094,
+          "r1": 0.6142,
+          "r2": 0.7653,
+          "r4": 0.8607,
+          "r8": 0.935,
+          "r16": 0.9773
+        },
+        "10": {
+          "frob": 1.879,
+          "r1": 0.6221,
+          "r2": 0.7686,
+          "r4": 0.8725,
+          "r8": 0.9391,
+          "r16": 0.9788
+        },
+        "12": {
+          "frob": 1.691,
+          "r1": 0.5537,
+          "r2": 0.7317,
+          "r4": 0.8462,
+          "r8": 0.9229,
+          "r16": 0.9728
+        },
+        "13": {
+          "frob": 1.696,
+          "r1": 0.5437,
+          "r2": 0.7122,
+          "r4": 0.8375,
+          "r8": 0.921,
+          "r16": 0.9728
+        },
+        "14": {
+          "frob": 2.18,
+          "r1": 0.5973,
+          "r2": 0.7458,
+          "r4": 0.8547,
+          "r8": 0.9317,
+          "r16": 0.9785
+        },
+        "16": {
+          "frob": 1.476,
+          "r1": 0.5439,
+          "r2": 0.7144,
+          "r4": 0.8415,
+          "r8": 0.9266,
+          "r16": 0.975
+        },
+        "17": {
+          "frob": 1.97,
+          "r1": 0.5193,
+          "r2": 0.7146,
+          "r4": 0.8557,
+          "r8": 0.9373,
+          "r16": 0.9809
+        },
+        "18": {
+          "frob": 2.113,
+          "r1": 0.6526,
+          "r2": 0.8004,
+          "r4": 0.8931,
+          "r8": 0.9517,
+          "r16": 0.9839
+        },
+        "20": {
+          "frob": 6.459,
+          "r1": 0.5584,
+          "r2": 0.7601,
+          "r4": 0.8684,
+          "r8": 0.9384,
+          "r16": 0.9774
+        },
+        "21": {
+          "frob": 5.496,
+          "r1": 0.5814,
+          "r2": 0.8137,
+          "r4": 0.9052,
+          "r8": 0.9582,
+          "r16": 0.9848
+        },
+        "22": {
+          "frob": 3.839,
+          "r1": 0.5174,
+          "r2": 0.732,
+          "r4": 0.8556,
+          "r8": 0.9294,
+          "r16": 0.9732
+        },
+        "24": {
+          "frob": 7.314,
+          "r1": 0.5804,
+          "r2": 0.8011,
+          "r4": 0.8935,
+          "r8": 0.9522,
+          "r16": 0.9817
+        },
+        "25": {
+          "frob": 6.928,
+          "r1": 0.6053,
+          "r2": 0.8108,
+          "r4": 0.9012,
+          "r8": 0.9554,
+          "r16": 0.9837
+        },
+        "26": {
+          "frob": 7.419,
+          "r1": 0.6831,
+          "r2": 0.8618,
+          "r4": 0.9288,
+          "r8": 0.9659,
+          "r16": 0.9861
+        },
+        "28": {
+          "frob": 7.3,
+          "r1": 0.5766,
+          "r2": 0.7748,
+          "r4": 0.8674,
+          "r8": 0.9305,
+          "r16": 0.9705
+        },
+        "29": {
+          "frob": 4.002,
+          "r1": 0.6214,
+          "r2": 0.8235,
+          "r4": 0.8974,
+          "r8": 0.9534,
+          "r16": 0.9823
+        },
+        "30": {
+          "frob": 4.601,
+          "r1": 0.5545,
+          "r2": 0.796,
+          "r4": 0.892,
+          "r8": 0.9523,
+          "r16": 0.9815
+        }
+      }
+    }
+  },
+  "steering": {
+    "json_japan": {
+      "r4_a0.0": "Here are the key facts about Japan:\n\n*   **Capital**: Tokyo\n*   **Currency**: Japanese Yen (JPY)\n*   **Continent**: Asia (specifically located in East Asia)\n*   **Population**: Approximately 123 million (as of 2023/2024 estimates)\n\nJapan is an island nation consisting of four main islands and over 6,000 smaller ones, known for its rich",
+      "r4_a2.0": "Here are the key facts about Japan:\n\n*   **Capital**: Tokyo\n*   **Currency**: Japanese Yen (JPY)\n*   **Continent**: Asia\n*   **Population**: Approximately 123.7 million (as of 2023 estimates)",
+      "r4_a4.0": "Here are\uc694\uccad\ud558\uc2e0 \uc77c\ubcf8\uc758 \uc8fc\uc694 \uc815\ubcf4\uc785\ub2c8\ub2e4:\n\n*   **Capital**:Tokyo**\n*   **Currency**-**Japanese Yen (JPY)**\n*   **continent**-**Asia**\n*   **population**-**\uc57d 12,400 \ub9cc \uba85**(2024 \ub144 \ucd94\uc815\uce58)",
+      "r4_a6.0": "Here aree de"
+    },
+    "bard_bridge": {
+      "r4_a0.0": "A suspension bridge holds up its deck through a system of **tension and compression** involving four main components:\n\n1.  **Main Cables**: These are the primary load-bearing elements. They are draped over tall towers and anchored firmly into the ground at both ends.\n2.  **Vertical Suspenders (Hangers)**: These cables hang vertically from the main cables down to the deck. They transfer the weight of the deck and traffic directly upward into the main",
+      "r4_a2.0": "A suspension bridge holds up its deck through a system of **tension and compression** involving four primary components:\n\n1.  **Main Cables**: These massive cables stretch between two high anchorages at either end of the bridge. They bear the primary load, acting like giant ropes that pull tight.\n2.  **Suspender Ropes (Hangers)**: Vertical cables connect the main cables to the deck, transferring the weight of the deck and traffic directly upward into",
+      "r4_a4.0": "A suspension bridge holds aloft its deck through a grand alchemy of **tension** and **compression**, orchestrated by four principal elements:\n\n1.  **The Towers**: These towering sentinels bear the crushing weight (compression) of the entire structure, anchoring the system to the earth.\n2.  **The Main Cables**: From the tower peaks, mighty cables arc gracefully downward in a catenary curve. They bear the immense **tensile**"
+    },
+    "antislop_rain": {
+      "r4_a0.0": "Rain lashes against the grimy windows of the abandoned platform, blurring the flickering gas lamps into ghostly halos. The air hangs heavy with the scent of wet coal and rust, while the rhythmic dripping from the cracked ceiling echoes like a slow, mournful heartbeat. In the shadows of the empty waiting room, a lone figure clutches a tattered ticket, waiting for a train that has long since ceased to run.",
+      "r4_a2.0": "Rain-streaked water dripped the cracked roof, poolinging the rust of the empty platform. The only light came from the flickering neon sign above the ticket window, casting long, dancing shadows across the peeling paint. Inside, the air smelled of wet wool and stale coffee as a lone conductor wiped his glasses, waiting for a train that wasn't due for another hour.",
+      "r4_a4.0": "Rain rain.,.....:u..:u..:u:\n%:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:\n:"
+    }
+  },
+  "zero_gdn_niah": [
+    {
+      "sample_id": "niah_single_2_16384_000",
+      "stock_score": 1.0,
+      "zero_gdn_score": 0.0,
+      "stock_pred": "8671424",
+      "zero_gdn_pred": "8\nThe 1990s\nThe 1990s were a time of great change for the United States. The Col"
+    },
+    {
+      "sample_id": "niah_single_2_16384_001",
+      "stock_score": 1.0,
+      "zero_gdn_score": 0.0,
+      "stock_pred": "6523498",
+      "zero_gdn_pred": "6\nThe 1980s\nThe 1980s were a time of great change for the United States. The cou"
+    },
+    {
+      "sample_id": "niah_single_2_16384_002",
+      "stock_score": 1.0,
+      "zero_gdn_score": 0.0,
+      "stock_pred": "4852175",
+      "zero_gdn_pred": "4\nThe 1990s\nThe 1990s were a time of great change for the United States. The Col"
+    }
+  ]
+}

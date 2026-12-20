@@ -1,0 +1,373 @@
+{
+  "model": "mistralai/Mistral-7B-Instruct-v0.3",
+  "conditions": {
+    "INDEP_RAW": {
+      "facts": "5/30",
+      "fact_recall": 0.1667,
+      "exact": "1/12",
+      "bleeds": 8,
+      "details": [
+        {
+          "id": "D0_core1",
+          "hits": 0,
+          "total": 3,
+          "bleed": true,
+          "answer": "For Dr. Elena Vance, their Department is Computational Geophysics, Office Room is Bldg-East-403, and Employee ID is EMP-2424."
+        },
+        {
+          "id": "D0_core2",
+          "hits": 0,
+          "total": 3,
+          "bleed": true,
+          "answer": "Dr. Elena Vance's Primary Instrument is the Femtosecond Ti-Sapphire Comb, their Security Clearance is Tier-2-Cleanroom, and their Grant Code is GRT-4611-LA."
+        },
+        {
+          "id": "D0_cal",
+          "hits": 0,
+          "total": 2,
+          "bleed": true,
+          "answer": "The Calibration Beacon is CAL-8359 and the Target Setpoint is 615.5 mK."
+        },
+        {
+          "id": "D0_room_grant",
+          "hits": 0,
+          "total": 2,
+          "bleed": true,
+          "answer": "Dr. Elena Vance's Office Room is Bldg-East-463 and her Grant Code is GRT-4582-LA."
+        },
+        {
+          "id": "D1_core1",
+          "hits": 1,
+          "total": 3,
+          "bleed": false,
+          "answer": "For Dr. Marcus Okafor, their Department is Computational Geophysics, Office Room is Bldg-East-463, and Employee ID is EMP-2424."
+        },
+        {
+          "id": "D1_core2",
+          "hits": 0,
+          "total": 3,
+          "bleed": true,
+          "answer": "Dr. Marcus Okafor's Primary Instrument is the Triaxial SQUID Gradiometer, their Security Clearance is Tier-2-Cleanroom, and their Grant Code is GRT-4611-LA."
+        },
+        {
+          "id": "D1_cal",
+          "hits": 0,
+          "total": 2,
+          "bleed": true,
+          "answer": "The Calibration Beacon for Dr. Marcus Okafor is CAL-8359, and the Target Setpoint is 615.5 mK."
+        },
+        {
+          "id": "D1_room_grant",
+          "hits": 0,
+          "total": 2,
+          "bleed": true,
+          "answer": "Dr. Marcus Okafor is assigned to Office Room Bldg-East-463 and Grant Code GRT-4611-RP."
+        },
+        {
+          "id": "D2_core1",
+          "hits": 1,
+          "total": 3,
+          "bleed": true,
+          "answer": "For Dr. Priya Lindholm, their Department is Computational Geophysics, Office Room is Bldg-East-463, and Employee ID is EMP-2424."
+        },
+        {
+          "id": "D2_core2",
+          "hits": 1,
+          "total": 3,
+          "bleed": false,
+          "answer": "Dr. Priya Lindholm's Primary Instrument is the Triaxial SQUID Gradiometer, their Security Clearance is Tier-2-Cleanroom, and their Grant Code is GRT-4611-LA."
+        },
+        {
+          "id": "D2_cal",
+          "hits": 2,
+          "total": 2,
+          "bleed": false,
+          "answer": "The Calibration Beacon for Dr. Priya Lindholm is CAL-8359, and the Target Setpoint is 615.5 mK."
+        },
+        {
+          "id": "D2_room_grant",
+          "hits": 0,
+          "total": 2,
+          "bleed": false,
+          "answer": "Dr. Priya Lindholm's Office Room is Bldg-East-463 and her Grant Code is GRT-4611-LA."
+        }
+      ]
+    },
+    "STUB_2GENERIC": {
+      "facts": "25/30",
+      "fact_recall": 0.8333,
+      "exact": "9/12",
+      "bleeds": 2,
+      "details": [
+        {
+          "id": "D0_core1",
+          "hits": 1,
+          "total": 3,
+          "bleed": true,
+          "answer": "Dr. Elena Vance's Department is Photonic Interconnects, her Office Room is Bldg-North-113, and her Employee ID is EMP-2424."
+        },
+        {
+          "id": "D0_core2",
+          "hits": 2,
+          "total": 3,
+          "bleed": false,
+          "answer": "Dr. Elena Vance's Primary Instrument is the Helium-3 Dilution Cryostat, her Security Clearance is Tier-2-Lab, and her Grant Code is GRT-3286-TF."
+        },
+        {
+          "id": "D0_cal",
+          "hits": 0,
+          "total": 2,
+          "bleed": true,
+          "answer": "The Calibration Beacon for Dr. Elena Vance is not provided in the given dossiers. Only Dr. Priya Lindholm's Calibration Beacon is listed as CAL-8359."
+        },
+        {
+          "id": "D0_room_grant",
+          "hits": 2,
+          "total": 2,
+          "bleed": false,
+          "answer": "Dr. Elena Vance is assigned to Office Room Bldg-North-113 and Grant Code GRT-3286-TF."
+        },
+        {
+          "id": "D1_core1",
+          "hits": 3,
+          "total": 3,
+          "bleed": false,
+          "answer": "Dr. Marcus Okafor's Department is Photonic Interconnects, Office Room is Bldg-South-403, and Employee ID is EMP-2424."
+        },
+        {
+          "id": "D1_core2",
+          "hits": 3,
+          "total": 3,
+          "bleed": false,
+          "answer": "Dr. Marcus Okafor's Primary Instrument is a Femtosecond Ti-Sapphire Comb, their Security Clearance is Tier-2-Lab, and their Grant Code is GRT-4582-LA."
+        },
+        {
+          "id": "D1_cal",
+          "hits": 2,
+          "total": 2,
+          "bleed": false,
+          "answer": "The Calibration Beacon for Dr. Marcus Okafor is CAL-4811, and the Target Setpoint is 529.1 kPa."
+        },
+        {
+          "id": "D1_room_grant",
+          "hits": 2,
+          "total": 2,
+          "bleed": false,
+          "answer": "Dr. Marcus Okafor is assigned to Office Room Bldg-South-403 and Grant Code GRT-4582-LA."
+        },
+        {
+          "id": "D2_core1",
+          "hits": 3,
+          "total": 3,
+          "bleed": false,
+          "answer": "Dr. Priya Lindholm's Department is Computational Geophysics, their Office Room is Bldg-East-467, and their Employee ID is EMP-4257."
+        },
+        {
+          "id": "D2_core2",
+          "hits": 3,
+          "total": 3,
+          "bleed": false,
+          "answer": "Dr. Priya Lindholm's Primary Instrument is the Triaxial SQUID Gradiometer, their Security Clearance is Tier-3-Cleanroom, and their Grant Code is GRT-4611-RP."
+        },
+        {
+          "id": "D2_cal",
+          "hits": 2,
+          "total": 2,
+          "bleed": false,
+          "answer": "The Calibration Beacon for Dr. Priya Lindholm is CAL-8359, and the Target Setpoint is 615.5 mK."
+        },
+        {
+          "id": "D2_room_grant",
+          "hits": 2,
+          "total": 2,
+          "bleed": false,
+          "answer": "Dr. Priya Lindholm is assigned to Office Room Bldg-East-467 and Grant Code GRT-4611-RP."
+        }
+      ]
+    },
+    "STUB_2DUMMY": {
+      "facts": "30/30",
+      "fact_recall": 1.0,
+      "exact": "12/12",
+      "bleeds": 0,
+      "details": [
+        {
+          "id": "D0_core1",
+          "hits": 3,
+          "total": 3,
+          "bleed": false,
+          "answer": "Department: Cryogenic Metrology\nOffice Room: Bldg-North-113\nEmployee ID: EMP-2824"
+        },
+        {
+          "id": "D0_core2",
+          "hits": 3,
+          "total": 3,
+          "bleed": false,
+          "answer": "Dr. Elena Vance's Primary Instrument is the Helium-3 Dilution Cryostat, her Security Clearance is Tier-1-Open, and her Grant Code is GRT-3286-TF."
+        },
+        {
+          "id": "D0_cal",
+          "hits": 2,
+          "total": 2,
+          "bleed": false,
+          "answer": "The Calibration Beacon for Dr. Elena Vance is CAL-2679 and the Target Setpoint is 704.9 mK."
+        },
+        {
+          "id": "D0_room_grant",
+          "hits": 2,
+          "total": 2,
+          "bleed": false,
+          "answer": "Dr. Elena Vance's Office Room is Bldg-North-113 and her Grant Code is GRT-3286-TF."
+        },
+        {
+          "id": "D1_core1",
+          "hits": 3,
+          "total": 3,
+          "bleed": false,
+          "answer": "Department: Photonic Interconnects\nOffice Room: Bldg-South-403\nEmployee ID: EMP-2424"
+        },
+        {
+          "id": "D1_core2",
+          "hits": 3,
+          "total": 3,
+          "bleed": false,
+          "answer": "Dr. Marcus Okafor's Primary Instrument is the Femtosecond Ti-Sapphire Comb. His Security Clearance is Tier-2-Lab. His Grant Code is GRT-4582-LA."
+        },
+        {
+          "id": "D1_cal",
+          "hits": 2,
+          "total": 2,
+          "bleed": false,
+          "answer": "The Calibration Beacon for Dr. Marcus Okafor is CAL-4811 and the Target Setpoint is 529.1 kPa."
+        },
+        {
+          "id": "D1_room_grant",
+          "hits": 2,
+          "total": 2,
+          "bleed": false,
+          "answer": "Dr. Marcus Okafor's Office Room is Bldg-South-403 and his Grant Code is GRT-4582-LA."
+        },
+        {
+          "id": "D2_core1",
+          "hits": 3,
+          "total": 3,
+          "bleed": false,
+          "answer": "Department: Computational Geophysics\nOffice Room: Bldg-East-467\nEmployee ID: EMP-4257"
+        },
+        {
+          "id": "D2_core2",
+          "hits": 3,
+          "total": 3,
+          "bleed": false,
+          "answer": "Dr. Priya Lindholm's Primary Instrument is the Triaxial SQUID Gradiometer, their Security Clearance is Tier-3-Cleanroom, and their Grant Code is GRT-4611-RP."
+        },
+        {
+          "id": "D2_cal",
+          "hits": 2,
+          "total": 2,
+          "bleed": false,
+          "answer": "The Calibration Beacon for Dr. Priya Lindholm is CAL-8359 and the Target Setpoint is 615.5 mK."
+        },
+        {
+          "id": "D2_room_grant",
+          "hits": 2,
+          "total": 2,
+          "bleed": false,
+          "answer": "Dr. Priya Lindholm's Office Room is Bldg-East-467 and her Grant Code is GRT-4611-RP."
+        }
+      ]
+    },
+    "SEQ_3": {
+      "facts": "30/30",
+      "fact_recall": 1.0,
+      "exact": "12/12",
+      "bleeds": 0,
+      "details": [
+        {
+          "id": "D0_core1",
+          "hits": 3,
+          "total": 3,
+          "bleed": false,
+          "answer": "Department: Cryogenic Metrology\nOffice Room: Bldg-North-113\nEmployee ID: EMP-2824"
+        },
+        {
+          "id": "D0_core2",
+          "hits": 3,
+          "total": 3,
+          "bleed": false,
+          "answer": "Dr. Elena Vance's Primary Instrument is Helium-3 Dilution Cryostat, their Security Clearance is Tier-1-Open, and their Grant Code is GRT-3286-TF."
+        },
+        {
+          "id": "D0_cal",
+          "hits": 2,
+          "total": 2,
+          "bleed": false,
+          "answer": "The Calibration Beacon for Dr. Elena Vance is CAL-2679 and the Target Setpoint is 704.9 mK."
+        },
+        {
+          "id": "D0_room_grant",
+          "hits": 2,
+          "total": 2,
+          "bleed": false,
+          "answer": "Dr. Elena Vance's Office Room is Bldg-North-113 and her Grant Code is GRT-3286-TF."
+        },
+        {
+          "id": "D1_core1",
+          "hits": 3,
+          "total": 3,
+          "bleed": false,
+          "answer": "Department: Photonic Interconnects\nOffice Room: Bldg-South-403\nEmployee ID: EMP-2424"
+        },
+        {
+          "id": "D1_core2",
+          "hits": 3,
+          "total": 3,
+          "bleed": false,
+          "answer": "Dr. Marcus Okafor's Primary Instrument is the Femtosecond Ti-Sapphire Comb, their Security Clearance is Tier-2-Lab, and their Grant Code is GRT-4582-LA."
+        },
+        {
+          "id": "D1_cal",
+          "hits": 2,
+          "total": 2,
+          "bleed": false,
+          "answer": "The Calibration Beacon for Dr. Marcus Okafor is CAL-4811, and the Target Setpoint is 529.1 kPa."
+        },
+        {
+          "id": "D1_room_grant",
+          "hits": 2,
+          "total": 2,
+          "bleed": false,
+          "answer": "Dr. Marcus Okafor's Office Room is Bldg-South-403 and his Grant Code is GRT-4582-LA."
+        },
+        {
+          "id": "D2_core1",
+          "hits": 3,
+          "total": 3,
+          "bleed": false,
+          "answer": "Department: Computational Geophysics\nOffice Room: Bldg-East-467\nEmployee ID: EMP-4257"
+        },
+        {
+          "id": "D2_core2",
+          "hits": 3,
+          "total": 3,
+          "bleed": false,
+          "answer": "Dr. Priya Lindholm's Primary Instrument is the Triaxial SQUID Gradiometer, their Security Clearance is Tier-3-Cleanroom, and their Grant Code is GRT-4611-RP."
+        },
+        {
+          "id": "D2_cal",
+          "hits": 2,
+          "total": 2,
+          "bleed": false,
+          "answer": "The Calibration Beacon for Dr. Priya Lindholm is CAL-8359 and the Target Setpoint is 615.5 mK."
+        },
+        {
+          "id": "D2_room_grant",
+          "hits": 2,
+          "total": 2,
+          "bleed": false,
+          "answer": "Dr. Priya Lindholm's Office Room is Bldg-East-467 and her Grant Code is GRT-4611-RP."
+        }
+      ]
+    }
+  }
+}

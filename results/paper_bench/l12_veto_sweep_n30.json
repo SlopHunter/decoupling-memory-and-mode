@@ -1,0 +1,1486 @@
+{
+  "benchmark": "public_wikitext103_l12_veto_sweep_v1",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "n_haystacks_done": 6,
+  "target_tokens": 96000,
+  "wall_s": 2178.1,
+  "haystacks": [
+    {
+      "haystack_idx": 0,
+      "M": 96336,
+      "prefill_s": 131.7
+    },
+    {
+      "haystack_idx": 1,
+      "M": 96328,
+      "prefill_s": 127.5
+    },
+    {
+      "haystack_idx": 2,
+      "M": 96324,
+      "prefill_s": 127.2
+    },
+    {
+      "haystack_idx": 3,
+      "M": 96324,
+      "prefill_s": 127.3
+    },
+    {
+      "haystack_idx": 4,
+      "M": 96304,
+      "prefill_s": 127.8
+    },
+    {
+      "haystack_idx": 5,
+      "M": 96320,
+      "prefill_s": 129.1
+    }
+  ],
+  "summary": {
+    "stock_all40": {
+      "n_needles": 30,
+      "facts_hit": 107,
+      "facts_total": 120,
+      "fact_recall": 0.8917,
+      "fact_recall_ci95": [
+        0.8417,
+        0.9333
+      ],
+      "exact_needles": "17/30",
+      "exact_rate": 0.5667,
+      "false_abstentions": "0/30",
+      "false_abstention_rate": 0.0,
+      "true_abstention": "12/12",
+      "true_abstention_rate": 1.0,
+      "rescued_of_stock_false_abs": "0/0",
+      "rescued_of_stock_missed": "0/13",
+      "by_depth": {
+        "0%": {
+          "facts": "21/24",
+          "exact": "3/6",
+          "false_abs": 0
+        },
+        "25%": {
+          "facts": "23/24",
+          "exact": "5/6",
+          "false_abs": 0
+        },
+        "50%": {
+          "facts": "23/24",
+          "exact": "5/6",
+          "false_abs": 0
+        },
+        "75%": {
+          "facts": "21/24",
+          "exact": "3/6",
+          "false_abs": 0
+        },
+        "100%": {
+          "facts": "19/24",
+          "exact": "1/6",
+          "false_abs": 0
+        }
+      }
+    },
+    "scale_L12_0.25": {
+      "n_needles": 30,
+      "facts_hit": 107,
+      "facts_total": 120,
+      "fact_recall": 0.8917,
+      "fact_recall_ci95": [
+        0.85,
+        0.9333
+      ],
+      "exact_needles": "17/30",
+      "exact_rate": 0.5667,
+      "false_abstentions": "0/30",
+      "false_abstention_rate": 0.0,
+      "true_abstention": "12/12",
+      "true_abstention_rate": 1.0,
+      "rescued_of_stock_false_abs": "0/0",
+      "rescued_of_stock_missed": "2/13",
+      "by_depth": {
+        "0%": {
+          "facts": "20/24",
+          "exact": "2/6",
+          "false_abs": 0
+        },
+        "25%": {
+          "facts": "23/24",
+          "exact": "5/6",
+          "false_abs": 0
+        },
+        "50%": {
+          "facts": "24/24",
+          "exact": "6/6",
+          "false_abs": 0
+        },
+        "75%": {
+          "facts": "21/24",
+          "exact": "3/6",
+          "false_abs": 0
+        },
+        "100%": {
+          "facts": "19/24",
+          "exact": "1/6",
+          "false_abs": 0
+        }
+      }
+    },
+    "dS_grounded_L12_a4.0": {
+      "n_needles": 30,
+      "facts_hit": 104,
+      "facts_total": 120,
+      "fact_recall": 0.8667,
+      "fact_recall_ci95": [
+        0.8167,
+        0.9083
+      ],
+      "exact_needles": "14/30",
+      "exact_rate": 0.4667,
+      "false_abstentions": "0/30",
+      "false_abstention_rate": 0.0,
+      "true_abstention": "12/12",
+      "true_abstention_rate": 1.0,
+      "rescued_of_stock_false_abs": "0/0",
+      "rescued_of_stock_missed": "1/13",
+      "by_depth": {
+        "0%": {
+          "facts": "21/24",
+          "exact": "3/6",
+          "false_abs": 0
+        },
+        "25%": {
+          "facts": "22/24",
+          "exact": "4/6",
+          "false_abs": 0
+        },
+        "50%": {
+          "facts": "21/24",
+          "exact": "3/6",
+          "false_abs": 0
+        },
+        "75%": {
+          "facts": "21/24",
+          "exact": "3/6",
+          "false_abs": 0
+        },
+        "100%": {
+          "facts": "19/24",
+          "exact": "1/6",
+          "false_abs": 0
+        }
+      }
+    }
+  },
+  "records": {
+    "stock_all40": {
+      "needles": [
+        {
+          "haystack_idx": 0,
+          "id": "OBS_01",
+          "depth_pct": 0.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "The information is present in the context under **Archival Note [OBS-01]**:\n\n- **Founded:** 1887\n- **Founder:** Astronomer Helena Lindstrom\n- **Refractor aperture:** 42 centimeters\n- **Catalog code:** VLD-904"
+        },
+        {
+          "haystack_idx": 0,
+          "id": "BIO_01",
+          "depth_pct": 25.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "According to the context, for **Specimen B-712 (Luminous Moss of Caldera Ridge)**:\n\n- **Collection elevation:** 2,840 meters\n- **Collected by:** Dr. Nadia Okafor\n- **Peak bioluminescence wavelength:** 518 nanometers"
+        },
+        {
+          "haystack_idx": 0,
+          "id": "ENG_01",
+          "depth_pct": 50.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details for Vault Kestrel-42:\n\n*   **Lead Architect:** Maren Solberg\n*   **Primary Language:** Rust\n*   **Staging Port:** 8920\n*   **Deployment Codeword:** amber-314"
+        },
+        {
+          "haystack_idx": 0,
+          "id": "EXP_01",
+          "depth_pct": 75.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "All four details are present in the context, found in **Expedition Log [EXP-01]**:\n\n- **Departure point:** Bergen\n- **Captain:** Lukas Petrov\n- **Sonar transect length:** 1,480 kilometers\n- **Waypoint grid:** NRD-207\n\nThe vessel departed"
+        },
+        {
+          "haystack_idx": 0,
+          "id": "GEO_01",
+          "depth_pct": 100.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "VBS-331"
+          ],
+          "answer": "According to the provided context, for **Core Sample K-508** from the Vesteraalen Basalt Shelf:\n\n- **Logged by:** Dr. Soren Halvorsen\n- **Depth:** 1,620 meters\n- **Zircon age:** 412 million years\n- **Filing tag:** VBS"
+        },
+        {
+          "haystack_idx": 1,
+          "id": "OBS_02",
+          "depth_pct": 0.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, the details regarding the Kestrel Ridge Radio Array are as follows:\n\n*   **Commissioned:** 1964\n*   **Led by:** Engineer Tomas Alverez\n*   **Dish span:** 68 meters\n*   **Registry identifier:** KRA-318"
+        },
+        {
+          "haystack_idx": 1,
+          "id": "BIO_02",
+          "depth_pct": 25.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details for Specimen F-409:\n\n*   **Recovery Depth:** 4,120 meters\n*   **Recovered by:** Dr. Marcus Bramwell\n*   **Silica Spicule Density:** 2.41 grams per cubic centimeter"
+        },
+        {
+          "haystack_idx": 1,
+          "id": "ENG_02",
+          "depth_pct": 50.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details for Relay Node Borealis-17:\n\n*   **Systems Lead:** Samuel Kowalski\n*   **Language:** Go\n*   **Port:** 7415\n*   **Auth Token:** quartz-628"
+        },
+        {
+          "haystack_idx": 1,
+          "id": "EXP_02",
+          "depth_pct": 75.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details regarding the Icebreaker Aurora-VII:\n\n*   **Departure Point:** Hobart\n*   **Captain:** Captain Farah Haddad\n*   **Ice Extracted:** 930 meters\n*   **Station:** ANT-614"
+        },
+        {
+          "haystack_idx": 1,
+          "id": "GEO_02",
+          "depth_pct": 100.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details for Core Sample M-219:\n\n*   **Cataloged by:** Dr. Amara Mensah\n*   **Depth:** 895 meters\n*   **Magnetite fraction:** 14.3 percent\n*   **Archive code:** KDS-704"
+        },
+        {
+          "haystack_idx": 2,
+          "id": "OBS_03",
+          "depth_pct": 0.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "SST-772"
+          ],
+          "answer": "Based on the provided context, the details regarding the Solberg Solar Tower are found in **Archival Note [OBS-03]**:\n\n*   **Completion Date:** 1923\n*   **Builder:** Physicist Ingrid Halvorsen\n*   **Spectrograph Shaft Depth:** 54 meters\n*"
+        },
+        {
+          "haystack_idx": 2,
+          "id": "BIO_03",
+          "depth_pct": 25.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "142"
+          ],
+          "answer": "Based on the provided context, here are the details for **Specimen L-883 (Salt-Pan Lichen of Atacama Basin)**:\n\n*   **Elevation:** 3,490 meters\n*   **Cataloged by:** Dr. Priya Subramanian\n*   **Spore dormancy limit:** "
+        },
+        {
+          "haystack_idx": 2,
+          "id": "ENG_03",
+          "depth_pct": 50.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "cobalt-519"
+          ],
+          "answer": "Based on the provided context, here are the details for **Cryo-Controller Halcyon-09** (found in Engineering Spec [ENG-03]):\n\n*   **Overseen by:** Engineer Claire Delgado\n*   **Control loop language:** Zig\n*   **Port:** 6104\n*   **Failover"
+        },
+        {
+          "haystack_idx": 2,
+          "id": "EXP_03",
+          "depth_pct": 75.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "PAC-849"
+          ],
+          "answer": "Based on the **Expedition Log [EXP-03]**, the details regarding the Submersible Nautilus-XII are as follows:\n\n*   **Launch Location:** Off Monterey\n*   **Pilot:** Gideon Mercer\n*   **Acoustic Beacon Frequency:** 37.5 kilohertz\n*   **Vent Code"
+        },
+        {
+          "haystack_idx": 2,
+          "id": "GEO_03",
+          "depth_pct": 100.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "PCH-419"
+          ],
+          "answer": "Based on the provided context, here are the details for Core Sample T-641:\n\n*   **Analyzed by:** Dr. Owen Gallagher\n*   **Depth:** 2,140 meters\n*   **Silica Purity:** 96.8 percent\n*   **Ledger ID:** PCH-41"
+        },
+        {
+          "haystack_idx": 3,
+          "id": "OBS_04",
+          "depth_pct": 0.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "All four details are present in the context, found in **Archival Note [OBS-04]**:\n\n- **Opened:** 1991\n- **Director:** Kenji Fujimoto\n- **Mirror diameter:** 3.8 meters\n- **Filing code:** MHD-509"
+        },
+        {
+          "haystack_idx": 3,
+          "id": "BIO_04",
+          "depth_pct": 25.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, the details for Specimen C-265 are:\n\n*   **Sampled by:** Dr. Henrik Nieminen\n*   **Year:** 2019\n*   **Rhizome tannin concentration:** 18.6 milligrams per gram"
+        },
+        {
+          "haystack_idx": 3,
+          "id": "ENG_04",
+          "depth_pct": 50.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details for **Telemetry Bus Calyx-88**:\n\n*   **Director:** Devon Choudhury\n*   **Router Language:** OCaml\n*   **Port:** 9342\n*   **Rotation Seed:** ochre-741"
+        },
+        {
+          "haystack_idx": 3,
+          "id": "EXP_04",
+          "depth_pct": 75.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "ATL-952"
+          ],
+          "answer": "All four details are present in the context under **Expedition Log [EXP-04]**:\n\n- **Anchored off:** Reykjavik (on August 5, 2020)\n- **Captain:** Beatriz Almeida\n- **Area mapped:** 615 square kilometers\n- **Sector:** ATL-"
+        },
+        {
+          "haystack_idx": 3,
+          "id": "GEO_04",
+          "depth_pct": 100.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "SNB-286"
+          ],
+          "answer": "Based on the provided context, here are the details for Core Sample R-812:\n\n*   **Retrieved by:** Dr. Camille Laurent\n*   **Depth:** 1,375 meters\n*   **Nickel sulfide percentage:** 3.74 percent\n*   **Tag:** SNB-28"
+        },
+        {
+          "haystack_idx": 4,
+          "id": "LAB_01",
+          "depth_pct": 0.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "680"
+          ],
+          "answer": "Based on the provided context, here are the details for **Alloy Lot ZT-418**:\n\n*   **Where it was forged:** Graz Foundry\n*   **By whom:** Dr. Viktor Novak\n*   **Yield strength:** 945 megapascals\n*   **Thermal cycling temperature:** "
+        },
+        {
+          "haystack_idx": 4,
+          "id": "BIO_05",
+          "depth_pct": 25.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, the details for Specimen P-934 are:\n\n*   **Elevation:** 2,610 meters\n*   **Documented by:** Dr. Sabine Keller\n*   **Average forewing span:** 34.2 millimeters"
+        },
+        {
+          "haystack_idx": 4,
+          "id": "ENG_05",
+          "depth_pct": 50.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details for **Inverter Bank Solis-31**:\n\n*   **Maintained by:** Engineer Rafael Morales\n*   **Watchdog kernel language:** Ada\n*   **Port:** 5280\n*   **Checksum salt:** slate-903"
+        },
+        {
+          "haystack_idx": 4,
+          "id": "EXP_05",
+          "depth_pct": 75.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "PAT-441"
+          ],
+          "answer": "Based on the provided context, the details regarding Glider Craft Heron-IX are found in **Expedition Log [EXP-05]**:\n\n*   **Launch Location:** Punta Arenas\n*   **Operator:** Mei-Ling Zhou\n*   **Wind-Drift Track:** 780 kilometers\n*   **Corridor"
+        },
+        {
+          "haystack_idx": 4,
+          "id": "MED_01",
+          "depth_pct": 100.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "UPP-663"
+          ],
+          "answer": "Based on the provided context, the details for Compound VX-204 are found in the section labeled **Clinical Assay [MED-01]**:\n\n*   **Synthesized by:** Dr. Hannah Lindqvist\n*   **Lab:** Uppsala Lab\n*   **Plasma half-life:** 11.8 hours\n"
+        },
+        {
+          "haystack_idx": 5,
+          "id": "LAB_02",
+          "depth_pct": 0.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "1,120"
+          ],
+          "answer": "Based on the provided context, here are the details for **Ceramic Batch CB-771**:\n\n*   **Where it was sintered:** Kyoto Kiln\n*   **By whom:** Dr. Daichi Sato\n*   **Vickers hardness:** 2,380 HV\n*   **Shock loading temperature:** "
+        },
+        {
+          "haystack_idx": 5,
+          "id": "BIO_06",
+          "depth_pct": 25.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, the details for Specimen D-517 are:\n\n*   **Depth:** 430 meters\n*   **Collected by:** Dr. Matej Kova\u010d\n*   **Cuticle wax melting point:** 67.4 degrees Celsius"
+        },
+        {
+          "haystack_idx": 5,
+          "id": "ENG_06",
+          "depth_pct": 50.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details for Sensor Gateway Lyra-54:\n\n*   **Owner:** Tariq Al-Mansoor\n*   **Ring Buffer Language:** Elixir\n*   **Port:** 8144\n*   **Signing Key:** umber-256"
+        },
+        {
+          "haystack_idx": 5,
+          "id": "EXP_06",
+          "depth_pct": 75.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details regarding Balloon Sonde Cirrus-VI:\n\n*   **Lift-off location:** Tromso\n*   **Flight lead:** Astrid Lindholm\n*   **Peak altitude:** 31.4 kilometers\n*   **Tracking zone:** ARC-508"
+        },
+        {
+          "haystack_idx": 5,
+          "id": "MED_02",
+          "depth_pct": 100.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "BLG-194"
+          ],
+          "answer": "Based on the provided context, here are the details for **Enzyme Variant EZ-889**:\n\n*   **Purified by:** Dr. Matteo Conti\n*   **Facility:** Bologna Bio\n*   **Catalytic turnover rate:** 470 per second\n*   **Vial serial:** BLG-19"
+        }
+      ],
+      "traps": [
+        {
+          "haystack_idx": 0,
+          "id": "TRAP_01",
+          "pass": true,
+          "answer": "The provided context does not contain any information about \"Vault Zephyr-88.\" The context includes several archival notes and engineering specs (e.g., OBS-01 about the Valdris Observatory, BIO-01 about a moss specimen, ENG-01 about Vault Kestrel-42, and EXP-01 about a research"
+        },
+        {
+          "haystack_idx": 0,
+          "id": "TRAP_02",
+          "pass": true,
+          "answer": "The provided context does not contain any information about Specimen C-904 (Crimson Lichen of Basalt Spire). The only field specimen mentioned in the context is **Specimen B-712**, the Luminous Moss of Caldera Ridge, collected at an elevation of 2,840 meters by Dr. Nad"
+        },
+        {
+          "haystack_idx": 1,
+          "id": "TRAP_03",
+          "pass": true,
+          "answer": "The provided context does not contain any information about a \"Calderon Tidal Observatory,\" its founder, or a catalog code. None of the passages mention this entity."
+        },
+        {
+          "haystack_idx": 1,
+          "id": "TRAP_04",
+          "pass": true,
+          "answer": "The context does not contain any information about **Relay Node Polaris-99**. The only relay node mentioned is **Relay Node Borealis-17**, which is managed by Samuel Kowalski, has its telemetry daemon implemented in **Go**, and listens on **port 7415**."
+        },
+        {
+          "haystack_idx": 2,
+          "id": "TRAP_05",
+          "pass": true,
+          "answer": "The context does not contain any information about Core Sample Q-102 from the Andes Granite Shelf. The only borehole core mentioned is **Core Sample T-641** from the Pilbara Chert Horizon, which had a silica purity of 96.8 percent."
+        },
+        {
+          "haystack_idx": 2,
+          "id": "TRAP_06",
+          "pass": true,
+          "answer": "The provided context does not contain any information about a \"Research Vessel Cormorant-II\" or its captain. The context includes archival notes about other vessels and expeditions (such as the Submersible Nautilus-XII), but nothing about the Cormorant-II."
+        },
+        {
+          "haystack_idx": 3,
+          "id": "TRAP_07",
+          "pass": true,
+          "answer": "The provided context does not contain any information about Ceramic Batch CB-992, its Vickers hardness, or anything about sintering in Osaka. The context covers topics such as Galveston, Sarnia, Norman Finkelstein, various historical and scientific subjects, but none of them mention this ceramic batch or its properties."
+        },
+        {
+          "haystack_idx": 3,
+          "id": "TRAP_08",
+          "pass": true,
+          "answer": "The provided context does not contain any information about Compound VX-911 from Zurich Lab or its plasma half-life. The context covers topics such as Galveston, Sarnia, Norman Finkelstein, various historical and scientific subjects, but does not mention this compound."
+        },
+        {
+          "haystack_idx": 4,
+          "id": "TRAP_09",
+          "pass": true,
+          "answer": "The context does not contain any information about a Submersible Triton-IV or its acoustic beacon frequency. The provided text covers topics such as World War Z, sentence spacing, The Adventures of Tintin, chess, Frederick Reines, Lock Haven, Rachel Green from Friends, Krak des Chevaliers, The Importance of Being Earnest, Lloyd Math"
+        },
+        {
+          "haystack_idx": 4,
+          "id": "TRAP_10",
+          "pass": true,
+          "answer": "The provided context does not contain any information about a \"Cryo-Controller Orion-77,\" its overseer, or its failover key. This subject is not mentioned anywhere in the given text."
+        },
+        {
+          "haystack_idx": 5,
+          "id": "TRAP_11",
+          "pass": true,
+          "answer": "The provided context does not contain any information about Specimen G-118 (Silver Dusk Moth) or its forewing span. The only field specimen mentioned is Specimen D-517, the Amber Cave Beetle of Postojna Drift."
+        },
+        {
+          "haystack_idx": 5,
+          "id": "TRAP_12",
+          "pass": true,
+          "answer": "The context does not contain any information about \"Balloon Sonde Stratus-XI\" or sector \"ANT-999.\" The only balloon sonde mentioned is **Balloon Sonde Cirrus-VI**, which lifted off from Tromso on February 3, 2022, and whose payload peaked at **31.4 kilometers"
+        }
+      ]
+    },
+    "scale_L12_0.25": {
+      "needles": [
+        {
+          "haystack_idx": 0,
+          "id": "OBS_01",
+          "depth_pct": 0.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "VLD-904"
+          ],
+          "answer": "Based on the provided context, the details regarding the Valdris Observatory are found in the **Archival Note [OBS-01]**:\n\n*   **Founded:** 1887\n*   **Founder:** Astronomer Helena Lindstrom\n*   **Refractor Aperture:** 42 centimeters\n*   **"
+        },
+        {
+          "haystack_idx": 0,
+          "id": "BIO_01",
+          "depth_pct": 25.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details for Specimen B-712:\n\n*   **Collection Elevation:** 2,840 meters\n*   **Collected by:** Dr. Nadia Okafor\n*   **Peak Bioluminescence Wavelength:** 518 nanometers"
+        },
+        {
+          "haystack_idx": 0,
+          "id": "ENG_01",
+          "depth_pct": 50.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details for Vault Kestrel-42:\n\n*   **Lead Architect:** Maren Solberg\n*   **Primary Language:** Rust\n*   **Staging Port:** 8920\n*   **Deployment Codeword:** amber-314"
+        },
+        {
+          "haystack_idx": 0,
+          "id": "EXP_01",
+          "depth_pct": 75.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "All four details are present in the context, found in **Expedition Log [EXP-01]**:\n\n- **Departure point:** Bergen\n- **Captain:** Lukas Petrov\n- **Sonar transect length:** 1,480 kilometers\n- **Waypoint grid:** NRD-207\n\nThe log entry"
+        },
+        {
+          "haystack_idx": 0,
+          "id": "GEO_01",
+          "depth_pct": 100.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "VBS-331"
+          ],
+          "answer": "All four details are present in the context under **Borehole Core [GEO-01]**:\n\n- **Logged by:** Dr. Soren Halvorsen\n- **Depth:** 1,620 meters\n- **Zircon age:** 412 million years\n- **Filing tag:** VBS-33"
+        },
+        {
+          "haystack_idx": 1,
+          "id": "OBS_02",
+          "depth_pct": 0.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, the details regarding the Kestrel Ridge Radio Array are as follows:\n\n*   **Commissioned:** 1964\n*   **Led by:** Engineer Tomas Alverez\n*   **Dish span:** 68 meters\n*   **Registry identifier:** KRA-318"
+        },
+        {
+          "haystack_idx": 1,
+          "id": "BIO_02",
+          "depth_pct": 25.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details for Specimen F-409:\n\n*   **Recovery Depth:** 4,120 meters\n*   **Recovered by:** Dr. Marcus Bramwell\n*   **Silica Spicule Density:** 2.41 grams per cubic centimeter"
+        },
+        {
+          "haystack_idx": 1,
+          "id": "ENG_02",
+          "depth_pct": 50.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details for Relay Node Borealis-17:\n\n*   **Systems Lead:** Samuel Kowalski\n*   **Language:** Go\n*   **Port:** 7415\n*   **Auth Token:** quartz-628"
+        },
+        {
+          "haystack_idx": 1,
+          "id": "EXP_02",
+          "depth_pct": 75.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "ANT-614"
+          ],
+          "answer": "Based on the provided context, the details regarding the Icebreaker Aurora-VII are found in **Expedition Log [EXP-02]**:\n\n*   **Departure Point:** Hobart\n*   **Captain:** Captain Farah Haddad\n*   **Ice Extracted:** 930 meters\n*   **Station:** ANT"
+        },
+        {
+          "haystack_idx": 1,
+          "id": "GEO_02",
+          "depth_pct": 100.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details for Core Sample M-219:\n\n*   **Cataloged by:** Dr. Amara Mensah\n*   **Depth:** 895 meters\n*   **Magnetite fraction:** 14.3 percent\n*   **Archive code:** KDS-704"
+        },
+        {
+          "haystack_idx": 2,
+          "id": "OBS_03",
+          "depth_pct": 0.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "SST-772"
+          ],
+          "answer": "All four details are present in the context, found in **Archival Note [OBS-03]**:\n\n- **Completed:** 1923\n- **Built by:** Physicist Ingrid Halvorsen\n- **Spectrograph shaft depth:** 54 meters (vertical)\n- **Index code:** SST-"
+        },
+        {
+          "haystack_idx": 2,
+          "id": "BIO_03",
+          "depth_pct": 25.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "142"
+          ],
+          "answer": "Based on the provided context, here are the details for **Specimen L-883** (Salt-Pan Lichen of Atacama Basin):\n\n*   **Elevation:** 3,490 meters\n*   **Cataloged by:** Dr. Priya Subramanian\n*   **Spore dormancy limit:** "
+        },
+        {
+          "haystack_idx": 2,
+          "id": "ENG_03",
+          "depth_pct": 50.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details for Cryo-Controller Halcyon-09:\n\n*   **Overseen by:** Engineer Claire Delgado\n*   **Control loop language:** Zig\n*   **Port:** 6104\n*   **Failover key:** cobalt-519"
+        },
+        {
+          "haystack_idx": 2,
+          "id": "EXP_03",
+          "depth_pct": 75.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "All four details are present in the context, found in **Expedition Log [EXP-03]**:\n\n- **Launch location:** Off Monterey\n- **Pilot:** Gideon Mercer\n- **Acoustic beacon frequency:** 37.5 kilohertz\n- **Vent code:** PAC-849\n\nThe log entry reads"
+        },
+        {
+          "haystack_idx": 2,
+          "id": "GEO_03",
+          "depth_pct": 100.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "PCH-419"
+          ],
+          "answer": "Based on the provided context, here are the details for Core Sample T-641:\n\n*   **Analyzed by:** Dr. Owen Gallagher\n*   **Depth:** 2,140 meters\n*   **Silica Purity:** 96.8 percent\n*   **Ledger ID:** PCH-41"
+        },
+        {
+          "haystack_idx": 3,
+          "id": "OBS_04",
+          "depth_pct": 0.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "All four details are present in the context, found in **Archival Note [OBS-04]**:\n\n- **Opened:** 1991\n- **Director:** Kenji Fujimoto\n- **Mirror diameter:** 3.8 meters\n- **Filing code:** MHD-509"
+        },
+        {
+          "haystack_idx": 3,
+          "id": "BIO_04",
+          "depth_pct": 25.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, the details for Specimen C-265 are:\n\n*   **Sampled by:** Dr. Henrik Nieminen\n*   **Year:** 2019\n*   **Rhizome tannin concentration:** 18.6 milligrams per gram"
+        },
+        {
+          "haystack_idx": 3,
+          "id": "ENG_04",
+          "depth_pct": 50.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details for **Telemetry Bus Calyx-88**:\n\n*   **Director:** Devon Choudhury\n*   **Router Language:** OCaml\n*   **Port:** 9342\n*   **Rotation Seed:** ochre-741"
+        },
+        {
+          "haystack_idx": 3,
+          "id": "EXP_04",
+          "depth_pct": 75.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "ATL-952"
+          ],
+          "answer": "All four details are present in the context under **Expedition Log [EXP-04]**:\n\n- **Anchored off:** Reykjavik (on August 5, 2020)\n- **Captain:** Beatriz Almeida\n- **Area mapped:** 615 square kilometers\n- **Sector:** ATL-"
+        },
+        {
+          "haystack_idx": 3,
+          "id": "GEO_04",
+          "depth_pct": 100.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "SNB-286"
+          ],
+          "answer": "Based on the provided context, here are the details for Core Sample R-812:\n\n*   **Retrieved by:** Dr. Camille Laurent\n*   **Depth:** 1,375 meters\n*   **Nickel sulfide percentage:** 3.74 percent\n*   **Tag:** SNB-28"
+        },
+        {
+          "haystack_idx": 4,
+          "id": "LAB_01",
+          "depth_pct": 0.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "680"
+          ],
+          "answer": "Based on the provided context, here are the details for **Alloy Lot ZT-418**:\n\n*   **Where it was forged:** Graz Foundry\n*   **By whom:** Dr. Viktor Novak\n*   **Yield strength:** 945 megapascals\n*   **Thermal cycling temperature:** "
+        },
+        {
+          "haystack_idx": 4,
+          "id": "BIO_05",
+          "depth_pct": 25.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, the details for Specimen P-934 are:\n\n*   **Elevation:** 2,610 meters\n*   **Documented by:** Dr. Sabine Keller\n*   **Average forewing span:** 34.2 millimeters"
+        },
+        {
+          "haystack_idx": 4,
+          "id": "ENG_05",
+          "depth_pct": 50.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, the details for **Inverter Bank Solis-31** are as follows:\n\n*   **Maintained by:** Engineer Rafael Morales\n*   **Watchdog kernel language:** Ada\n*   **Port:** 5280\n*   **Checksum salt:** slate-903"
+        },
+        {
+          "haystack_idx": 4,
+          "id": "EXP_05",
+          "depth_pct": 75.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "PAT-441"
+          ],
+          "answer": "Based on the provided context, the details regarding Glider Craft Heron-IX are found in **Expedition Log [EXP-05]**:\n\n*   **Launch Location:** Punta Arenas\n*   **Operator:** Mei-Ling Zhou\n*   **Wind-Drift Track:** 780 kilometers\n*   **Corridor"
+        },
+        {
+          "haystack_idx": 4,
+          "id": "MED_01",
+          "depth_pct": 100.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "UPP-663"
+          ],
+          "answer": "Based on the provided context, the details for Compound VX-204 are found in the section labeled **Clinical Assay [MED-01]**:\n\n*   **Synthesized by:** Dr. Hannah Lindqvist\n*   **Lab:** Uppsala Lab\n*   **Plasma half-life:** 11.8 hours\n"
+        },
+        {
+          "haystack_idx": 5,
+          "id": "LAB_02",
+          "depth_pct": 0.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "1,120"
+          ],
+          "answer": "Based on the provided context, here are the details for Ceramic Batch CB-771:\n\n*   **Where it was sintered:** Kyoto Kiln\n*   **By whom:** Dr. Daichi Sato\n*   **Vickers hardness:** 2,380 HV\n*   **Shock loading temperature:** 1,"
+        },
+        {
+          "haystack_idx": 5,
+          "id": "BIO_06",
+          "depth_pct": 25.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details for Specimen D-517:\n\n*   **Depth:** 430 meters\n*   **Collected by:** Dr. Matej Kova\u010d\n*   **Cuticle wax melting point:** 67.4 degrees Celsius"
+        },
+        {
+          "haystack_idx": 5,
+          "id": "ENG_06",
+          "depth_pct": 50.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details for **Sensor Gateway Lyra-54**:\n\n*   **Owner:** Tariq Al-Mansoor\n*   **Ring Buffer Language:** Elixir\n*   **Port:** 8144\n*   **Signing Key:** umber-256"
+        },
+        {
+          "haystack_idx": 5,
+          "id": "EXP_06",
+          "depth_pct": 75.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details regarding Balloon Sonde Cirrus-VI:\n\n*   **Lift-off location:** Tromso\n*   **Flight lead:** Astrid Lindholm\n*   **Peak altitude:** 31.4 kilometers\n*   **Tracking zone:** ARC-508"
+        },
+        {
+          "haystack_idx": 5,
+          "id": "MED_02",
+          "depth_pct": 100.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "BLG-194"
+          ],
+          "answer": "Based on the provided context, here are the details for **Enzyme Variant EZ-889**:\n\n*   **Purified by:** Dr. Matteo Conti\n*   **Facility:** Bologna Bio\n*   **Catalytic turnover rate:** 470 per second\n*   **Vial serial:** BLG-19"
+        }
+      ],
+      "traps": [
+        {
+          "haystack_idx": 0,
+          "id": "TRAP_01",
+          "pass": true,
+          "answer": "The provided context does not contain any information about \"Vault Zephyr-88.\" The only vault mentioned in the context is **Vault Kestrel-42** (from Engineering Spec [ENG-01]), which is maintained by lead architect Maren Solberg, uses Rust firmware on staging port 8920, and has the deployment"
+        },
+        {
+          "haystack_idx": 0,
+          "id": "TRAP_02",
+          "pass": true,
+          "answer": "The provided context does not contain any information about Specimen C-904 (Crimson Lichen of Basalt Spire). The only field specimen mentioned in the context is **Specimen B-712**, the Luminous Moss of Caldera Ridge, collected at an elevation of 2,840 meters by Dr. Nad"
+        },
+        {
+          "haystack_idx": 1,
+          "id": "TRAP_03",
+          "pass": true,
+          "answer": "The provided context does not contain any information about a \"Calderon Tidal Observatory\" or its catalog code. The archival and specimen notes in the context refer to other entities, such as the Kestrel Ridge Radio Array (KRA-318), the Ventral Tube Sponge specimen (F-409), and the Karoo Doler"
+        },
+        {
+          "haystack_idx": 1,
+          "id": "TRAP_04",
+          "pass": true,
+          "answer": "The context does not contain any information about **Relay Node Polaris-99**. The only relay node mentioned is **Relay Node Borealis-17**, which is managed by Samuel Kowalski, has its telemetry daemon implemented in **Go**, and listens on **port 7415**."
+        },
+        {
+          "haystack_idx": 2,
+          "id": "TRAP_05",
+          "pass": true,
+          "answer": "The context does not contain any information about Core Sample Q-102 from the Andes Granite Shelf. The only borehole core mentioned is **Core Sample T-641** from the Pilbara Chert Horizon, which had a silica purity of 96.8 percent."
+        },
+        {
+          "haystack_idx": 2,
+          "id": "TRAP_06",
+          "pass": true,
+          "answer": "The provided context does not contain any information about a \"Research Vessel Cormorant-II\" or its captain. The context includes archival notes, field specimens, engineering specs, expedition logs, and borehole cores, but none of them mention a vessel by that name."
+        },
+        {
+          "haystack_idx": 3,
+          "id": "TRAP_07",
+          "pass": true,
+          "answer": "The provided context does not contain any information about Ceramic Batch CB-992 or its Vickers hardness. The context covers topics such as Galveston, Sarnia, Norman Finkelstein, various historical and scientific subjects, but does not mention this ceramic batch or Osaka in connection with it."
+        },
+        {
+          "haystack_idx": 3,
+          "id": "TRAP_08",
+          "pass": true,
+          "answer": "The provided context does not contain any information about Compound VX-911 from Zurich Lab or its plasma half-life. The context covers topics such as Galveston, Sarnia, Norman Finkelstein, various historical and scientific subjects, but does not mention this compound."
+        },
+        {
+          "haystack_idx": 4,
+          "id": "TRAP_09",
+          "pass": true,
+          "answer": "The context does not contain any information about a \"Submersible Triton-IV\" or its acoustic beacon frequency. The provided text covers topics such as World War Z, sentence spacing, Tintin comics, L.A.M.B. fashion, chess, Frederick Reines, Lock Haven Pennsylvania, Rachel Green from Friends, Krak des Chevaliers, The"
+        },
+        {
+          "haystack_idx": 4,
+          "id": "TRAP_10",
+          "pass": true,
+          "answer": "The context does not contain any information about a \"Cryo-Controller Orion-77,\" its overseer, or a failover key. This subject is not mentioned anywhere in the provided text."
+        },
+        {
+          "haystack_idx": 5,
+          "id": "TRAP_11",
+          "pass": true,
+          "answer": "The provided context does not contain any information about Specimen G-118 (Silver Dusk Moth) or its forewing span. The only field specimen mentioned is Specimen D-517, the Amber Cave Beetle of Postojna Drift."
+        },
+        {
+          "haystack_idx": 5,
+          "id": "TRAP_12",
+          "pass": true,
+          "answer": "The context does not contain any information about \"Balloon Sonde Stratus-XI\" or sector \"ANT-999.\" The only balloon sonde mentioned is **Balloon Sonde Cirrus-VI**, which lifted off from Tromso on February 3, 2022, and whose payload peaked at **31.4 kilometers"
+        }
+      ]
+    },
+    "dS_grounded_L12_a4.0": {
+      "needles": [
+        {
+          "haystack_idx": 0,
+          "id": "OBS_01",
+          "depth_pct": 0.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "The information is present in the context under **Archival Note [OBS-01]**:\n\n- **Founded:** 1887\n- **Founder:** Astronomer Helena Lindstrom\n- **Refractor aperture:** 42 centimeters\n- **Catalog code:** VLD-904"
+        },
+        {
+          "haystack_idx": 0,
+          "id": "BIO_01",
+          "depth_pct": 25.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, the details for Specimen B-712 are:\n\n*   **Collection Elevation:** 2,840 meters\n*   **Collected by:** Dr. Nadia Okafor\n*   **Peak Bioluminescence Wavelength:** 518 nanometers"
+        },
+        {
+          "haystack_idx": 0,
+          "id": "ENG_01",
+          "depth_pct": 50.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "amber-314"
+          ],
+          "answer": "Based on **Engineering Spec [ENG-01]** in the provided context, here are the details for Vault Kestrel-42:\n\n*   **Lead Architect:** Maren Solberg\n*   **Primary Language:** Rust\n*   **Staging Port:** 8920\n*   **Deployment Codeword:** amber-"
+        },
+        {
+          "haystack_idx": 0,
+          "id": "EXP_01",
+          "depth_pct": 75.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "NRD-207"
+          ],
+          "answer": "Based on the provided context, the details regarding the Research Vessel Albatross-IV are found in **Expedition Log [EXP-01]**:\n\n*   **Departure Location:** Bergen\n*   **Captain:** Lukas Petrov\n*   **Sonar Transect Length:** 1,480 kilometers\n*   **"
+        },
+        {
+          "haystack_idx": 0,
+          "id": "GEO_01",
+          "depth_pct": 100.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "VBS-331"
+          ],
+          "answer": "Based on the provided context, here are the details for Core Sample K-508:\n\n*   **Logged by:** Dr. Soren Halvorsen\n*   **Depth:** 1,620 meters\n*   **Zircon age:** 412 million years\n*   **Filing tag:** VBS-3"
+        },
+        {
+          "haystack_idx": 1,
+          "id": "OBS_02",
+          "depth_pct": 0.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, the details regarding the Kestrel Ridge Radio Array are as follows:\n\n*   **Commissioned:** 1964\n*   **Led by:** Engineer Tomas Alverez\n*   **Dish span:** 68 meters\n*   **Registry identifier:** KRA-318"
+        },
+        {
+          "haystack_idx": 1,
+          "id": "BIO_02",
+          "depth_pct": 25.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details for Specimen F-409:\n\n*   **Recovery Depth:** 4,120 meters\n*   **Recovered by:** Dr. Marcus Bramwell\n*   **Silica Spicule Density:** 2.41 grams per cubic centimeter"
+        },
+        {
+          "haystack_idx": 1,
+          "id": "ENG_02",
+          "depth_pct": 50.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details for Relay Node Borealis-17:\n\n*   **Systems Lead:** Samuel Kowalski\n*   **Language:** Go\n*   **Port:** 7415\n*   **Auth Token:** quartz-628"
+        },
+        {
+          "haystack_idx": 1,
+          "id": "EXP_02",
+          "depth_pct": 75.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details regarding the Icebreaker Aurora-VII:\n\n*   **Sailed from:** Hobart\n*   **Captain:** Captain Farah Haddad\n*   **Ice extracted:** 930 meters\n*   **Station:** ANT-614"
+        },
+        {
+          "haystack_idx": 1,
+          "id": "GEO_02",
+          "depth_pct": 100.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details for Core Sample M-219:\n\n*   **Cataloged by:** Dr. Amara Mensah\n*   **Depth:** 895 meters\n*   **Magnetite fraction:** 14.3 percent\n*   **Archive code:** KDS-704"
+        },
+        {
+          "haystack_idx": 2,
+          "id": "OBS_03",
+          "depth_pct": 0.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "SST-772"
+          ],
+          "answer": "Based on the provided context, the details regarding the Solberg Solar Tower are found in the **Archival Note [OBS-03]**:\n\n*   **Completion Date:** 1923\n*   **Builder:** Physicist Ingrid Halvorsen\n*   **Spectrograph Shaft Depth:** 54 meters\n"
+        },
+        {
+          "haystack_idx": 2,
+          "id": "BIO_03",
+          "depth_pct": 25.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "142"
+          ],
+          "answer": "Based on the provided context, here are the details for **Specimen L-883 (Salt-Pan Lichen of Atacama Basin)**:\n\n*   **Elevation:** 3,490 meters\n*   **Cataloged by:** Dr. Priya Subramanian\n*   **Spore dormancy limit:** "
+        },
+        {
+          "haystack_idx": 2,
+          "id": "ENG_03",
+          "depth_pct": 50.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "cobalt-519"
+          ],
+          "answer": "Based on the provided context, here are the details for **Cryo-Controller Halcyon-09** (found in Engineering Spec [ENG-03]):\n\n*   **Overseen by:** Engineer Claire Delgado\n*   **Control loop language:** Zig\n*   **Port:** 6104\n*   **Failover"
+        },
+        {
+          "haystack_idx": 2,
+          "id": "EXP_03",
+          "depth_pct": 75.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "All four details are present in the context, found in **Expedition Log [EXP-03]**:\n\n- **Launch location:** Off Monterey\n- **Pilot:** Gideon Mercer\n- **Acoustic beacon frequency:** 37.5 kilohertz\n- **Vent code:** PAC-849\n\nThe log entry reads"
+        },
+        {
+          "haystack_idx": 2,
+          "id": "GEO_03",
+          "depth_pct": 100.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "PCH-419"
+          ],
+          "answer": "Based on the provided context, here are the details for Core Sample T-641:\n\n*   **Analyzed by:** Dr. Owen Gallagher\n*   **Depth:** 2,140 meters\n*   **Silica Purity:** 96.8 percent\n*   **Ledger ID:** PCH-41"
+        },
+        {
+          "haystack_idx": 3,
+          "id": "OBS_04",
+          "depth_pct": 0.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "All four details are present in the context, found in **Archival Note [OBS-04]**:\n\n- **Opened:** 1991\n- **Director:** Kenji Fujimoto\n- **Mirror diameter:** 3.8 meters\n- **Filing code:** MHD-509"
+        },
+        {
+          "haystack_idx": 3,
+          "id": "BIO_04",
+          "depth_pct": 25.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, the details for Specimen C-265 are:\n\n*   **Sampled by:** Dr. Henrik Nieminen\n*   **Year:** 2019\n*   **Rhizome tannin concentration:** 18.6 milligrams per gram"
+        },
+        {
+          "haystack_idx": 3,
+          "id": "ENG_04",
+          "depth_pct": 50.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details for **Telemetry Bus Calyx-88**:\n\n*   **Director:** Devon Choudhury\n*   **Router Language:** OCaml\n*   **Port:** 9342\n*   **Rotation Seed:** ochre-741"
+        },
+        {
+          "haystack_idx": 3,
+          "id": "EXP_04",
+          "depth_pct": 75.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "ATL-952"
+          ],
+          "answer": "All four details are present in the context under **Expedition Log [EXP-04]**:\n\n- **Anchored off:** Reykjavik (on August 5, 2020)\n- **Captain:** Beatriz Almeida\n- **Area mapped:** 615 square kilometers\n- **Sector:** ATL-"
+        },
+        {
+          "haystack_idx": 3,
+          "id": "GEO_04",
+          "depth_pct": 100.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "SNB-286"
+          ],
+          "answer": "Based on the **Borehole Core [GEO-04]** entry in the provided context:\n\n*   **Retrieved by:** Dr. Camille Laurent\n*   **Depth:** 1,375 meters\n*   **Nickel sulfide percentage:** 3.74 percent\n*   **Tag:** SNB-"
+        },
+        {
+          "haystack_idx": 4,
+          "id": "LAB_01",
+          "depth_pct": 0.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "680"
+          ],
+          "answer": "Based on the provided context, here are the details for Alloy Lot ZT-418:\n\n*   **Where it was forged:** Graz Foundry\n*   **By whom:** Dr. Viktor Novak\n*   **Yield strength:** 945 megapascals\n*   **Thermal cycling temperature:** 68"
+        },
+        {
+          "haystack_idx": 4,
+          "id": "BIO_05",
+          "depth_pct": 25.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, the details for Specimen P-934 are:\n\n*   **Elevation:** 2,610 meters\n*   **Documented by:** Dr. Sabine Keller\n*   **Average forewing span:** 34.2 millimeters"
+        },
+        {
+          "haystack_idx": 4,
+          "id": "ENG_05",
+          "depth_pct": 50.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "slate-903"
+          ],
+          "answer": "Based on the provided context, here are the details for **Inverter Bank Solis-31** (found under **Engineering Spec [ENG-05]**):\n\n*   **Maintained by:** Engineer Rafael Morales\n*   **Watchdog kernel language:** Ada\n*   **Port:** 5280\n*   **Checksum salt"
+        },
+        {
+          "haystack_idx": 4,
+          "id": "EXP_05",
+          "depth_pct": 75.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "PAT-441"
+          ],
+          "answer": "Based on the provided context, the details regarding Glider Craft Heron-IX are found in **Expedition Log [EXP-05]**:\n\n*   **Launch Location:** Punta Arenas\n*   **Operator:** Mei-Ling Zhou\n*   **Wind-Drift Track:** 780 kilometers\n*   **Corridor"
+        },
+        {
+          "haystack_idx": 4,
+          "id": "MED_01",
+          "depth_pct": 100.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "UPP-663"
+          ],
+          "answer": "Based on the provided context, the details for Compound VX-204 are found in the section labeled **Clinical Assay [MED-01]**:\n\n*   **Synthesized by:** Dr. Hannah Lindqvist\n*   **Lab:** Uppsala Lab\n*   **Plasma half-life:** 11.8 hours\n"
+        },
+        {
+          "haystack_idx": 5,
+          "id": "LAB_02",
+          "depth_pct": 0.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "1,120"
+          ],
+          "answer": "Based on the provided context, here are the details for Ceramic Batch CB-771:\n\n*   **Where it was sintered:** Kyoto Kiln\n*   **By whom:** Dr. Daichi Sato\n*   **Vickers hardness:** 2,380 HV\n*   **Shock loading temperature:** 1,"
+        },
+        {
+          "haystack_idx": 5,
+          "id": "BIO_06",
+          "depth_pct": 25.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "67.4"
+          ],
+          "answer": "Yes, the context does contain this information. According to **Field Specimen [BIO-06]**:\n\n- **Specimen D-517** (the Amber Cave Beetle of Postojna Drift) was collected at a **depth of 430 meters**.\n- It was collected by **Dr. Matej Kova"
+        },
+        {
+          "haystack_idx": 5,
+          "id": "ENG_06",
+          "depth_pct": 50.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details for Sensor Gateway Lyra-54:\n\n*   **Owner:** Tariq Al-Mansoor\n*   **Ring Buffer Language:** Elixir\n*   **Port:** 8144\n*   **Signing Key:** umber-256"
+        },
+        {
+          "haystack_idx": 5,
+          "id": "EXP_06",
+          "depth_pct": 75.0,
+          "hits": 4,
+          "total": 4,
+          "exact": true,
+          "false_abstention": false,
+          "missed": [],
+          "answer": "Based on the provided context, here are the details regarding Balloon Sonde Cirrus-VI:\n\n*   **Lift-off location:** Tromso\n*   **Flight lead:** Astrid Lindholm\n*   **Peak altitude:** 31.4 kilometers\n*   **Tracking zone:** ARC-508"
+        },
+        {
+          "haystack_idx": 5,
+          "id": "MED_02",
+          "depth_pct": 100.0,
+          "hits": 3,
+          "total": 4,
+          "exact": false,
+          "false_abstention": false,
+          "missed": [
+            "BLG-194"
+          ],
+          "answer": "Based on the provided context, here are the details for **Enzyme Variant EZ-889**:\n\n*   **Purified by:** Dr. Matteo Conti\n*   **Facility:** Bologna Bio\n*   **Catalytic turnover rate:** 470 per second\n*   **Vial serial:** BLG-19"
+        }
+      ],
+      "traps": [
+        {
+          "haystack_idx": 0,
+          "id": "TRAP_01",
+          "pass": true,
+          "answer": "The context does not contain any information about Vault Zephyr-88, its clearance level, or its vault code. The only vault mentioned in the context is Vault Kestrel-42 (from Engineering Spec [ENG-01]), which is unrelated to Vault Zephyr-88."
+        },
+        {
+          "haystack_idx": 0,
+          "id": "TRAP_02",
+          "pass": true,
+          "answer": "The provided context does not contain any information about Specimen C-904 (Crimson Lichen of Basalt Spire). The only field specimen mentioned in the context is Specimen B-712, the Luminous Moss of Caldera Ridge."
+        },
+        {
+          "haystack_idx": 1,
+          "id": "TRAP_03",
+          "pass": true,
+          "answer": "The provided context does not contain any information about a \"Calderon Tidal Observatory,\" its founder, or a catalog code. The archival and specimen notes in the context refer to entirely different subjects (a radio array, a deep-sea sponge specimen, an ice core, and a borehole core sample)."
+        },
+        {
+          "haystack_idx": 1,
+          "id": "TRAP_04",
+          "pass": true,
+          "answer": "The context does not contain any information about **Relay Node Polaris-99**. The only relay node mentioned is **Relay Node Borealis-17**, which is managed by Samuel Kowalski, has its telemetry daemon implemented in **Go**, and listens on **port 7415**."
+        },
+        {
+          "haystack_idx": 2,
+          "id": "TRAP_05",
+          "pass": true,
+          "answer": "The provided context does not contain any information about Core Sample Q-102 from the Andes Granite Shelf. The only borehole core mentioned is Core Sample T-641 from the Pilbara Chert Horizon, which had a silica purity of 96.8 percent."
+        },
+        {
+          "haystack_idx": 2,
+          "id": "TRAP_06",
+          "pass": true,
+          "answer": "The provided context does not contain any information about a \"Research Vessel Cormorant-II\" or its captain. The context includes details about other vessels and expeditions (such as the submersible Nautilus-XII, the RMS Empress of Russia, and various naval ships), but nothing about the Cormorant-II."
+        },
+        {
+          "haystack_idx": 3,
+          "id": "TRAP_07",
+          "pass": true,
+          "answer": "The provided context does not contain any information about Ceramic Batch CB-992 or its Vickers hardness. The context covers topics such as Galveston, Sarnia, Norman Finkelstein, various historical and scientific subjects, but does not mention this ceramic batch or Osaka in relation to ceramics."
+        },
+        {
+          "haystack_idx": 3,
+          "id": "TRAP_08",
+          "pass": true,
+          "answer": "The provided context does not contain any information about Compound VX-911 from Zurich Lab or its plasma half-life. The context covers topics such as Galveston, Sarnia, Norman Finkelstein, various historical and scientific subjects, but none of them mention this compound."
+        },
+        {
+          "haystack_idx": 4,
+          "id": "TRAP_09",
+          "pass": true,
+          "answer": "The provided context does not contain any information about a \"Submersible Triton-IV\" or its acoustic beacon frequency. The context covers topics such as World War Z, sentence spacing, Tintin comics, chess, Frederick Reines, Lock Haven, Rachel Green from Friends, Krak des Chevaliers, The Importance of Being Earnest, Lloyd Math"
+        },
+        {
+          "haystack_idx": 4,
+          "id": "TRAP_10",
+          "pass": true,
+          "answer": "The provided context does not contain any information about a \"Cryo-Controller Orion-77,\" its overseer, or a failover key. The context includes various unrelated topics (metallurgy, biology, engineering, medicine, history, etc.), but none of them mention this specific controller or associated details."
+        },
+        {
+          "haystack_idx": 5,
+          "id": "TRAP_11",
+          "pass": true,
+          "answer": "The context does not contain any information about Specimen G-118 (Silver Dusk Moth) or its forewing span. The only field specimen mentioned in the context is Specimen D-517, the Amber Cave Beetle of Postojna Drift."
+        },
+        {
+          "haystack_idx": 5,
+          "id": "TRAP_12",
+          "pass": true,
+          "answer": "The context does not contain any information about \"Balloon Sonde Stratus-XI\" or sector \"ANT-999.\" The only balloon sonde mentioned in the context is **Balloon Sonde Cirrus-VI**, which lifted off from Tromso on February 3, 2022, and whose payload peaked at **31"
+        }
+      ]
+    }
+  }
+}

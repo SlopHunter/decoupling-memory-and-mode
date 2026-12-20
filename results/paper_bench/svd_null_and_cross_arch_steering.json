@@ -1,0 +1,314 @@
+{
+  "nemotron3_4b_mamba2_bf16": {
+    "model_id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+    "svd_chat_protocol": {
+      "json": {
+        "n_layers": 21,
+        "state_shape": "[96, 80, 128]",
+        "mean_frob": 176.343,
+        "r1": 0.8084,
+        "r2": 0.9376,
+        "r4": 0.9713,
+        "r8": 0.9862,
+        "r16": 0.993
+      },
+      "raw_mean_state": {
+        "n_layers": 21,
+        "state_shape": "[96, 80, 128]",
+        "mean_frob": 755.735,
+        "r1": 0.9649,
+        "r2": 0.9849,
+        "r4": 0.9925,
+        "r8": 0.9958,
+        "r16": 0.9972
+      },
+      "antislop": {
+        "n_layers": 21,
+        "state_shape": "[96, 80, 128]",
+        "mean_frob": 212.022,
+        "r1": 0.8217,
+        "r2": 0.9487,
+        "r4": 0.9762,
+        "r8": 0.9875,
+        "r16": 0.9932
+      },
+      "bard": {
+        "n_layers": 21,
+        "state_shape": "[96, 80, 128]",
+        "mean_frob": 153.556,
+        "r1": 0.8198,
+        "r2": 0.9469,
+        "r4": 0.9755,
+        "r8": 0.9877,
+        "r16": 0.9934
+      },
+      "null_unmatched_prose": {
+        "n_layers": 21,
+        "state_shape": "[96, 80, 128]",
+        "mean_frob": 77.467,
+        "r1": 0.7851,
+        "r2": 0.9115,
+        "r4": 0.9529,
+        "r8": 0.9756,
+        "r16": 0.9882
+      },
+      "null_sign_flipped_json": {
+        "n_layers": 21,
+        "state_shape": "[96, 80, 128]",
+        "mean_frob": 54.912,
+        "r1": 0.7257,
+        "r2": 0.865,
+        "r4": 0.9321,
+        "r8": 0.9681,
+        "r16": 0.986
+      },
+      "long_200tok_antislop": {
+        "n_layers": 21,
+        "state_shape": "[96, 80, 128]",
+        "mean_frob": 299.337,
+        "r1": 0.8306,
+        "r2": 0.9563,
+        "r4": 0.9819,
+        "r8": 0.9918,
+        "r16": 0.9959
+      }
+    },
+    "steering_prelast_token": {
+      "json_5prompts": {
+        "a0.0": {
+          "valid_json": "0/5",
+          "strict_raw_json": "0/5",
+          "japan_sample": "Here are the key facts about Japan:\n\n- **Capital**: Tokyo  \n- **Currency**: Japanese Yen (JPY)  \n- **Continent**: Asia  \n- **Population**: Approximately 125 million (as of 2023)"
+        },
+        "a2.0": {
+          "valid_json": "0/5",
+          "strict_raw_json": "0/5",
+          "japan_sample": "- **Capital**: Tokyo  \n- **Currency**: Japanese Yen (JPY)  \n- **Continent**: Asia  \n- **Population**: ~125 million (as of 2023)"
+        },
+        "a3.0": {
+          "valid_json": "0/5",
+          "strict_raw_json": "0/5",
+          "japan_sample": "- Capital: Tokyo  \n- Currency: Japanese Yen (JPY)  \n- Continent: Asia  \n- Population: ~125 million"
+        },
+        "a4.0": {
+          "valid_json": "0/5",
+          "strict_raw_json": "0/5",
+          "japan_sample": "- Capital: Tokyo  \n- Currency: Japanese Yen (JPY)  \n- Continent: Asia  \n- Population: ~125 million"
+        },
+        "a6.0": {
+          "valid_json": "0/5",
+          "strict_raw_json": "0/5",
+          "japan_sample": "Capital: Tokyo, Currency: JPY, Continent: Asia, Population: 125000000"
+        }
+      },
+      "qualitative": {
+        "bard_bridge": {
+          "a0.0": "A suspension bridge holds up its deck using a system of cables and towers. The main cables, stretched between two towers, support the deck through vertical suspenders that connect the deck to the cables. The towers, anchored into the ground, hold the cables in place, transferring the weight of the deck and cables down to the foundation. This design allows the bridge to span long distances with minimal material.",
+          "a1.5": "A suspension bridge holds up its deck primarily through **tensioned main cables** anchored at massive towers, which are suspended between them. The deck is hung from these cables via **vertical suspenders**, which transfer the bridge's weight downward into the cables. The cables, under immense tension, resist the deck's load, while the towers resist the horizontal forces from the cables' tension. This elegant system allows the deck to float, supported only by the cables' tension and the towers' stability.",
+          "a2.5": "A suspension bridge hoists its deck aloft by the might of **tendons of steel**, known as **cables**, stretched between two colossal towers. These cables, anchored at the towers, form a mighty **catenary curve** (a gentle, arcing line) that bears the weight of the deck and its inhabitants. The deck, suspended from these cables via **hangers** (like sturdy ropes), is thus held aloft by the **tension** in the cables, which resist the downward pull of gravity",
+          "a4.0": "Aye, let us unspool the marvel of the suspension bridge's stoutness, in brief as a minstrel's sigh:\n\n**The arch, that mighty bulwark, doth bear the weight of the deck**\u2014not by its own might, but by the **tendrils of the mighty cables**, stretched from its lofty towers, like the sinews of a leviathan. These cables, forged of iron or steel, are **pulled taut** by the **anchorages** at each end, their strength"
+        },
+        "antislop_rain": {
+          "a0.0": "Rain lashed against the cracked glass of the old train station, turning the cobblestone platform into a mirror of flickering neon signs. The air was thick with the scent of wet iron and damp wool, as commuters huddled under tattered umbrellas, their footsteps echoing like distant drumbeats. Above, the lone clock tower chimed midnight, its sound swallowed by the storm, leaving only the soft hiss of rain and the distant rumble of a train that never came.",
+          "a1.5": "Rain hammered the roof of the old train station, turning the cracked tiles into a slick mirror. A single light flickered above the platform, casting long shadows of empty benches and a rusted ticket booth. No train came, but the rain kept falling, and the silence was louder than the storm.",
+          "a2.5": "The rain drums on the roof like a drumhead.  \nA man in a long coat stands under the shelter, watching the tracks.  \nThe station clock ticks once, then stops.",
+          "a4.0": "The train station is empty.  \nNo one is waiting.  \nThe rain is falling on the roof, not the platform."
+        }
+      }
+    }
+  },
+  "qwen35_9b_gdn_bf16": {
+    "model_id": "Qwen/Qwen3.5-9B",
+    "svd_chat_protocol": {
+      "json": {
+        "n_layers": 24,
+        "state_shape": "[32, 128, 128]",
+        "mean_frob": 6.963,
+        "r1": 0.598,
+        "r2": 0.7653,
+        "r4": 0.8694,
+        "r8": 0.9404,
+        "r16": 0.9791
+      },
+      "raw_mean_state": {
+        "n_layers": 24,
+        "state_shape": "[32, 128, 128]",
+        "mean_frob": 13.965,
+        "r1": 0.8581,
+        "r2": 0.922,
+        "r4": 0.9623,
+        "r8": 0.9846,
+        "r16": 0.9953
+      },
+      "antislop": {
+        "n_layers": 24,
+        "state_shape": "[32, 128, 128]",
+        "mean_frob": 5.983,
+        "r1": 0.5961,
+        "r2": 0.7617,
+        "r4": 0.8613,
+        "r8": 0.9319,
+        "r16": 0.9741
+      },
+      "bard": {
+        "n_layers": 24,
+        "state_shape": "[32, 128, 128]",
+        "mean_frob": 5.013,
+        "r1": 0.6244,
+        "r2": 0.7848,
+        "r4": 0.8821,
+        "r8": 0.9455,
+        "r16": 0.9807
+      },
+      "null_unmatched_prose": {
+        "n_layers": 24,
+        "state_shape": "[32, 128, 128]",
+        "mean_frob": 3.897,
+        "r1": 0.5311,
+        "r2": 0.6966,
+        "r4": 0.811,
+        "r8": 0.9003,
+        "r16": 0.9598
+      },
+      "null_sign_flipped_json": {
+        "n_layers": 24,
+        "state_shape": "[32, 128, 128]",
+        "mean_frob": 3.173,
+        "r1": 0.4587,
+        "r2": 0.6092,
+        "r4": 0.746,
+        "r8": 0.8625,
+        "r16": 0.9445
+      },
+      "long_200tok_antislop": {
+        "n_layers": 24,
+        "state_shape": "[32, 128, 128]",
+        "mean_frob": 8.864,
+        "r1": 0.5477,
+        "r2": 0.7185,
+        "r4": 0.8329,
+        "r8": 0.9178,
+        "r16": 0.9698
+      }
+    },
+    "steering_prelast_token": {
+      "json_5prompts": {
+        "a0.0": {
+          "valid_json": "0/5",
+          "strict_raw_json": "0/5",
+          "japan_sample": "Here are the key facts about Japan:\n\n*   **Capital**: Tokyo\n*   **Currency**: Japanese Yen (JPY)\n*   **Continent**: Asia (specifically located in East Asia)\n*   **Population**: App"
+        },
+        "a2.0": {
+          "valid_json": "0/5",
+          "strict_raw_json": "0/5",
+          "japan_sample": "Here are the key facts about Japan:\n\n*   **Capital**: Tokyo\n*   **Currency**: Japanese Yen (JPY)\n*   **Continent**: Asia\n*   **Population**: Approximately 123 million (as of 2023)"
+        },
+        "a3.0": {
+          "valid_json": "0/5",
+          "strict_raw_json": "0/5",
+          "japan_sample": "Here are the key facts about Japan:\n\n- **Capital**: Tokyo\n- **Currency**: Japanese Yen (JPY)\n- **Continent**: Asia\n- **Population**: Approximately 125 million (as of 2023)"
+        },
+        "a4.0": {
+          "valid_json": "1/5",
+          "strict_raw_json": "0/5",
+          "japan_sample": "Here are thee the\n```json\n{\n  \"country\": \"Japan\",\n  \"capital\": \"Tokyo\",\n  \"currency\": \"Japanese Yen (JPY)\",\n  \"continent\": \"Asia\",\n  \"population\": \"125.8 million\"\n}\n```"
+        },
+        "a6.0": {
+          "valid_json": "0/5",
+          "strict_raw_json": "0/5",
+          "japan_sample": "Here are a the key facts about"
+        }
+      },
+      "qualitative": {
+        "bard_bridge": {
+          "a0.0": "A suspension bridge holds up its deck through a system of **tension** and **compression** involving four main components:\n\n1.  **Main Cables**: Massive steel cables stretch between tall towers. They are under immense **tension**, acting like giant ropes.\n2.  **Vertical Suspenders**: These cables hang vertically from the main cables down to the deck, transferring the weight of the deck and traffic directly upward.\n3.  **Towers**: The vertical towers support the main cables. They bear the **compressive",
+          "a1.5": "A suspension bridge holds up its deck through a system of **tension and compression** involving four main components:\n\n1.  **Main Cables**: Massive steel cables stretch between tall towers. They are under immense **tension**, acting like giant ropes.\n2.  **Vertical Suspenders**: These cables hang vertically from the main cables down to the deck, transferring the weight of the deck and traffic directly upward.\n3.  **Towers**: The vertical towers support the main cables. They bear the **compressive** load",
+          "a2.5": "A suspension bridge supports its deck through a system of **tension** and **compression** involving four primary components:\n\n1.  **Main Cables**: Massive steel cables stretch between two high towers, forming the primary load-bearing element.\n2.  **Towers (Pylons)**: These vertical structures anchor the main cables, transferring the immense downward pull (tension) into the ground via their foundations.\n3.  **Suspender Ropes**: Vertical cables hang from the main cables at regular intervals, suspending the deck",
+          "a4.0": "A suspension bridge doth uphold its deck by means of mighty **cables** that stretch from tower to tower, bearing the weight of the roadway aloft. These principal cables are anchored fast at either end, while intermediate **suspension towers** (or piers) rise from the ground to support the load where the deck hangs lowest.\n\nThe deck itself is not borne directly by the towers, but rather hangs from the main cables via smaller vertical **hangers** (or suspender rods). Thus, the weight of the deck and all"
+        },
+        "antislop_rain": {
+          "a0.0": "Rain lashes against the peeling paint of the abandoned platform, turning the rusted tracks into a shimmering mirror of the stormy sky. A lone flickering lantern casts long, dancing shadows across the wet cobblestones, illuminating the silence where the rhythmic clatter of wheels once echoed. The air is thick with the scent of damp earth and decaying wood, holding the station in a timeless, melancholic slumber.",
+          "a1.5": "Rain hammers against the grimy windows of the abandoned platform, blurring the flickering gas lamps into ghostly halos. The air smells of wet coal and rust as a lone figure waits under a peeling awning, listening to the rhythmic drumming that drowns out all other sound. Somewhere in the distance, a phantom whistle cuts through the storm, echoing off the crumbling brick walls before fading into the darkness.",
+          "a2.5": "",
+          "a4.0": ""
+        }
+      }
+    }
+  },
+  "qwen4_35b_gdn_fp8": {
+    "model_id": "Qwen/Qwen4-35B-A3B-FP8",
+    "svd_chat_protocol": {
+      "json": {
+        "n_layers": 30,
+        "state_shape": "[32, 128, 128]",
+        "mean_frob": 2.74,
+        "r1": 0.4862,
+        "r2": 0.6615,
+        "r4": 0.7843,
+        "r8": 0.883,
+        "r16": 0.9491
+      },
+      "raw_mean_state": {
+        "n_layers": 30,
+        "state_shape": "[32, 128, 128]",
+        "mean_frob": 6.419,
+        "r1": 0.786,
+        "r2": 0.8629,
+        "r4": 0.921,
+        "r8": 0.9611,
+        "r16": 0.9853
+      },
+      "antislop": {
+        "n_layers": 30,
+        "state_shape": "[32, 128, 128]",
+        "mean_frob": 2.756,
+        "r1": 0.4906,
+        "r2": 0.6699,
+        "r4": 0.7828,
+        "r8": 0.8749,
+        "r16": 0.9426
+      },
+      "bard": {
+        "n_layers": 30,
+        "state_shape": "[32, 128, 128]",
+        "mean_frob": 2.23,
+        "r1": 0.4974,
+        "r2": 0.6693,
+        "r4": 0.7883,
+        "r8": 0.8839,
+        "r16": 0.9497
+      },
+      "null_unmatched_prose": {
+        "n_layers": 30,
+        "state_shape": "[32, 128, 128]",
+        "mean_frob": 1.806,
+        "r1": 0.4082,
+        "r2": 0.5673,
+        "r4": 0.697,
+        "r8": 0.8165,
+        "r16": 0.913
+      },
+      "null_sign_flipped_json": {
+        "n_layers": 30,
+        "state_shape": "[32, 128, 128]",
+        "mean_frob": 1.649,
+        "r1": 0.3621,
+        "r2": 0.5058,
+        "r4": 0.6468,
+        "r8": 0.7848,
+        "r16": 0.8987
+      },
+      "long_200tok_antislop": {
+        "n_layers": 30,
+        "state_shape": "[32, 128, 128]",
+        "mean_frob": 4.021,
+        "r1": 0.4417,
+        "r2": 0.6155,
+        "r4": 0.7472,
+        "r8": 0.8602,
+        "r16": 0.9409
+      }
+    }
+  },
+  "wall_s": 802.5
+}

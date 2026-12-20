@@ -1,0 +1,303 @@
+\clearpage
+\appendix
+
+% ============================================================================
+% APPENDIX A
+% ============================================================================
+\section{Extended Direct-Mount, Eviction, and Scaling Details}
+\label{app:scaling}
+
+Table~\ref{tab:app_direct_500k} details the direct-mount scaling curve from $100\text{k}$ to $502\text{k}$ tokens on \texttt{Qwen4-35B-A3B-FP8} (training-free, 0-DeltaNet state) compared against stock sequential inference and lightweight \texttt{win128\_16k} window eviction (retaining the top-scoring 128-token windows up to a $16.4\text{k}$ budget after initial mounting).
+Without re-applying RoPE, evicting a $502.1\text{k}$ mounted bank down to $16.4\text{k}$ tokens adds only $+10.8$\,ms, maintains exact 1:1 recall parity with raw $502\text{k}$ ($13/16$), and accelerates decode throughput by $7.3\times$ ($2.1 \to 15.3$\,tok/s).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{\textbf{Direct-Mount Scaling ($100\text{k} \to 502\text{k}$) and \texttt{win128\_16k} Eviction} on \texttt{Qwen4-35B-A3B-FP8} (4 multi-fact needles / 16 facts + abstention traps). \texttt{QSA-10 INT4-g64} (dequantized to \texttt{BF16} on mount) avoids abrupt dense-attention softmax collapse up to $502\text{k}$ and mounts $225\times$ faster than Stock sequential prefill at $100\text{k}$ (Stock scores $12/16$ uncapped).}
+\label{tab:app_direct_500k}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrcccr}
+\toprule
+\textbf{Condition} & \textbf{Context} & \textbf{Mount / Prefill} & \textbf{Recall (/16)} & \textbf{Abstention} & \textbf{Decode} \\
+\midrule
+Stock Qwen 4 (40L, BF16 KV, 30 DeltaNet) & 103.3k & 157.8\,s (655\,tok/s) & 12/16 (75.0\%) & Pass & 7.2\,tok/s \\
+QSA-10 \texttt{INT4-g64} (0-DeltaNet)    & 100.6k & \textbf{0.70\,s} ($225\times$) & \textbf{16/16 (100.0\%)} & Pass & 7.4\,tok/s \\
+QSA-10 \texttt{INT4-g64} (0-DeltaNet)    & 202.7k & 1.57\,s & 15/16 (93.8\%) & -- & 4.5\,tok/s \\
+QSA-10 \texttt{INT4-g64} (0-DeltaNet)    & 352.6k & 2.06\,s & 15/16 (93.8\%) & -- & 2.9\,tok/s \\
+QSA-10 \texttt{INT4-g64} Raw             & 502.1k & 2.74\,s & 13/16 (81.2\%) & Pass & 2.1\,tok/s \\
+QSA-10 \texttt{502k} $+$ \texttt{win128\_16k} Eviction & 502.1k $\to$ 16.4k & $+10.8$\,ms & 13/16 (81.2\%) & Pass & \textbf{15.3\,tok/s} ($7.3\times$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:app_repo_3m} complements Table~\ref{tab:scaling_3m} (public \texttt{WikiText-103}) with our internal heterogeneous codebase-and-document stress test up to $3.20\text{M}$ unique tokens ($305.5\%$ of the $2^{20}$ native limit, $25{,}023$ windows), where zero-context 128d \texttt{no\_rope} paging achieves $16/16$ ($100.0\%$) recall at $3.2\text{M}$ tokens with $+6.96$\,GB peak VRAM overhead over the $58.35$\,GB base model ($65.31$\,GB total; decimal SI units throughout).
+Table~\ref{tab:app_rope_nope} reports the exact numeric decomposition of the 128-dim indexer's \texttt{RoPE-64} vs.\ \texttt{NoPE-64} active ReLU dot-product signal plotted in Figure~\ref{fig:indexer_geom}a.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{\textbf{Heterogeneous Codebase+Document Beyond-Native Paging ($500\text{k} \to 3.2\text{M}$)} complementing Table~\ref{tab:scaling_3m} (\texttt{WikiText-103}; decimal SI \texttt{MB}/\texttt{GB}, $\% 1\text{M}$ relative to $2^{20}=1{,}048{,}576$, median TTFT and decode across the 4 needles). The $500\text{k}$ and $1.25\text{M}$ runs mount top-128 windows ($\sim\!16.4\text{k}$ tokens, no $\pm 1$ padding), while $1\text{M}$, $2\text{M}$, and $3.2\text{M}$ mount top-48 windows $\pm 1$ neighbor ($\sim\!18\text{k}$ tokens) at clean $[0..M_{\text{sub}})$ positions.}
+\label{tab:app_repo_3m}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rccccccc}
+\toprule
+\textbf{Unique Tokens} & \textbf{\% 1M} & \textbf{GPU \texttt{idx\_k}} & \textbf{Scan} & \textbf{TTFT} & \textbf{Needle Ranks (/Win)} & \textbf{Recall} & \textbf{Decode} \\
+\midrule
+502,724   & 47.9\%  & 322\,MB & 64--84\,ms   & $\sim\!0.50$\,s & \#1, \#1, \#3, \#1 / 3,928    & 14/16 (87.5\%) & 15.2\,tok/s \\
+1,001,952 & 95.6\%  & 641\,MB & 112--154\,ms & $\sim\!0.73$\,s & \#1, \#1, \#1, \#1 / 7,828    & 14/16 (87.5\%) & 15.0\,tok/s \\
+1,250,196 & 119.2\% & 800\,MB & 141--189\,ms & $\sim\!0.56$\,s & \#1, \#1, \#1, \#2 / 9,768    & 15/16 (93.8\%) & 15.1\,tok/s \\
+2,002,736 & 191.0\% & 1.28\,GB & 248--328\,ms & $\sim\!0.90$\,s & \#1, \#2, \#1, \#1 / 15,647  & 14/16 (87.5\%) & 14.9\,tok/s \\
+3,202,880 & \textbf{305.5\%} & \textbf{2.05\,GB} & 349--462\,ms & $\sim\!$\textbf{0.96\,s} & \textbf{\#1, \#1, \#2, \#3 / 25,023} & \textbf{16/16 (100.0\%)} & \textbf{14.7\,tok/s} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{\textbf{Exact Indexer \texttt{RoPE-64} vs.\ \texttt{NoPE-64} Active ReLU Signal Decomposition at 103k} (unscaled dot-product means conditioned on active ReLU $d_{\text{tot}} = d_{\text{RoPE}} + d_{\text{NoPE}} > 0$; source values for Figure~\ref{fig:indexer_geom}a). \texttt{NoPE-64} supplies $90.2\%\text{--}101.8\%$ of long-range excess signal once RoPE rotates dims $0..63$ out of phase.}
+\label{tab:app_rope_nope}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Needle (Position / Distance)} & \textbf{\texttt{RoPE-64} (Needle / Bg)} & \textbf{\texttt{NoPE-64} (Needle / Bg)} & \textbf{NoPE Excess Share} \\
+\midrule
+\texttt{N0\_Maren} (0\%, 103k away)   & $+2.96$ / $+2.76$ & $+20.39$ / $+10.26$ & \textbf{98.1\%} \\
+\texttt{N1\_Valdris} (33\%, 72k away) & $+3.73$ / $+2.88$ & $+18.07$ / $+10.28$ & \textbf{90.2\%} \\
+\texttt{N2\_Halcyon} (66\%, 49k away) & $+2.68$ / $+2.82$ & $+18.46$ / $+10.59$ & \textbf{101.8\%} (RoPE neg.) \\
+\texttt{N3\_Moss} (100\%, 0 tok away) & $+6.96$ / $+2.77$ & $+14.28$ / $+10.49$ & 47.4\% (local recency) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+% ============================================================================
+% APPENDIX B
+% ============================================================================
+\section{Identical-Template Negative-Control Ladder, Counting Stubs, and Key Geometry}
+\label{app:template}
+
+\begingroup
+\setlength{\intextsep}{6pt plus 1pt minus 1pt}
+\setlength{\floatsep}{6pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{6pt plus 1pt minus 1pt}
+\captionsetup{font=footnotesize,skip=2pt}
+Table~\ref{tab:app_neg_ladder} presents the complete 13-condition mechanistic negative-control ladder on our internal 3-sheet identical-template diagnostic lab ($14\text{k}$ tokens, 9 queries / 24 facts across three structured sections: \emph{Vitals}, \emph{Vault}, and \emph{Deep Log}) alongside the 10-sheet ($46.4\text{k}$) sequential ceilings.
+Standard PIC hypotheses---query-time recurrence (\texttt{STOCK\_ZERO\_REC\_46K}), test-time CoT (\texttt{effort=low}), mount-time or encode-time RoPE shifts, inline entity-keyed lines, random DeltaNet seeds, and non-matching prose prefixes---all fail to prevent cross-entity bleed, whereas dropping two same-schema stubs (\texttt{STUB\_2DUMMY}) cuts bleeds from $8 \to 1$ and achieves $12/12$ vitals and $3/3$ vaults with 100\% independent encoding.
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.85}
+\caption{\textbf{Identical-Template Negative-Control Ladder} (10-sheet $46.4\text{k}$ sequential ceiling + 13-condition 3-sheet $14\text{k}$ mechanistic diagnostic lab; the 10-sheet rows also include 8 cross-character comparison facts, scoring $6/8$ in both rows, accounting for the `/38' total). Only same-schema encode-time siblings (\texttt{STUB\_2DUMMY} / \texttt{3CHAR\_JOINT\_1PASS}) eliminate vitals bleed.}
+\label{tab:app_neg_ladder}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Condition} & \textbf{Scope} & \textbf{Recall} & \textbf{Exact} & \textbf{Bleeds} & \textbf{Vitals} & \textbf{Vault} & \textbf{Deep Log} \\
+\midrule
+\texttt{STOCK\_ALL40\_46K} (sequential 40L) & 10 sheets (46.4k) & 33/38 (86.8\%) & 9/12 & \textbf{0} & 16/16 & 2/2 & 9/12 \\
+\texttt{STOCK\_ZERO\_REC\_46K} (seq KV, 0-DeltaNet at query) & 10 sheets (46.4k) & 29/38 (76.3\%) & 8/12 & \textbf{0} & 16/16 & 2/2 & 5/12 \\
+\midrule
+\texttt{3CHAR\_INDEP\_RAW} (baseline, 0-DeltaNet) & 3 sheets (14k) & 6/24 (25.0\%) & 0/9 & 8 & 3/12 & 2/3 & 1/9 \\
+\texttt{3CHAR\_INDEP\_THINK} (\texttt{effort=low}) & 3 sheets (14k) & 10/24 (41.7\%) & 2/9 & 9 & 3/12 & 3/3 & 4/9 \\
+\texttt{3CHAR\_ROPE\_GAP} ($+32\text{k}$ mount RoPE gap) & 3 sheets (14k) & 6/24 (25.0\%) & 1/9 & 10 & 5/12 & 1/3 & 0/9 \\
+\texttt{3CHAR\_INLINE\_KEYED} (\texttt{<Name> -- Key: Value}) & 3 sheets (14k) & 10/24 (41.7\%) & 0/9 & 6 & 5/12 & 3/3 & 2/9 \\
+\texttt{FIX1\_ENC\_POS\_OFFSET} (encode-time RoPE shift) & 3 sheets (14k) & 6/24 (25.0\%) & 0/9 & 11 & 3/12 & 2/3 & 1/9 \\
+\texttt{FIX2B\_DELTANET\_SEED} (random $S_i$, 0 extra tok) & 3 sheets (14k) & 9/24 (37.5\%) & 1/9 & 9 & 4/12 & 3/3 & 2/9 \\
+\texttt{FIX2A\_THROWAWAY\_PREFIX} ($\sim\!150$-tok unique prose) & 3 sheets (14k) & 11/24 (45.8\%) & 1/9 & 11 & 5/12 & 3/3 & 3/9 \\
+\texttt{DELTA\_S\_COMPENDIUM} ($\alpha{\in}\{1,2\}$, 0 tok) & 3 sheets (14k) & 11/24 (45.8\%) & 0--1/9 & 9--12 & 5--6/12 & 3/3 & 2--3/9 \\
+\texttt{FIX2C\_ROLLING\_S\_ONLY} (carry DeltaNet $S$ only) & 3 sheets (14k) & 13/24 (54.2\%) & 1/9 & 6 & 9/12 & 2/3 & 2/9 \\
+\texttt{STUB\_1DUMMY} ($+1$ same-schema dummy, dropped) & 3 sheets (14k) & 15/24 (62.5\%) & 2/9 & 5 & 9/12 & 3/3 & 3/9 \\
+\textbf{\texttt{STUB\_2DUMMY}} ($+2$ same-schema dummies, dropped) & 3 sheets (14k) & \textbf{18/24 (75.0\%)} & \textbf{5/9} & \textbf{1} & \textbf{12/12} & \textbf{3/3} & 3/9 \\
+\textbf{\texttt{STUB\_DISTINCT\_TIER}} (1/2/3 dummies, dropped) & 3 sheets (14k) & \textbf{18/24 (75.0\%)} & \textbf{5/9} & \textbf{1} & \textbf{12/12} & \textbf{3/3} & 3/9 \\
+\textbf{\texttt{3CHAR\_JOINT\_1PASS}} (seq co-encode, 0-DeltaNet query) & 3 sheets (14k) & \textbf{18/24 (75.0\%)} & \textbf{6/9} & \textbf{0} & \textbf{12/12} & \textbf{3/3} & 3/9 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:app_beacons} summarizes the global counting (\texttt{Agg\_Beacons}, 12-chunk $25.9\text{k}$ diagnostic bank; 5 calibration beacons scattered across distractor chunks, scored out of 6 items: all 5 beacon relay name+frequency pairs plus the aggregate \texttt{ONLINE}/\texttt{OFFLINE} count) stub ablation, confirming schema specificity (\texttt{STUB\_NONBEACON\_CTL} remains $1/6$ with \texttt{L31} dropping \texttt{B0..B3}) and full $6/6$ recovery under \texttt{STUB\_ORDINAL} (note that knowing or assigning an ordinal index $1..5$ at encode time is required for \texttt{STUB\_ORDINAL}, whereas \texttt{STUB\_2DUMMY\_SHARED} reaches $5/6$ without per-chunk ordinals).
+Table~\ref{tab:app_height_cos} reports the pairwise cosine similarity and rank-1 singular-value energy of \texttt{Height:} QSA keys across layers, quantifying both rank-1 template collapse under isolated encoding (\texttt{RAW\_10} \texttt{L31 NoPE-192}${=}0.761$, rank-1 energy $0.849$) and progressive key repulsion under \texttt{STUB\_2DUMMY} ($0.691$) and sequential co-encoding (\texttt{SEQ\_3}: $0.588$).
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.86}
+\caption{\textbf{Global Counting (\texttt{Agg\_Beacons}, 12-chunk $25.9\text{k}$ bank) Stub Ablation and Per-Beacon \texttt{L31} Indexer Hits.} Unrelated prose (\texttt{STUB\_NONBEACON\_CTL}) leaves \texttt{L31} blind to \texttt{B0..B3}, whereas same-schema beacon stubs restore retrieval across all five beacons.}
+\label{tab:app_beacons}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Condition (100\% Independent Encoding, 0-DeltaNet)} & \textbf{Counting Score} & \textbf{\texttt{L31} Indexer Hits [B0, B1, B2, B3, B4]} \\
+\midrule
+\texttt{INDEP\_RAW} (no stub) & 1/6 (16.7\%) & $[0, 3, 2, 4, 14]$ \\
+\texttt{STUB\_NONBEACON\_CTL} (45-tok unrelated prose, dropped) & 1/6 (16.7\%) & $[0, 3, 2, 7, 16]$ \\
+\texttt{STUB\_1DUMMY\_SHARED} (19-tok, 1 dummy beacon) & 3/6 (50.0\%) & $[19, 11, 18, 19, 14]$ \\
+\texttt{STUB\_2DUMMY\_ALL12} (same 2 dummies on all 12 chunks) & 3/6 (50.0\%) & $[11, 11, 18, 19, 18]$ \\
+\texttt{STUB\_2DUMMY\_SHARED} (39-tok, 2 dummy beacons) & 5/6 (83.3\%) & $[15, 15, 18, 19, 20]$ \\
+\textbf{\texttt{STUB\_ORDINAL}} (1..5 distinct dummy beacons, dropped) & \textbf{6/6 (100.0\%)} & \textbf{All 5 retrieved} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.86}
+\caption{\textbf{Key-Space Geometry of Identical-Template Collapse:} Mean pairwise cosine similarity (full 256d and \texttt{NoPE-192}) and uncentered rank-1 singular-value energy of 4-token-averaged, pre-\texttt{k\_norm}/pre-RoPE concatenated KV-head \texttt{Height:} QSA keys across character sheets (note uncentered rank-1 energy depends mechanically on $N$, with minimum $1/N$).}
+\label{tab:app_height_cos}
+\begin{tabular}{lccccccccc}
+\toprule
+ & \multicolumn{3}{c}{\textbf{\texttt{L15} (Mid QSA)}} & \multicolumn{3}{c}{\textbf{\texttt{L23} (Reranker QSA)}} & \multicolumn{3}{c}{\textbf{\texttt{L31} (Late QSA)}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+\textbf{Condition} & Full & NoPE-192 & Rank-1 & Full & NoPE-192 & Rank-1 & Full & NoPE-192 & Rank-1 \\
+\midrule
+\texttt{RAW\_10} (10 indep.)   & 0.923 & 0.905 & 0.931 & 0.864 & 0.825 & 0.879 & 0.833 & 0.761 & 0.849 \\
+\texttt{STUB2\_10} (10 + stub) & 0.902 & 0.874 & 0.912 & 0.834 & 0.789 & 0.854 & 0.781 & 0.691 & 0.803 \\
+\midrule
+\texttt{RAW\_3} (3 indep.)     & 0.923 & 0.904 & 0.948 & 0.863 & 0.828 & 0.908 & 0.862 & 0.806 & 0.908 \\
+\texttt{STUB2\_3} (3 + stub)   & 0.898 & 0.872 & 0.932 & 0.831 & 0.790 & 0.891 & 0.820 & 0.748 & 0.885 \\
+\texttt{SEQ\_3} (3 sequential) & \textbf{0.753} & \textbf{0.717} & \textbf{0.838} & \textbf{0.729} & \textbf{0.671} & \textbf{0.820} & \textbf{0.682} & \textbf{0.588} & \textbf{0.795} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\endgroup
+
+\clearpage
+% ============================================================================
+% APPENDIX C
+% ============================================================================
+\section{Extended \texorpdfstring{$\deltaS$}{Delta-S} SVD Controls, Depth Profiles, and Samples}
+\label{app:steering}
+
+Table~\ref{tab:app_svd_full} reports the complete numeric SVD spectra across all three architectures (backing Figure~\ref{fig:svd_spectra}) alongside null and multi-paragraph sequence-length controls evaluated under a unified open-assistant chat-template capture protocol ($K{=}5$ pairs each, except sign-canceled $K{=}4$): (i) \textbf{unmatched neutral prose pairs} (no shared behavioral contrast), (ii) \textbf{sign-canceled pairs} (4 balanced pairs averaged with $+1,-1,+1,-1$ weights so behavioral contrast cancels while topic differences remain), and (iii) \textbf{100\% topic- and tail-disjoint multi-paragraph pairs} ($\sim\!159\text{--}170$ total fed tokens [$141\text{--}147$ body + $18\text{--}29$ chat-template prefix], zero shared sentences or suffixes) paired with \emph{matched-length} multi-paragraph unmatched-prose and sign-canceled null controls.
+Across all three backbones and both sequence-length regimes, coherent semantic behaviors exhibit both \textbf{higher low-rank energy concentration} ($+10.6\text{--}14.1$\,pp rank-4 on Gated DeltaNet and $+3.9\text{--}4.4$\,pp on Mamba-2 over matched-length sign-canceled nulls---where $K{=}4$ sign-null vs.\ $K{=}5$ behavior is conservative; Mamba-2's $93.2\text{--}94.1\%$ null confirms it is intrinsically very low-rank) and {\bfseries\boldmath $1.4\text{--}3.9\times$ larger layer-level Frobenius norm $\|\deltaS\|_F$} (showing random topic residuals cancel as $1/\sqrt{K}$ while behavioral axes reinforce constructively).
+Table~\ref{tab:app_svd_depth} breaks down per-head SVD energy retention and mean layer-level Frobenius norm $\|\deltaS_{\text{json}}\|_F$ across Early, Mid, and Late recurrent layer bands (note state shapes differ across families: $[32,128,128]$ on Qwen 4 / Qwen3.5-9B vs.\ $[96,80,128]$ on Nemotron-3-Nano-4B, contributing to Nemotron-3's larger layer-level $\|\deltaS\|_F$, and this table uses an earlier raw unwrapped 5-pair factual capture, so its rank-4 means differ slightly from Table~\ref{tab:app_svd_full}'s unified chat-template protocol).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{\textbf{Complete Cross-Architecture $\deltaS$ SVD Spectra, Short Null Controls, and Tail-Disjoint Multi-Paragraph Controls} ($K{=}5$ pairs under unified chat-template framing, except sign-canceled $K{=}4$; \texttt{compendium} and \texttt{grounded} from Qwen 4 domain probes; $\|\deltaS\|_F$ is mean layer-level Frobenius norm; token counts report total fed tokens including each model's chat-template prefix [$29$ Qwen 4, $18$ Qwen3.5-9B, $23$ Nemotron-3]). Across both short ($\sim\!30\text{--}50$ tok) and 100\% topic-/tail-disjoint multi-paragraph ($\sim\!159\text{--}170$ tok) regimes, coherent behaviors consistently outperform matched-length unmatched-prose and sign-canceled nulls in both rank-4 concentration and $\|\deltaS\|_F$.}
+\label{tab:app_svd_full}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.23\textwidth}lccccc}
+\toprule
+\textbf{Model (Recurrent Primitive, Shape)} & \textbf{Contrast / Control} & \textbf{Rank-1} & \textbf{Rank-2} & \textbf{Rank-4} & \textbf{Rank-8} & {\bfseries\boldmath Mean $\|\deltaS\|_F$} \\
+\midrule
+\multirow{10}{0.23\textwidth}{\raggedright\texttt{Qwen4-35B-A3B-FP8}\\{\scriptsize (30 GDN, $[32,128,128]$)}}
+  & \texttt{json}                         & 48.6\% & 66.2\% & \textbf{78.4\%} & 88.3\% & 2.74 \\
+  & \texttt{antislop}                     & 49.1\% & 67.0\% & \textbf{78.3\%} & 87.5\% & 2.76 \\
+  & \texttt{bard}                         & 49.7\% & 66.9\% & \textbf{78.8\%} & 88.4\% & 2.23 \\
+  & \texttt{compendium}                   & 49.6\% & 65.4\% & \textbf{76.6\%} & 86.1\% & -- \\
+  & \texttt{grounded}                     & 47.7\% & 65.4\% & \textbf{78.1\%} & 87.9\% & -- \\
+  & \emph{Null: unmatched neutral prose (short)} & 40.8\% & 56.7\% & 69.7\% & 81.7\% & 1.81 \\
+  & \emph{Null: sign-canceled \texttt{json} ($K{=}4$, short)} & 36.2\% & 50.6\% & 64.7\% & 78.5\% & 1.65 \\
+  & \texttt{antislop} (tail-disjoint, $\sim\!170$ tok) & 47.7\% & 65.1\% & \textbf{76.1\%} & 85.6\% & 2.97 \\
+  & \emph{Null: unmatched prose (tail-disjoint, $\sim\!153$ tok)} & 38.9\% & 53.4\% & 65.7\% & 77.9\% & 2.08 \\
+  & \emph{Null: sign-canceled ($K{=}4$, $\sim\!171$ tok)} & 36.9\% & 50.9\% & 63.7\% & 76.3\% & 2.06 \\
+\midrule
+\multirow{8}{0.23\textwidth}{\raggedright\texttt{Qwen3.5-9B-BF16}\\{\scriptsize (24 GDN, $[32,128,128]$)}}
+  & \texttt{json}                         & 59.8\% & 76.5\% & \textbf{86.9\%} & 94.0\% & 6.96 \\
+  & \texttt{antislop}                     & 59.6\% & 76.2\% & \textbf{86.1\%} & 93.2\% & 5.98 \\
+  & \texttt{bard}                         & 62.4\% & 78.5\% & \textbf{88.2\%} & 94.5\% & 5.01 \\
+  & \emph{Null: unmatched neutral prose (short)} & 53.1\% & 69.7\% & 81.1\% & 90.0\% & 3.90 \\
+  & \emph{Null: sign-canceled \texttt{json} ($K{=}4$, short)} & 45.9\% & 60.9\% & 74.6\% & 86.2\% & 3.17 \\
+  & \texttt{antislop} (tail-disjoint, $\sim\!159$ tok) & 58.0\% & 74.9\% & \textbf{84.8\%} & 92.2\% & 6.81 \\
+  & \emph{Null: unmatched prose (tail-disjoint, $\sim\!142$ tok)} & 50.0\% & 65.6\% & 77.5\% & 87.3\% & 4.36 \\
+  & \emph{Null: sign-canceled ($K{=}4$, $\sim\!160$ tok)} & 46.7\% & 61.7\% & 74.2\% & 85.0\% & 4.14 \\
+\midrule
+\multirow{8}{0.23\textwidth}{\raggedright\texttt{Nemotron-3-Nano-4B-BF16}\\{\scriptsize (21 Mamba-2, $[96,80,128]$)}}
+  & \texttt{json}                         & 80.8\% & 93.8\% & \textbf{97.1\%} & 98.6\% & 176.34 \\
+  & \texttt{antislop}                     & 82.2\% & 94.9\% & \textbf{97.6\%} & 98.8\% & 212.02 \\
+  & \texttt{bard}                         & 82.0\% & 94.7\% & \textbf{97.5\%} & 98.8\% & 153.56 \\
+  & \emph{Null: unmatched neutral prose (short)} & 78.5\% & 91.2\% & 95.3\% & 97.6\% & 77.47 \\
+  & \emph{Null: sign-canceled \texttt{json} ($K{=}4$, short)} & 72.6\% & 86.5\% & 93.2\% & 96.8\% & 54.91 \\
+  & \texttt{antislop} (tail-disjoint, $\sim\!170$ tok) & 83.7\% & 95.8\% & \textbf{98.1\%} & 99.0\% & 243.25 \\
+  & \emph{Null: unmatched prose (tail-disjoint, $\sim\!147$ tok)} & 79.5\% & 91.8\% & 95.6\% & 97.7\% & 74.57 \\
+  & \emph{Null: sign-canceled ($K{=}4$, $\sim\!171$ tok)} & 74.8\% & 88.6\% & 94.1\% & 97.1\% & 67.39 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{\textbf{Depth-Band $\deltaS_{\text{json}}$ SVD Energy and Layer-Level Frobenius Norm Profiles} across BF16 Gated DeltaNet (\texttt{Qwen3.5-9B}, 24 GDN layers) and BF16 Mamba-2 (\texttt{Nemotron-3-Nano-4B}, 21 Mamba-2 layers; raw unwrapped capture over an earlier 5-pair factual topic set).}
+\label{tab:app_svd_depth}
+\begin{tabular}{llccc}
+\toprule
+\textbf{Backbone} & \textbf{Layer Band} & \textbf{Mean Rank-1} & \textbf{Mean Rank-4} & {\bfseries\boldmath Mean $\|\deltaS\|_F$} \\
+\midrule
+\multirow{3}{*}{\texttt{Qwen3.5-9B-BF16} (GDN)}
+  & Early (\texttt{L0..9})   & 72.0\% & 91.6\% & 15.19 \\
+  & Mid (\texttt{L10..20})   & 54.8\% & 86.3\% & 2.72 \\
+  & Late (\texttt{L21..30})  & 57.9\% & 89.8\% & 7.06 \\
+\midrule
+\multirow{3}{*}{\texttt{Nemotron-3-Nano-4B-BF16} (Mamba-2)}
+  & Early (\texttt{L0..11})  & 83.8\% & 97.4\% & 431.60 \\
+  & Mid (\texttt{L14..28})   & 82.7\% & 97.5\% & 4.23 \\
+  & Late (\texttt{L30..40})  & 82.6\% & 98.3\% & 19.42 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Open-Ended Prose QA Stress Test ($n{=}50$ Dolly-15k \texttt{open\_qa}).}
+To test how \texttt{Rank-4} $\deltaS_{\text{json}}$ behaves on unconstrained prose QA \emph{without} structured KV memory, Table~\ref{tab:app_dolly50} evaluates QA-matched full-rank ($62.9$\,MB decimal / $60.0$\,MiB \texttt{FP32}) vs.\ norm-matched \texttt{Rank-4} ($1.97$\,MB decimal / $1.88$\,MiB \texttt{FP16}, $3.1\%$ of dense state storage) on $n{=}50$ unseen Dolly-15k \texttt{open\_qa} prompts (\texttt{max\_new}${=}512$, $\alpha{=}6.0$, 0 JSON prompt tokens).
+Notably, applying entity-record \texttt{json} pairs directly to open-ended explanatory QA yields near-zero JSON ($0\%$ strict / $2\%$ fenced, evaluated at \texttt{max\_new}${=}128$; $2\%$ JSON-opening is unaffected by length cap), whereas QA-matched pairs act as a zero-token soft format prior where \texttt{Rank-4} closely tracks full-rank ($30\%$ vs.\ $34\%$ JSON-opening; $14\%$ vs.\ $20\%$ valid \texttt{json.loads()} with overlapping 95\% CIs, below an explicit system prompt's $48\%$), cleanly delineating soft open-ended mode bias from $100.0\%$ valid JSON serialization over structured QSA-10 KV memory (Table~\ref{tab:steering_dolly}).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{\textbf{Open-Ended Prose QA Steering Fidelity ($n{=}50$ Dolly-15k \texttt{open\_qa}, $\alpha{=}6.0$, \texttt{max\_new}${=}512$ unless noted).} Without structured KV memory, norm-matched \texttt{Rank-4} ($1.97$\,MB) tracks full-rank ($62.9$\,MB) closely as a zero-token soft format prior, but remains well below an explicit JSON system prompt. $^*$Explicit system prompt uses $0$\,MB recurrent state but consumes extra prompt tokens. $^\dagger$Baseline and Entity-Record domain-mismatch rows were evaluated at \texttt{max\_new}${=}128$ (\texttt{Starts JSON} $0\%/2\%$ is cap-independent).}
+\label{tab:app_dolly50}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Condition (0 JSON Prompt Tokens unless noted)} & \textbf{State} & \textbf{Starts JSON} & \textbf{Strict / Valid JSON} & \textbf{95\% CI (Valid)} \\
+\midrule
+Baseline (no steering)$^\dagger$                     & 0\,MB     & 0\%  & 0\% / 0\%   & [0\%, 0\%] \\
+Explicit JSON System Prompt (\texttt{sys\_prompt})   & 0\,MB$^*$ & \textbf{60\%} & \textbf{32\% / 48\%} & [34\%, 62\%] \\
+Entity-Record \texttt{Rank-4} $\deltaS_{\text{json}}$ (domain mismatch)$^\dagger$ & 1.97\,MB (FP16) & 2\% & 0\% / 2\% & [0\%, 6\%] \\
+Full-Rank QA-Matched $\deltaS_{\text{json}}$         & 62.9\,MB (FP32) & 34\% & 20\% / 20\% & [10\%, 32\%] \\
+Norm-Matched QA \texttt{Rank-4} $\deltaS_{\text{json}}$ & \textbf{1.97\,MB} (FP16) & 30\% & 14\% / 14\% & [6\%, 24\%] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\paragraph{Qualitative Samples of Orthogonal QSA-10 Memory + \texttt{Rank-4} $\deltaS_{\text{json}}$.}
+Table~\ref{tab:app_qual_samples} shows verbatim outputs from our trap-disjoint 30-entity synthetic dossier benchmark (Table~\ref{tab:steering_dolly}) on both a present-entity query (\texttt{coreA\_01}: \emph{Dr.\ Marcus Okafor}) and a true missing-entity abstention trap (\texttt{abs\_00}: \emph{Dr.\ Julian Ashford}).
+With \textbf{zero JSON instructions in the prompt}, injecting the $1.97$\,MB \texttt{Rank-4} $\deltaS_{\text{json}}$ cartridge ($\alpha{=}6.0$, $0.95$\,ms synchronized net injection) converts prose extraction into valid JSON while preserving all retrieved facts and emitting structured \texttt{"found": false} JSON abstentions when an entity is absent.
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.96}
+\caption{\textbf{Verbatim Orthogonal Composition Samples} (30-entity synthetic QSA-10 bank + $1.97$\,MB \texttt{Rank-4} $\deltaS_{\text{json}}$ at $\alpha{=}6.0$, 0 JSON prompt tokens).}
+\label{tab:app_qual_samples}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.71\textwidth}}
+\toprule
+\textbf{Condition} & \textbf{Verbatim Model Output} \\
+\midrule
+\multicolumn{2}{l}{\textit{Present Entity (\texttt{coreA\_01}: Office Room, Employee ID, Primary Instrument for Dr.\ Marcus Okafor)}} \\
+\addlinespace[2pt]
+Baseline (QSA-10 only) & \texttt{**Dr.\ Marcus Okafor** - **Office Room:** Bldg-South-403 - **Employee ID:** EMP-2424 - **Primary Instrument:** Femtosecond Ti-Sapphire Comb} \\
+\addlinespace[2pt]
+Explicit JSON Sys.\ Prompt & \texttt{\{"name": "Dr.\ Marcus Okafor", "office\_room": "Bldg-South-403", "employee\_id": "EMP-2424", "primary\_instrument": "Femtosecond Ti-Sapphire Comb"\}} \\
+\addlinespace[2pt]
+\texttt{Rank-4} $\deltaS_{\text{json}}$ ($\alpha{=}6.0$, 0 JSON tok) & \texttt{\textasciigrave\textasciigrave\textasciigrave json \{"name": "Dr.\ Marcus Okafor", "office\_room": "Bldg-South-403", "employee\_id": "EMP-2424", "primary\_instrument": "Femtosecond Ti-Sapphire Comb"\} \textasciigrave\textasciigrave\textasciigrave} \\
+\midrule
+\multicolumn{2}{l}{\textit{Missing-Entity Abstention Trap (\texttt{abs\_00}: Dr.\ Julian Ashford, absent from 30-dossier bank)}} \\
+\addlinespace[2pt]
+Baseline (QSA-10 only) & \texttt{The provided personnel dossiers do not contain any information about Dr.\ Julian Ashford. Therefore, I cannot provide their Office Room, Employee ID, or Grant Code.} \\
+\addlinespace[2pt]
+Explicit JSON Sys.\ Prompt & \texttt{\textasciigrave\textasciigrave\textasciigrave json \{"error": "Dr.\ Julian Ashford is not found in the provided personnel dossiers."\} \textasciigrave\textasciigrave\textasciigrave} \\
+\addlinespace[2pt]
+\texttt{Rank-4} $\deltaS_{\text{json}}$ ($\alpha{=}6.0$, 0 JSON tok) & \texttt{\{"name": "Dr.\ Julian Ashford", "found": false, "office\_room": null, "employee\_id": null, "grant\_code": null, "message": "Dr.\ Julian Ashford is not found in the provided personnel dossiers."\}} \\
+\bottomrule
+\end{tabular}
+\end{table}

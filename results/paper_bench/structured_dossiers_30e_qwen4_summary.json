@@ -1,0 +1,98 @@
+{
+  "benchmark": "structured_personnel_dossiers_v1",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "n_entities": 30,
+  "total_tokens": 36833,
+  "n_queries": 100,
+  "seed": 42,
+  "encode_raw_s": 23.63,
+  "encode_s2g_s": 25.9,
+  "router": {
+    "cal_ms": 313.3,
+    "single_r1": "80/80 (100.0%)",
+    "single_r2": "80/80 (100.0%)",
+    "compare_exact_top2": "8/10 (80.0%)",
+    "present_top1_min_median": [
+      2.55,
+      11.54
+    ],
+    "abstain_top1_max_median": [
+      8.85,
+      3.78
+    ]
+  },
+  "conditions": {
+    "INDEP_RAW": {
+      "n_queries": 100,
+      "facts_hit": 8,
+      "facts_total": 270,
+      "fact_recall": 0.0296,
+      "macro_query_recall": 0.035,
+      "macro_ci95": [
+        0.0133,
+        0.065
+      ],
+      "exact_queries": 1,
+      "exact_rate": 0.01,
+      "bleed_queries": 38,
+      "abstention": "1/10",
+      "median_mount_ms": 205.5,
+      "median_ttft_ms": 288.1,
+      "wall_s": 654.8
+    },
+    "STUB_2GENERIC": {
+      "n_queries": 100,
+      "facts_hit": 15,
+      "facts_total": 270,
+      "fact_recall": 0.0556,
+      "macro_query_recall": 0.1183,
+      "macro_ci95": [
+        0.065,
+        0.1817
+      ],
+      "exact_queries": 10,
+      "exact_rate": 0.1,
+      "bleed_queries": 31,
+      "abstention": "10/10",
+      "median_mount_ms": 204.3,
+      "median_ttft_ms": 288.0,
+      "wall_s": 687.3
+    },
+    "RAW_ADAPTIVE_GATED": {
+      "n_queries": 100,
+      "facts_hit": 224,
+      "facts_total": 270,
+      "fact_recall": 0.8296,
+      "macro_query_recall": 0.8375,
+      "macro_ci95": [
+        0.7667,
+        0.9033
+      ],
+      "exact_queries": 79,
+      "exact_rate": 0.79,
+      "bleed_queries": 5,
+      "abstention": "6/10",
+      "median_mount_ms": 160.7,
+      "median_ttft_ms": 145.3,
+      "wall_s": 341.0
+    },
+    "STUB2GEN_ADAPTIVE_GATED": {
+      "n_queries": 100,
+      "facts_hit": 229,
+      "facts_total": 270,
+      "fact_recall": 0.8481,
+      "macro_query_recall": 0.8458,
+      "macro_ci95": [
+        0.7742,
+        0.905
+      ],
+      "exact_queries": 79,
+      "exact_rate": 0.79,
+      "bleed_queries": 5,
+      "abstention": "5/10",
+      "median_mount_ms": 160.3,
+      "median_ttft_ms": 146.0,
+      "wall_s": 367.8
+    }
+  }
+}

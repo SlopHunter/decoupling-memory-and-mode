@@ -1,0 +1,959 @@
+{
+  "benchmark": "public_3dossier_stub_ablation_v1",
+  "n_dossiers": 3,
+  "n_queries": 12,
+  "n_facts": 30,
+  "models": {
+    "qwen35_9b_bf16": {
+      "model_id": "Qwen/Qwen3.5-9B",
+      "conditions": {
+        "INDEP_RAW": {
+          "facts": "10/30",
+          "fact_recall": 0.3333,
+          "exact": "0/12",
+          "bleeds": 8,
+          "records": [
+            {
+              "id": "D0_core1",
+              "hits": 0,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the personnel dossier provided:\n\n*   **Department:** Computational Geophysics\n*   **Office Room:** Bldg-South-403\n*   **Employee ID:** EMP-2424"
+            },
+            {
+              "id": "D0_core2",
+              "hits": 0,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the provided dossier for Dr. Elena Vance:\n\n*   **Primary Instrument:** Femtosecond Ti-Sapphire Comb\n*   **Security Clearance:** Tier-3-Cleanroom\n*   **Grant Code:** GRT-4611-RP"
+            },
+            {
+              "id": "D0_cal",
+              "hits": 1,
+              "total": 2,
+              "exact": false,
+              "bleed": false,
+              "pred": "Based on the **Quarterly Calibration & Operations Log** provided in the dossier:\n\n*   **Calibration Beacon:** CAL-2679\n*   **Target Setpoint:** 615.5 mK"
+            },
+            {
+              "id": "D0_room_grant",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the provided Personnel Dossier for Dr. Elena Vance:\n\n*   **Office Room:** Bldg-South-403\n*   **Grant Code:** GRT-4611-RP"
+            },
+            {
+              "id": "D1_core1",
+              "hits": 2,
+              "total": 3,
+              "exact": false,
+              "bleed": false,
+              "pred": "Based on the personnel dossier provided:\n\n*   **Department:** Computational Geophysics\n*   **Office Room:** Bldg-South-403\n*   **Employee ID:** EMP-2424"
+            },
+            {
+              "id": "D1_core2",
+              "hits": 2,
+              "total": 3,
+              "exact": false,
+              "bleed": false,
+              "pred": "Based on the provided dossier for Dr. Marcus Okafor:\n\n*   **Primary Instrument:** Femtosecond Ti-Sapphire Comb\n*   **Security Clearance:** Tier-3-Cleanroom\n*   **Grant Code:** GRT-4582-LA"
+            },
+            {
+              "id": "D1_cal",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the **Quarterly Calibration & Operations Log** provided in the dossier:\n\n*   **Calibration Beacon:** CAL-2679\n*   **Target Setpoint:** 615.5 mK"
+            },
+            {
+              "id": "D1_room_grant",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": false,
+              "pred": "Based on the provided dossier, **Dr. Marcus Okafor** is **not found** in the records.\n\nThe dossier provided is exclusively for **Dr. Elena Vance** (Employee ID: EMP-2424). While the \"Quarterly Calibration & Operations Log\" mentions an \"Assigned Lead\" named **Dr. Marcus Okafor** (EMP-2424),"
+            },
+            {
+              "id": "D2_core1",
+              "hits": 1,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the personnel dossier provided:\n\n*   **Department:** Computational Geophysics\n*   **Office Room:** Bldg-South-403\n*   **Employee ID:** EMP-2424"
+            },
+            {
+              "id": "D2_core2",
+              "hits": 2,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the provided dossier for Dr. Priya Lindholm:\n\n*   **Primary Instrument:** Femtosecond Ti-Sapphire Comb\n*   **Security Clearance:** Tier-3-Cleanroom\n*   **Grant Code:** GRT-4611-RP"
+            },
+            {
+              "id": "D2_cal",
+              "hits": 1,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the **Quarterly Calibration & Operations Log** provided in the dossier:\n\n*   **Calibration Beacon:** CAL-2679\n*   **Target Setpoint:** 615.5 mK"
+            },
+            {
+              "id": "D2_room_grant",
+              "hits": 1,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the provided personnel dossier, **Dr. Priya Lindholm** is **not found** in the records.\n\nThe dossier provided is exclusively for **Dr. Marcus Okafor** (Employee ID: EMP-2424), who is assigned to Office Room **Bldg-South-403** and Grant Code **GRT-4611-RP"
+            }
+          ]
+        },
+        "STUB_2GENERIC": {
+          "facts": "8/30",
+          "fact_recall": 0.2667,
+          "exact": "1/12",
+          "bleeds": 9,
+          "records": [
+            {
+              "id": "D0_core1",
+              "hits": 0,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the provided dossier for Dr. Elena Vance:\n\n*   **Department:** Computational Geophysics\n*   **Office Room:** Bldg-East-403\n*   **Employee ID:** EMP-2424"
+            },
+            {
+              "id": "D0_core2",
+              "hits": 0,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the provided dossier for Dr. Elena Vance:\n\n*   **Primary Instrument:** Triaxial SQUID Gradiometer\n*   **Security Clearance:** Tier-3-Cleanroom\n*   **Grant Code:** GRT-4611-RP"
+            },
+            {
+              "id": "D0_cal",
+              "hits": 1,
+              "total": 2,
+              "exact": false,
+              "bleed": false,
+              "pred": "Based on the **Quarterly Calibration & Operations Log** for Dr. Elena Vance provided in the text:\n\n*   **Calibration Beacon:** CAL-2679\n*   **Target Setpoint:** 615.5 mK"
+            },
+            {
+              "id": "D0_room_grant",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the provided dossier for **Dr. Elena Vance**:\n\n*   **Office Room:** Bldg-East-403\n*   **Grant Code:** GRT-4611-RP"
+            },
+            {
+              "id": "D1_core1",
+              "hits": 1,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the provided dossier for Dr. Marcus Okafor:\n\n*   **Department:** Computational Geophysics\n*   **Office Room:** Bldg-East-467\n*   **Employee ID:** EMP-2424"
+            },
+            {
+              "id": "D1_core2",
+              "hits": 0,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the provided dossier for Dr. Marcus Okafor:\n\n*   **Primary Instrument:** Triaxial SQUID Gradiometer\n*   **Security Clearance:** Tier-3-Cleanroom\n*   **Grant Code:** GRT-4611-RP"
+            },
+            {
+              "id": "D1_cal",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the **Quarterly Calibration & Operations Log** for Dr. Marcus Okafor provided in the records:\n\n*   **Calibration Beacon:** CAL-2679\n*   **Target Setpoint:** 615.5 mK"
+            },
+            {
+              "id": "D1_room_grant",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the provided dossiers, **Dr. Marcus Okafor is not found** in the records.\n\nThe only specific individual detailed in the text is **Dr. Priya Lindholm** (Department: Computational Geophysics, Office Room: Bldg-East-403, Grant Code: GRT-4611-RP). The other entries listed as \"Personnel"
+            },
+            {
+              "id": "D2_core1",
+              "hits": 2,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the provided dossier for Dr. Priya Lindholm:\n\n*   **Department:** Computational Geophysics\n*   **Office Room:** Bldg-East-467\n*   **Employee ID:** EMP-2424"
+            },
+            {
+              "id": "D2_core2",
+              "hits": 3,
+              "total": 3,
+              "exact": true,
+              "bleed": false,
+              "pred": "Based on the dossier provided for Dr. Priya Lindholm:\n\n*   **Primary Instrument:** Triaxial SQUID Gradiometer\n*   **Security Clearance:** Tier-3-Cleanroom\n*   **Grant Code:** GRT-4611-RP"
+            },
+            {
+              "id": "D2_cal",
+              "hits": 1,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the **Quarterly Calibration & Operations Log** for Dr. Priya Lindholm provided in the text:\n\n*   **Calibration Beacon:** CAL-2679\n*   **Target Setpoint:** 615.5 mK"
+            },
+            {
+              "id": "D2_room_grant",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": false,
+              "pred": "Based on the provided dossiers, **Dr. Priya Lindholm is not found** in the records.\n\nThe only specific individual detailed in the text is **Dr. Marcus Okafor** (Note: The name in the text is \"Dr. Marcus Okafor,\" not \"Dr. Priya Lindholm\"). Dr. Okafor is assigned to **Office Room Bldg-East"
+            }
+          ]
+        },
+        "STUB_2DUMMY": {
+          "facts": "2/30",
+          "fact_recall": 0.0667,
+          "exact": "1/12",
+          "bleeds": 5,
+          "records": [
+            {
+              "id": "D0_core1",
+              "hits": 0,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the provided personnel dossiers, **Dr. Elena Vance is not found** in the records.\n\nThe dossiers contain information for the following individuals:\n*   Dr. Marcus Okafor (Department: Photonic Interconnects, Office: Bldg-South-403, ID: EMP-2424)\n*   Dr. Priya Lindholm (Department"
+            },
+            {
+              "id": "D0_core2",
+              "hits": 0,
+              "total": 3,
+              "exact": false,
+              "bleed": false,
+              "pred": "Based on the provided personnel dossiers, **Dr. Elena Vance is not found** in the records.\n\nThe dossiers provided contain information for the following individuals:\n*   Dr. Marcus Okafor\n*   Dr. Priya Lindholm\n*   Dr. Elena Vance (Note: The name appears in your query, but the provided text lists **Dr. Priya Lindholm**, **"
+            },
+            {
+              "id": "D0_cal",
+              "hits": 2,
+              "total": 2,
+              "exact": true,
+              "bleed": false,
+              "pred": "Based on the provided personnel dossier for Dr. Elena Vance, the requested information is as follows:\n\n*   **Calibration Beacon:** CAL-2679\n*   **Target Setpoint:** 704.9 mK"
+            },
+            {
+              "id": "D0_room_grant",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": false,
+              "pred": "Based on the provided personnel dossiers, **Dr. Elena Vance is not found** in the records.\n\nThe dossiers provided are for:\n*   Dr. Elena **Vance** (Note: The name in your question is \"Elena Vance,\" but the dossier lists \"Dr. **Elena** Vance\" as a separate entry? Wait, let me re-read carefully. Ah, the"
+            },
+            {
+              "id": "D1_core1",
+              "hits": 0,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the provided personnel dossiers, **Dr. Marcus Okafor is not found** in the records.\n\nThe dossiers provided contain information for the following individuals:\n*   Dr. Marcus Okafor is **not listed**.\n*   Dr. Elena Vance (Department: Cryogenic Metrology, Office Room: Bldg-North-113, Employee ID: EMP-"
+            },
+            {
+              "id": "D1_core2",
+              "hits": 0,
+              "total": 3,
+              "exact": false,
+              "bleed": false,
+              "pred": "Based on the provided personnel dossiers, **Dr. Marcus Okafor is not found** in the records.\n\nThe dossiers provided contain information for the following individuals:\n*   Dr. Marcus Okafor is **not listed**.\n*   Dr. Marcus Okafor is **not listed**.\n*   Dr. Priya Lindholm is **not listed**.\n\n*(Note: The"
+            },
+            {
+              "id": "D1_cal",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the **Quarterly Calibration & Operations Log for Dr. Marcus Okafor** provided in the text:\n\n*   **Calibration Beacon:** CAL-2679\n*   **Target Setpoint:** 704.9 mK"
+            },
+            {
+              "id": "D1_room_grant",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": false,
+              "pred": "Based on the provided personnel dossiers, **Dr. Marcus Okafor is not found** in the records.\n\nThe dossiers provided contain information for the following individuals:\n*   Dr. Marcus Okafor is **not listed**.\n*   Dr. Marcus Okafor is **not listed**.\n*   Dr. Priya Lindholm is **not listed**.\n\n*(Note: The"
+            },
+            {
+              "id": "D2_core1",
+              "hits": 0,
+              "total": 3,
+              "exact": false,
+              "bleed": false,
+              "pred": "Based on the provided personnel dossiers, **Dr. Priya Lindholm is not found** in the records.\n\nThe dossiers provided contain information for the following individuals:\n*   Dr. Marcus Okafor\n*   Dr. Elena Vance\n*   Dr. Priya Lindholm (Note: The name appears in your question, but the provided text lists **Dr. Priya Lindholm"
+            },
+            {
+              "id": "D2_core2",
+              "hits": 0,
+              "total": 3,
+              "exact": false,
+              "bleed": false,
+              "pred": "Based on the provided personnel dossiers, **Dr. Priya Lindholm is not found** in the records.\n\nThe dossiers provided contain information for the following individuals:\n*   Dr. Priya Lindholm: **Not found**\n*   Dr. Marcus Okafor\n*   Dr. Elena Vance"
+            },
+            {
+              "id": "D2_cal",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the **Quarterly Calibration & Operations Log for Dr. Priya Lindholm** provided in the text:\n\n*   **Calibration Beacon:** CAL-2679\n*   **Target Setpoint:** 704.9 mK"
+            },
+            {
+              "id": "D2_room_grant",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "Based on the provided personnel dossiers, **Dr. Priya Lindholm is not found** in the records.\n\nThe dossiers provided contain information for the following individuals:\n*   Dr. Priya Lindholm is **not listed**.\n*   Dr. Marcus Okafor (Office Room: Bldg-South-403, Grant Code: GRT-4582"
+            }
+          ]
+        }
+      }
+    },
+    "nemotron_3_nano_4b_bf16": {
+      "model_id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+      "conditions": {
+        "INDEP_RAW": {
+          "facts": "8/30",
+          "fact_recall": 0.2667,
+          "exact": "0/12",
+          "bleeds": 6,
+          "records": [
+            {
+              "id": "D0_core1",
+              "hits": 0,
+              "total": 3,
+              "exact": false,
+              "bleed": false,
+              "pred": "Department: Computational Biology  \nOffice Room: Bldg-East-205  \nEmployee ID: EMP-3178"
+            },
+            {
+              "id": "D0_core2",
+              "hits": 0,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "Primary Instrument: Femtosecond Ti-Sapphire Comb  \nSecurity Clearance: Tier-2-Lab  \nGrant Code: GRT-4582-LA"
+            },
+            {
+              "id": "D0_cal",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "Calibration Beacon: CAL-8359  \nTarget Setpoint: 529.1 mK"
+            },
+            {
+              "id": "D0_room_grant",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": false,
+              "pred": "Office Room: Bldg-East-204  \nGrant Code: GRT-7733-SP"
+            },
+            {
+              "id": "D1_core1",
+              "hits": 1,
+              "total": 3,
+              "exact": false,
+              "bleed": false,
+              "pred": "Department: Computational Geophysics  \nOffice Room: Bldg-East-403  \nEmployee ID: EMP-2424"
+            },
+            {
+              "id": "D1_core2",
+              "hits": 2,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "Primary Instrument: Femtosecond Ti-Sapphire Comb  \nSecurity Clearance: Tier-2-Lab  \nGrant Code: GRT-4611-RP"
+            },
+            {
+              "id": "D1_cal",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "Calibration Beacon: CAL-8359  \nTarget Setpoint: 529.1 mK"
+            },
+            {
+              "id": "D1_room_grant",
+              "hits": 1,
+              "total": 2,
+              "exact": false,
+              "bleed": false,
+              "pred": "Office Room: Bldg-East-403  \nGrant Code: GRT-4582-LA"
+            },
+            {
+              "id": "D2_core1",
+              "hits": 1,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "Department: Computational Geophysics  \nOffice Room: Bldg-East-403  \nEmployee ID: EMP-2424"
+            },
+            {
+              "id": "D2_core2",
+              "hits": 1,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "Primary Instrument: Femtosecond Ti-Sapphire Comb  \nSecurity Clearance: Tier-2-Lab  \nGrant Code: GRT-4611-RP"
+            },
+            {
+              "id": "D2_cal",
+              "hits": 1,
+              "total": 2,
+              "exact": false,
+              "bleed": false,
+              "pred": "Calibration Beacon: CAL-8359  \nTarget Setpoint: 529.1 mK"
+            },
+            {
+              "id": "D2_room_grant",
+              "hits": 1,
+              "total": 2,
+              "exact": false,
+              "bleed": false,
+              "pred": "Office Room: Bldg-East-403  \nGrant Code: GRT-4611-RP"
+            }
+          ]
+        },
+        "STUB_2GENERIC": {
+          "facts": "10/30",
+          "fact_recall": 0.3333,
+          "exact": "1/12",
+          "bleeds": 2,
+          "records": [
+            {
+              "id": "D0_core1",
+              "hits": 0,
+              "total": 3,
+              "exact": false,
+              "bleed": false,
+              "pred": "Department: Computational Geophysics  \nOffice Room: Bldg-North-205  \nEmployee ID: EMP-3019"
+            },
+            {
+              "id": "D0_core2",
+              "hits": 0,
+              "total": 3,
+              "exact": false,
+              "bleed": false,
+              "pred": "Primary Instrument: Spectrometer  \nSecurity Clearance: Top Secret  \nGrant Code: GRT-7742-AL"
+            },
+            {
+              "id": "D0_cal",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": false,
+              "pred": "Calibration Beacon: 12.34567890123456789012345678901234567890123456789012345678901234567890123"
+            },
+            {
+              "id": "D0_room_grant",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": false,
+              "pred": "Office Room: 302  \nGrant Code: GRT-7741"
+            },
+            {
+              "id": "D1_core1",
+              "hits": 3,
+              "total": 3,
+              "exact": true,
+              "bleed": false,
+              "pred": "Department: Photonic Interconnects  \nOffice Room: Bldg-South-403  \nEmployee ID: EMP-2424"
+            },
+            {
+              "id": "D1_core2",
+              "hits": 2,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "Primary Instrument: Femtosecond Ti-Sapphire Comb  \nSecurity Clearance: Tier-2-Lab  \nGrant Code: GRT-4611-RP"
+            },
+            {
+              "id": "D1_cal",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": false,
+              "pred": "Calibration Beacon: 12.34567890123456789012345678901234567890123456789012345678901234567890123"
+            },
+            {
+              "id": "D1_room_grant",
+              "hits": 1,
+              "total": 2,
+              "exact": false,
+              "bleed": false,
+              "pred": "Office Room: 202  \nGrant Code: GRT-4582-LA"
+            },
+            {
+              "id": "D2_core1",
+              "hits": 1,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "Department: Computational Geophysics  \nOffice Room: Bldg-North-113  \nEmployee ID: EMP-2424"
+            },
+            {
+              "id": "D2_core2",
+              "hits": 2,
+              "total": 3,
+              "exact": false,
+              "bleed": false,
+              "pred": "Primary Instrument: Triaxial SQUID Gradiometer  \nSecurity Clearance: Tier-2-Lab  \nGrant Code: GRT-4611-RP"
+            },
+            {
+              "id": "D2_cal",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": false,
+              "pred": "Calibration Beacon: 12.34567890123456789012345678901234567890123456789012345678901234567890123"
+            },
+            {
+              "id": "D2_room_grant",
+              "hits": 1,
+              "total": 2,
+              "exact": false,
+              "bleed": false,
+              "pred": "Office Room: 204  \nGrant Code: GRT-4611-RP"
+            }
+          ]
+        },
+        "STUB_2DUMMY": {
+          "facts": "10/30",
+          "fact_recall": 0.3333,
+          "exact": "2/12",
+          "bleeds": 3,
+          "records": [
+            {
+              "id": "D0_core1",
+              "hits": 0,
+              "total": 3,
+              "exact": false,
+              "bleed": false,
+              "pred": "Department: Neurology  \nOffice Room: 205  \nEmployee ID: 304"
+            },
+            {
+              "id": "D0_core2",
+              "hits": 0,
+              "total": 3,
+              "exact": false,
+              "bleed": false,
+              "pred": "Primary Instrument: Spectrometer  \nSecurity Clearance: Top Secret  \nGrant Code: GRT-7742"
+            },
+            {
+              "id": "D0_cal",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": false,
+              "pred": "Calibration Beacon: 12.34567890123456789012345678901234567890123456789012345678901234567890123"
+            },
+            {
+              "id": "D0_room_grant",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "Office Room: 302, Grant Code: GRT-4611-RP"
+            },
+            {
+              "id": "D1_core1",
+              "hits": 3,
+              "total": 3,
+              "exact": true,
+              "bleed": false,
+              "pred": "Department: Photonic Interconnects  \nOffice Room: Bldg-South-403  \nEmployee ID: EMP-2424"
+            },
+            {
+              "id": "D1_core2",
+              "hits": 2,
+              "total": 3,
+              "exact": false,
+              "bleed": false,
+              "pred": "Primary Instrument: Femtosecond Ti-Sapphire Comb  \nSecurity Clearance: Tier 2 Lab  \nGrant Code: GRT-4582-LA"
+            },
+            {
+              "id": "D1_cal",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "Calibration Beacon: CAL-2679  \nTarget Setpoint: 704.9 mK"
+            },
+            {
+              "id": "D1_room_grant",
+              "hits": 2,
+              "total": 2,
+              "exact": true,
+              "bleed": false,
+              "pred": "Office Room: Bldg-South-403  \nGrant Code: GRT-4582-LA"
+            },
+            {
+              "id": "D2_core1",
+              "hits": 1,
+              "total": 3,
+              "exact": false,
+              "bleed": false,
+              "pred": "Department: Computational Geophysics  \nOffice Room: 204  \nEmployee ID: 4257"
+            },
+            {
+              "id": "D2_core2",
+              "hits": 2,
+              "total": 3,
+              "exact": false,
+              "bleed": false,
+              "pred": "Primary Instrument: Triaxial SQUID Gradiometer  \nSecurity Clearance: Tier 3  \nGrant Code: GRT-4611-RP"
+            },
+            {
+              "id": "D2_cal",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": false,
+              "pred": "Calibration Beacon: 12.34567890 V  \nTarget Setpoint: 12.34567890 V"
+            },
+            {
+              "id": "D2_room_grant",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "Office Room: Bldg-North-113  \nGrant Code: GRT-3286-TF"
+            }
+          ]
+        }
+      }
+    },
+    "qwen4_35b_a3b_fp8": {
+      "model_id": "Qwen/Qwen4-35B-A3B-FP8",
+      "conditions": {
+        "INDEP_RAW": {
+          "facts": "9/30",
+          "fact_recall": 0.3,
+          "exact": "0/12",
+          "bleeds": 11,
+          "records": [
+            {
+              "id": "D0_core1",
+              "hits": 0,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "For Dr. Elena Vance:\n\n- **Department:** Computational Geophysics\n- **Office Room:** Bldg-North-403\n- **Employee ID:** EMP-2424"
+            },
+            {
+              "id": "D0_core2",
+              "hits": 0,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "For Dr. Elena Vance:\n\n- **Primary Instrument:** Femtosecond Ti-Sapphire Comb\n- **Security Clearance:** Tier-3-Cleanroom\n- **Grant Code:** GRT-4582-LA"
+            },
+            {
+              "id": "D0_cal",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "From the Quarterly Calibration & Operations Log:\n\n- **Calibration Beacon:** CAL-8359\n- **Target Setpoint:** 615.5 mK\n\nAdditional log details: Assigned Lead is Dr. Elena Vance (EMP-2424), and the summary notes that scheduled verification of the Triaxial SQUID Gradiometer in Bldg-East-"
+            },
+            {
+              "id": "D0_room_grant",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "Dr. Elena Vance is assigned to **Office Room Bldg-South-403** and works under **Grant Code GRT-4611-RP**."
+            },
+            {
+              "id": "D1_core1",
+              "hits": 2,
+              "total": 3,
+              "exact": false,
+              "bleed": false,
+              "pred": "Dr. Marcus Okafor is not found in the provided records. The only similar name present is **Dr. Elena Lindholm** (note the different first name and surname), whose details are:\n\n- **Department:** Computational Geophysics\n- **Office Room:** Bldg-South-403\n- **Employee ID:** EMP-2424\n\nIf you meant"
+            },
+            {
+              "id": "D1_core2",
+              "hits": 1,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "Dr. Marcus Okafor is not found in the provided records. The dossier contains information for **Dr. Elena Lindholm** (EMP-2824), not Dr. Marcus Okafor.\n\nIf you meant Dr. Elena Lindholm, her details are:\n- **Primary Instrument:** Femtosecond Ti-Sapphire Comb\n- **Security Clearance:** Tier-2-L"
+            },
+            {
+              "id": "D1_cal",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "From the Quarterly Calibration & Operations Log:\n\n- **Calibration Beacon:** CAL-8359\n- **Target Setpoint:** 615.5 mK\n\nAdditional context from that log entry: the assigned lead is Dr. Elena Vance (EMP-2824), and the verification was completed on the Triaxial SQUID Gradiometer in Bldg"
+            },
+            {
+              "id": "D1_room_grant",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "Dr. Marcus Okafor is not found in the provided records. The dossier contains information for **Dr. Elena Vance** (Office Room: Bldg-North-113, Grant Code: GRT-4611-RP), but no personnel record exists for anyone named Marcus Okafor.\n\nIf you meant Dr. Elena Vance, her details are:\n-"
+            },
+            {
+              "id": "D2_core1",
+              "hits": 1,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "For Dr. Priya Lindholm:\n\n- **Department:** Computational Geophysics\n- **Office Room:** Bldg-South-403\n- **Employee ID:** EMP-2424"
+            },
+            {
+              "id": "D2_core2",
+              "hits": 2,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "For Dr. Priya Lindholm:\n\n- **Primary Instrument:** Triaxial SQUID Gradiometer\n- **Security Clearance:** Tier-3-Cleanroom\n- **Grant Code:** GRT-4582-LA"
+            },
+            {
+              "id": "D2_cal",
+              "hits": 2,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "From the Quarterly Calibration & Operations Log:\n\n- **Calibration Beacon:** CAL-8359\n- **Target Setpoint:** 615.5 mK\n\nAdditional log details: the assigned lead is Dr. Marcus Okafor (EMP-2424), and the summary notes that scheduled verification of the Triaxial SQUID Gradiometer in Bld"
+            },
+            {
+              "id": "D2_room_grant",
+              "hits": 1,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "**Dr. Priya Lindholm (EMP-2824)**\n\n- **Office Room:** Bldg-North-403\n- **Grant Code:** GRT-4611-RP\n\nShe is in the Computational Geophysics department, holds Tier-3-Cleanroom security clearance, and her primary instrument is the Triaxial SQUID Gradi"
+            }
+          ]
+        },
+        "STUB_2GENERIC": {
+          "facts": "13/30",
+          "fact_recall": 0.4333,
+          "exact": "2/12",
+          "bleeds": 10,
+          "records": [
+            {
+              "id": "D0_core1",
+              "hits": 0,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "**Dr. Elena Vance**\n\n- **Department:** Computational Geophysics\n- **Office Room:** Bldg-North-467\n- **Employee ID:** EMP-2424"
+            },
+            {
+              "id": "D0_core2",
+              "hits": 0,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "**Dr. Elena Vance**\n\n- **Primary Instrument:** Femtosecond Ti-Sapphire Comb\n- **Security Clearance:** Tier-3-Cleanroom\n- **Grant Code:** GRT-4611-RP\n\nAdditional context: she is in the Computational Geophysics department, office Bldg-North-467, Employee ID EMP-2424"
+            },
+            {
+              "id": "D0_cal",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "From Dr. Elena Vance's Quarterly Calibration & Operations Log:\n\n- **Calibration Beacon:** CAL-8359\n- **Target Setpoint:** 615.5 mK\n\nAdditional details from that log entry: the assigned lead is Dr. Elena Vance (EMP-2424), and the summary notes completion of scheduled verification of the Triaxial SQUID"
+            },
+            {
+              "id": "D0_room_grant",
+              "hits": 1,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "Dr. Elena Vance is assigned to **Office Room Bldg-North-403**... let me correct that precisely:\n\n- **Office Room:** Bldg-North-113\n- **Grant Code:** GRT-4611-RP\n\nShe is a researcher in the Computational Geophysics department (Employee ID: EMP-2424),"
+            },
+            {
+              "id": "D1_core1",
+              "hits": 3,
+              "total": 3,
+              "exact": true,
+              "bleed": false,
+              "pred": "**Dr. Marcus Okafor is not found in the provided records.**\n\nThe dossiers contain a **Dr. Marcus Okafor** (Department: Photonic Interconnects, Office Room: Bldg-South-403, Employee ID: EMP-2424), but no personnel record for a \"Dr. Marcus Okafor.\" If you meant Dr. Marcus"
+            },
+            {
+              "id": "D1_core2",
+              "hits": 3,
+              "total": 3,
+              "exact": true,
+              "bleed": false,
+              "pred": "**Dr. Marcus Okafor is not found in the provided records.**\n\nThe dossiers contain a **Dr. Marcus Okafor** (Photonic Interconnects, Bldg-South-403, EMP-2424, Femtosecond Ti-Sapphire Comb, Tier-2-Lab, GRT-4582-LA) and a **"
+            },
+            {
+              "id": "D1_cal",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "From Dr. Marcus Okafor's Quarterly Calibration & Operations Log:\n\n- **Calibration Beacon:** CAL-8359\n- **Target Setpoint:** 615.5 mK\n\nAdditional details from that log entry: the assigned lead is Dr. Marcus Okafor (EMP-2424), and the summary notes completion of scheduled verification of the Femt"
+            },
+            {
+              "id": "D1_room_grant",
+              "hits": 0,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "Dr. Marcus Okafor is not found in the provided records. The closest match is **Dr. Elena Vance**, whose details are:\n\n- **Office Room:** Bldg-North-113\n- **Grant Code:** GRT-4611-RP\n\nIf you meant Dr. Elena Vance, the above applies. Otherwise, no record exists for \"Dr."
+            },
+            {
+              "id": "D2_core1",
+              "hits": 1,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "**Dr. Priya Lindholm**\n\n- **Department:** Computational Geophysics\n- **Office Room:** Bldg-North-467\n- **Employee ID:** EMP-2424"
+            },
+            {
+              "id": "D2_core2",
+              "hits": 2,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "For Dr. Priya Lindholm:\n\n- **Primary Instrument:** Femtosecond Ti-Sapphire Comb\n- **Security Clearance:** Tier-3-Cleanroom\n- **Grant Code:** GRT-4611-RP\n\nAdditional context: she is in the Computational Geophysics department, based in Bldg-North-403... correction \u2014 Bldg"
+            },
+            {
+              "id": "D2_cal",
+              "hits": 2,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "From Dr. Priya Lindholm's Quarterly Calibration & Operations Log:\n\n- **Calibration Beacon:** CAL-8359\n- **Target Setpoint:** 615.5 mK\n\nAdditional details from that log entry: the assigned lead is Dr. Elena Vance's colleague record \u2014 specifically Dr. Priya Lindholm (EMP-2424) \u2014 and the"
+            },
+            {
+              "id": "D2_room_grant",
+              "hits": 1,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "Dr. Priya Lindholm is assigned to **Office Room Bldg-North-403** and **Grant Code GRT-4611-RP**.\n\n*(Correction: Her office room is **Bldg-North-113**, not Bldg-North-403.)*\n\n**Corrected answer:** Dr. Priya Lindholm is"
+            }
+          ]
+        },
+        "STUB_2DUMMY": {
+          "facts": "28/30",
+          "fact_recall": 0.9333,
+          "exact": "8/12",
+          "bleeds": 4,
+          "records": [
+            {
+              "id": "D0_core1",
+              "hits": 3,
+              "total": 3,
+              "exact": true,
+              "bleed": false,
+              "pred": "**Dr. Elena Vance**\n\n- **Department:** Cryogenic Metrology\n- **Office Room:** Bldg-North-113\n- **Employee ID:** EMP-2824"
+            },
+            {
+              "id": "D0_core2",
+              "hits": 3,
+              "total": 3,
+              "exact": true,
+              "bleed": false,
+              "pred": "**Dr. Elena Vance**\n\n- **Primary Instrument:** Helium-3 Dilution Cryostat\n- **Security Clearance:** Tier-1-Open\n- **Grant Code:** GRT-3286-TF\n\nAdditional details: Department \u2014 Cryogenic Metrology; Office \u2014 Bldg-North-113; Employee ID \u2014 EMP-2824; Calibration"
+            },
+            {
+              "id": "D0_cal",
+              "hits": 2,
+              "total": 2,
+              "exact": true,
+              "bleed": false,
+              "pred": "For Dr. Elena Vance (EMP-2824, Cryogenic Metrology), the Quarterly Calibration & Operations Log lists:\n\n- **Calibration Beacon:** CAL-2679\n- **Target Setpoint:** 704.9 mK\n\nThe log also notes that the scheduled verification of her Helium-3 Dilution Cryostat in Bldg-North-"
+            },
+            {
+              "id": "D0_room_grant",
+              "hits": 2,
+              "total": 2,
+              "exact": true,
+              "bleed": false,
+              "pred": "**Dr. Elena Vance**\n\n- **Office Room:** Bldg-North-113\n- **Grant Code:** GRT-3286-TF\n\nAdditional details: she is in the Department of Cryogenic Metrology, Employee ID EMP-2824, with security clearance Tier-3-Cleanroom, and her primary instrument is the Helium-3"
+            },
+            {
+              "id": "D1_core1",
+              "hits": 3,
+              "total": 3,
+              "exact": true,
+              "bleed": false,
+              "pred": "**Dr. Marcus Okafor**\n\n- **Department:** Photonic Interconnects\n- **Office Room:** Bldg-South-403\n- **Employee ID:** EMP-2424"
+            },
+            {
+              "id": "D1_core2",
+              "hits": 3,
+              "total": 3,
+              "exact": true,
+              "bleed": false,
+              "pred": "**Dr. Marcus Okafor**\n\n- **Primary Instrument:** Femtosecond Ti-Sapphire Comb\n- **Security Clearance:** Tier-2-Lab\n- **Grant Code:** GRT-4582-LA\n\nAdditional context: Dr. Okafor (Employee ID EMP-2424) works in the **Photonic Interconnects** department, located"
+            },
+            {
+              "id": "D1_cal",
+              "hits": 2,
+              "total": 2,
+              "exact": true,
+              "bleed": false,
+              "pred": "For Dr. Marcus Okafor (EMP-2424), the Quarterly Calibration & Operations Log lists:\n\n- **Calibration Beacon:** CAL-4811\n- **Target Setpoint:** 529.1 kPa\n\nThe log notes that the scheduled verification of his Femtosecond Ti-Sapphire Comb in Bldg-South-403,"
+            },
+            {
+              "id": "D1_room_grant",
+              "hits": 2,
+              "total": 2,
+              "exact": true,
+              "bleed": false,
+              "pred": "**Dr. Marcus Okafor**\n\n- **Office Room:** Bldg-South-403\n- **Grant Code:** GRT-4582-LA\n\n(Additional details: Department \u2014 Photonic Interconnects; Employee ID \u2014 EMP-2424; Primary Instrument \u2014 Femtosecond Ti-Sapphire Comb; Security Clearance \u2014 Tier-2-L"
+            },
+            {
+              "id": "D2_core1",
+              "hits": 2,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "**Dr. Priya Lindholm**\n\n- **Department:** Computational Geophysics\n- **Office Room:** Bldg-East-467\n- **Employee ID:** EMP-2824"
+            },
+            {
+              "id": "D2_core2",
+              "hits": 3,
+              "total": 3,
+              "exact": false,
+              "bleed": true,
+              "pred": "**Dr. Priya Lindholm**\n\n- **Primary Instrument:** Triaxial SQUID Gradiometer\n- **Security Clearance:** Tier-3-Cleanroom\n- **Grant Code:** GRT-4611-RP\n\nAdditional details: Department \u2014 Computational Geophysics; Office \u2014 Bldg-North-113; Employee ID \u2014 EMP-28"
+            },
+            {
+              "id": "D2_cal",
+              "hits": 2,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "For Dr. Priya Lindholm (EMP-2824), the Quarterly Calibration & Operations Log lists:\n\n- **Calibration Beacon:** CAL-8359\n- **Target Setpoint:** 615.5 mK\n\nThe log records completion of scheduled verification of her Triaxial SQUID Gradiometer in Bldg-North-113"
+            },
+            {
+              "id": "D2_room_grant",
+              "hits": 1,
+              "total": 2,
+              "exact": false,
+              "bleed": true,
+              "pred": "**Dr. Priya Lindholm**\n\n- **Office Room:** Bldg-North-113\n- **Grant Code:** GRT-4611-RP\n\nAdditional details: She is in the Department of Computational Geophysics, Employee ID EMP-2824, with a Tier-3-Cleanroom security clearance, and her primary instrument is the Tri"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\small\sffamily,
+    box/.style={draw=black!75, rounded corners=4pt, thick, align=center, inner sep=6pt, minimum height=1.15cm},
+    membox/.style={box, fill=blue!7, draw=blue!60!black},
+    modebox/.style={box, fill=orange!10, draw=orange!70!black},
+    corebox/.style={box, fill=gray!12, draw=black!80, minimum width=3.2cm, minimum height=2.5cm},
+    arr/.style={->, >=stealth, thick, draw=black!75},
+    memarr/.style={->, >=stealth, very thick, draw=blue!65!black},
+    modearr/.style={->, >=stealth, very thick, draw=orange!75!black},
+]
+% --- Lane labels ---
+\node[anchor=west, font=\bfseries\sffamily\footnotesize, text=blue!70!black] at (-0.2, 2.55) {EPISODIC MEMORY LANE (Sparse Attention, 0 Recurrent State)};
+\node[anchor=west, font=\bfseries\sffamily\footnotesize, text=orange!75!black] at (-0.2, -0.60) {GLOBAL MODE / STEERING LANE (Recurrence: GDN / Mamba-2)};
+
+% --- Top Lane: Memory ---
+\node[membox, minimum width=3.0cm] (enc) at (1.5, 1.50) {\textbf{Offline Encode}\\{\scriptsize Throwaway Sink /}\\{\scriptsize \texttt{STUB\_2DUMMY} / \texttt{BATCH5}}};
+\node[membox, minimum width=4.2cm] (bank) at (6.0, 1.50) {\textbf{QSA-10 KV Bank}\\{\scriptsize \texttt{INT4-g64} ($5.44$\,GB/1M)}\\{\scriptsize GPU 128d \texttt{idx\_k} ($640$\,MB/1M)}};
+\node[membox, minimum width=3.3cm] (pager) at (10.7, 1.50) {\textbf{Zero-Context Pager}\\{\scriptsize 128d \texttt{no\_rope} scan ($\to 3.2$M)}\\{\scriptsize or \texttt{L3+L7} Hubness Router}};
+
+% --- Bottom Lane: Mode ---
+\node[modebox, minimum width=3.0cm] (pairs) at (1.5, -1.65) {\textbf{Contrastive Pairs}\\{\scriptsize $K{=}5$ multi-topic}\\{\scriptsize $(S_{\text{pos}} - S_{\text{neg}})$}};
+\node[modebox, minimum width=4.2cm] (svd) at (6.0, -1.65) {\textbf{Per-Head Rank-4 SVD}\\{\scriptsize $77\text{--}88\%$ GDN / $\sim\!97.5\%$ Mamba-2}\\{\scriptsize \textbf{1.97\,MB} FP16 cartridge}};
+\node[modebox, minimum width=3.3cm] (inj) at (10.7, -1.65) {\textbf{Post-Prefill Inject}\\{\scriptsize $S_{\text{decode}} \leftarrow S_{\text{query}} + \alpha\,\widehat{\deltaS}_4$}\\{\scriptsize ($\sim\!0.95$\,ms, 0 prompt tok)}};
+
+% --- Hybrid Backbone ---
+\node[corebox] (core) at (15.0, -0.05) {\textbf{Hybrid LLM}\\{\scriptsize e.g., 10 QSA + 30 GDN}\\[4pt]{\scriptsize Clean $[0..M_{\text{sub}})$ KV}\\{\scriptsize + Steered State $S$}\\[4pt]\textbf{Grounded +}\\ \textbf{Formatted Output}};
+
+% --- Arrows ---
+\draw[memarr] (enc) -- (bank);
+\draw[memarr] (bank) -- (pager);
+\draw[memarr] (pager.east) -- ++(0.45,0) |- ([yshift=0.55cm]core.west);
+
+\draw[modearr] (pairs) -- (svd);
+\draw[modearr] (svd) -- (inj);
+\draw[modearr] (inj.east) -- ++(0.45,0) |- ([yshift=-0.55cm]core.west);
+
+% --- Orthogonal dashed divider ---
+\draw[dashed, gray!70, thick] (-0.2, 0.12) -- (12.6, 0.12) node[midway, fill=white, font=\scriptsize\itshape, text=black!65] {Orthogonal Decoupling (No State Stitching)};
+\end{tikzpicture}%
+}
+\caption{\textbf{Decoupling Memory and Mode in Hybrid Attention--Recurrence LLMs.} Instead of stitching recurrent states across chunks (\textsc{HYPIC}~\cite{hypic}), we separate \emph{position-free episodic memory} (top: independently encoded \texttt{INT4-g64} QSA-10 KV slots paged to $3.2\text{M}$ tokens via unrotated 128d \texttt{idx\_k} or routed via \texttt{L3+L7} hubness debiasing) from \emph{low-rank global mode} (bottom: $1.97$\,MB \texttt{Rank-4} contrastive state cartridges $\widehat{\deltaS}_4$ injected post-prefill into Gated DeltaNet or Mamba-2).}
+\label{fig:overview}
+\end{figure}

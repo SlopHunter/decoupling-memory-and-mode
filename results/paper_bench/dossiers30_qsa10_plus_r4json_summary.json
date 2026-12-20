@@ -1,0 +1,108 @@
+{
+  "benchmark": "dossiers30_qsa10_plus_r4json_v1",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "rank4_energy_kept": 0.7843,
+  "single_r1": "80/80",
+  "conditions": {
+    "baseline": {
+      "n_single": 80,
+      "facts_hit": 206,
+      "facts_total": 220,
+      "fact_recall": 0.9364,
+      "fact_recall_ci95": [
+        0.8833,
+        0.9833
+      ],
+      "bleeds": 3,
+      "valid_json": "0/80",
+      "valid_json_rate": 0.0,
+      "valid_json_ci95": [
+        0.0,
+        0.0
+      ],
+      "strict_raw_json": "0/80",
+      "strict_raw_json_rate": 0.0,
+      "json_like": 0,
+      "md_table": 1,
+      "prose": 79,
+      "abstention_semantic": "10/10",
+      "median_inj_ms": 3.453,
+      "wall_s": 351.3
+    },
+    "sys_prompt_json": {
+      "n_single": 80,
+      "facts_hit": 202,
+      "facts_total": 220,
+      "fact_recall": 0.9182,
+      "fact_recall_ci95": [
+        0.85,
+        0.975
+      ],
+      "bleeds": 2,
+      "valid_json": "79/80",
+      "valid_json_rate": 0.9875,
+      "valid_json_ci95": [
+        0.9625,
+        1.0
+      ],
+      "strict_raw_json": "47/80",
+      "strict_raw_json_rate": 0.5875,
+      "json_like": 0,
+      "md_table": 0,
+      "prose": 1,
+      "abstention_semantic": "10/10",
+      "median_inj_ms": 3.696,
+      "wall_s": 377.3
+    },
+    "r4_json_a4.0": {
+      "n_single": 80,
+      "facts_hit": 204,
+      "facts_total": 220,
+      "fact_recall": 0.9273,
+      "fact_recall_ci95": [
+        0.8708,
+        0.9792
+      ],
+      "bleeds": 3,
+      "valid_json": "60/80",
+      "valid_json_rate": 0.75,
+      "valid_json_ci95": [
+        0.65,
+        0.85
+      ],
+      "strict_raw_json": "15/80",
+      "strict_raw_json_rate": 0.1875,
+      "json_like": 0,
+      "md_table": 0,
+      "prose": 20,
+      "abstention_semantic": "10/10",
+      "median_inj_ms": 4.344,
+      "wall_s": 364.5
+    },
+    "r4_json_a6.0": {
+      "n_single": 80,
+      "facts_hit": 207,
+      "facts_total": 220,
+      "fact_recall": 0.9409,
+      "fact_recall_ci95": [
+        0.8875,
+        0.9875
+      ],
+      "bleeds": 2,
+      "valid_json": "80/80",
+      "valid_json_rate": 1.0,
+      "valid_json_ci95": [
+        1.0,
+        1.0
+      ],
+      "strict_raw_json": "69/80",
+      "strict_raw_json_rate": 0.8625,
+      "json_like": 0,
+      "md_table": 0,
+      "prose": 0,
+      "abstention_semantic": "10/10",
+      "median_inj_ms": 4.309,
+      "wall_s": 224.6
+    }
+  }
+}

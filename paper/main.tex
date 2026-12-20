@@ -1,0 +1,499 @@
+\documentclass[10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{upquote}
+\usepackage[margin=0.80in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,pdftitle={Decoupling Memory and Mode in Hybrid Attention-Recurrence LLMs},pdfauthor={SlopHunter}]{hyperref}
+\usepackage[font=small,labelfont=bf,skip=5pt]{caption}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Relax float placement so tables/figures stay near their citing sections
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.80}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\emergencystretch=2em
+
+\newcommand{\deltaS}{\Delta S}
+
+\title{\textbf{Decoupling Memory and Mode in Hybrid Attention--Recurrence LLMs}}
+
+\author{
+  SlopHunter \\
+  \url{https://github.com/SlopHunter/decoupling-memory-and-mode}
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+% ============================================================================
+% ABSTRACT
+% ============================================================================
+\begin{abstract}
+Hybrid language models that interleave linear-time recurrent layers (Gated DeltaNet, GDN, or Mamba-2) with periodic sparse or full softmax attention have rapidly become a leading architecture for million-token inference.
+Prior hybrid serving systems assume that reusing independently cached document chunks generally requires stitching recurrent states across segment boundaries or seeding a cached document state.
+We show that sparse-indexed hybrid models exhibit a sharp \emph{functional division of labor} between an \textbf{episodic memory lane} (sparse attention) and a \textbf{low-rank global mode lane} (recurrence), and that decoupling them unlocks training-free capabilities unavailable under standard sequential execution.
+First, independently pre-encoding documents into 4-bit Qwen Sparse Attention (QSA) KV cartridges ($5.44$\,GB per $10^6$ tokens) with GPU-resident unrotated 128-dim indexer keys ($640$\,MB per $10^6$ tokens) scales \texttt{Qwen4-35B-A3B} beyond its native 1M window with no positional cap---evaluated up to \textbf{3.2M unique WikiText-103 tokens} ($>3\times$ native; $2.05$\,GB GPU index, $1.33$\,s end-to-end time to first token [TTFT], \textbf{93.8\% synthetic multi-fact needle recall}) with frozen weights and zero recurrent state, running $\sim\!10\text{--}13\times$ faster in online TTFT than budget-matched fine-chunk ($\sim\!256$-token-target, top-56) dense/BM25 RAG (under eager prefill) and $17\text{--}20\times$ faster than slot-matched dense RAG on single-hop needle-in-a-haystack (NIAH)/QA at 64k tokens.
+Second, we reconcile why wiping recurrence breaks \emph{sequentially} encoded caches via \emph{state-coupled key drift} (replicated across Qwen 4, BF16 Qwen3.5-9B, and BF16 Mamba-2 Nemotron-3-Nano-4B) while independent QSA slots avoid drift; mapping where 0-DeltaNet encoding genuinely fails (multi-hop variable tracking, associative bridging, global counting, and identical-template multi-entity dossiers), we diagnose \emph{rank-1 template key collapse} across four architectures (including dense grouped-query attention [GQA] Mistral-7B and pure No-Position-Embedding [NoPE] Nemotron-3) and eliminate cross-entity bleed on Qwen 4 (\textbf{98.5\% recall}, \textbf{0 bleeds}, matching the cold 36.9k sequential ceiling on exact queries at $94\times$ lower TTFT via dropped same-schema encode-time stubs + hubness-debiased early-layer routing, alongside a zero-dummy mini-batch co-encoding alternative, with mixed stub transfer to dense-attention hybrids).
+Third, repurposing the unused recurrent pathway for \textbf{matrix-valued contrastive steering} ($\deltaS = S_{\text{pos}} - S_{\text{neg}}$) reveals a consistent low-rank SVD spectrum above matched-length null controls across DeltaNet and Mamba-2 and composes $1.97$\,MB \texttt{Rank-4} cartridges orthogonally over QSA memory in $0.95$\,ms for \textbf{80/80 (100.0\%) valid JSON} ($98.2\%$ fact recall, $0$ bleeds, $0$ JSON prompt tokens; acting as a weaker soft prior on unconstrained prose).
+Decomposing $\deltaS$ against both pair-mean and independent \texttt{WikiText-103} \textsc{SinkState} bases localizes causal control to the directional \textbf{Sink-Key $\times$ Off-Sink-Value} cross-subspace (\textbf{80/80 = 100.0\%} strict raw JSON and $10/10$ abstention on \texttt{WikiText-103}, $75/80$ on the pair basis vs.\ $0/80$ for both Sink-Value blocks), while under un-normalized raw-energy and exact \texttt{Rank-8} controls, Haar-random inflation vanishes ($0/80$), \textbf{Sink-Key $\times$ Off-Sink-Value} beats higher-energy Pure Complement $3.5\times$ on valid JSON ($14/80$ valid / $9/80$ strict raw vs.\ $4/80$; $26/80$ on the pair basis), and Sink-Value antagonism is confirmed on the pair basis ($26/80 \to 12/80$).
+\end{abstract}
+
+% ============================================================================
+% 1. INTRODUCTION
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Scaling large language models (LLMs) to million-token contexts shifts the primary inference bottleneck from training FLOPs to KV-cache memory bandwidth.
+Recent open-weight backbones---such as Qwen3.5~\cite{qwen35}, Qwen 4~\cite{qwen4}, Kimi Linear~\cite{kimi_linear}, and Nemotron-H/Nemotron-3~\cite{nemotronh,nemotron3_nano}---adopt \emph{hybrid attention--recurrence} layouts that replace $75\text{--}90\%$ of softmax attention layers with fixed-size recurrent state mixers (Gated DeltaNet [GDN]~\cite{gated_deltanet}, Kimi Delta Attention [KDA]~\cite{kimi_linear}, or Mamba-2~\cite{mamba2}) while retaining a small number of full or sparse attention layers (e.g., Qwen Sparse Attention, QSA).
+Unlike dense global softmax attention---which concentrates attention mass over an ever-growing sequence and suffers dilution at long horizons---Qwen 4's native top-2,048 sparse indexer caps per-query attention support, turning its 10 sparse attention layers into a natural episodic memory substrate.
+
+Despite the rapid adoption of hybrid backbones, the functional division of labor between their attention and recurrent pathways---and how it governs position-independent caching (PIC), long-context retrieval, and test-time controllability---remains only partially understood.
+Prior hybrid serving work such as \textsc{HYPIC}~\cite{hypic} assumes that independent chunk caching generally requires stitching recurrent states across segment boundaries, caching segment-cumulative transition operators $(T_C, S_{C|0})$ plus seam windows; concurrent work relaxes exact stitching to a single cached document state (\textsc{LinearKV}~\cite{linearkv}) or prefix suffix replay (\textsc{Tail-Replay}~\cite{tail_replay}), while mechanistic analyses show that upstream linear attention constructs retrieval queries for softmax attention in sequential execution (Zeng et al.~\cite{who_asks}).
+Meanwhile, \textsc{SinkState}~\cite{sinkstate} observes that running recurrent states in Mamba-2 and Gated DeltaNet are naturally low-rank (``linear attention sinks''), exploiting on-the-fly SVD for serving compression, and Wang and Reid~\cite{mamba_workspace} demonstrate workspace readout and concept steering in Mamba recurrent states.
+
+Contrary to the assumption that reusing independently cached chunks in hybrid models generally requires cross-chunk recurrent-state stitching or cached recurrent seeding, we demonstrate that \textbf{memory and mode are separable for episodic serving in sparse-indexed hybrid attention--recurrence LLMs}, evaluated primarily on \texttt{Qwen4-35B-A3B} with cross-architecture BF16 controls across \texttt{Qwen3.5-9B}~\cite{qwen35}, \texttt{Nemotron-3-Nano-4B}~\cite{nemotron3_nano_4b}, and \texttt{Mistral-7B}~\cite{mistral7b} (Figure~\ref{fig:overview}).
+Rather than forcing recurrent states to track multi-document episodic memory across chunk boundaries, we treat \textbf{sparse attention as a position-free episodic memory lane} and \textbf{recurrence as a low-rank global context and mode register}:
+\begin{enumerate}
+    \item \textbf{Native Sparse Attention as a Beyond-Native Episodic Memory Bank (\S\ref{sec:qsa_memory}):} Independently encoded 4-bit group-64 (\texttt{INT4-g64}) 10-layer QSA (\texttt{QSA-10}) KV cartridges with throwaway sink framing and zero-context 128-dim unrotated \texttt{idx\_k} paging remove the positional context cap---evaluated up to $3.2\text{M}$ unique \texttt{WikiText-103} tokens ($>3\times$ Qwen 4's native 1M limit, $60/64 = 93.8\%$ flat fact recall from $1.0\text{M}$ to $3.2\text{M}$, $1.33$\,s TTFT) with frozen weights and 0-DeltaNet state. We explain this via the indexer's Rotary / No Position Embedding ($[\text{RoPE-64} \mid \text{NoPE-64}]$~\cite{rope,nope}) geometry and report the negative result that dropping dims $0..63$ collapses 500k ranking because \emph{unrotated} dims $0..63$ retain essential semantic alignment.
+    \item \textbf{Resolving Recurrent-State Coupling \& Division-of-Labor Map (\S\ref{sec:drift}, \S\ref{sec:eval}):} Reconciling our findings with \textsc{HYPIC}~\cite{hypic} and Zeng et al.~\cite{who_asks}, we show that wiping recurrence breaks \emph{sequentially encoded} caches via \emph{state-coupled key drift} (replicated at 16k on BF16 \texttt{Qwen3.5-9B} and Mamba-2 \texttt{Nemotron-3-Nano-4B}, both $3/3 \to 0/3$, and confirmed via \texttt{L27} attention collapse on sequential Qwen 4), whereas independent QSA-10 slots avoid drift and match sequential ceilings on single-hop lookup ($\sim\!10\text{--}13\times$ faster than fine-chunk RAG at 64k) while exposing crisp recurrence-dependent boundaries on RULER and NoLiMa-Hard.
+    \item \textbf{Encode-Time Contrastive Mode-Switching \& Zero-Training Mitigations (\S\ref{sec:contrastive}):} Diagnosing identical-template multi-entity bleed as \emph{rank-1 template key collapse} under isolated encoding across four architectures (including pure dense GQA \texttt{Mistral-7B} and 100\% NoPE \texttt{Nemotron-3-Nano-4B}), we evaluate three complementary zero-training mitigations: dropped realistic same-schema stubs (rescuing 3 co-mounted dossiers on Qwen 4 and \texttt{Mistral-7B} while marginal/negative on \texttt{Nemotron-3} and \texttt{Qwen3.5-9B}), zero-dummy mini-batch co-encoding ($72.3\%$ unrouted / $82.7\%$ routed, $0$ bleeds), and realistic stubs paired with hubness-debiased early-layer adaptive isolation ($256/260 = 98.5\%$, $0$ bleeds, matching the cold 36.9k sequential ceiling on exact queries at $94\times$ faster TTFT).
+    \item \textbf{Orthogonal Matrix-Valued State Steering \& Directional Sink Coupling (\S\ref{sec:steering}):} Repurposing the idle recurrent lane via contrastive state differences ($\deltaS = S_{\text{pos}} - S_{\text{neg}}$), we verify a consistent architecture-specific low-rank SVD spectrum above sign-canceled and unmatched-prose null controls on both short and tail-disjoint multi-paragraph passages across DeltaNet and Mamba-2. Decomposing $\deltaS$ against both pair-mean and independent \texttt{WikiText-103} \textsc{SinkState} subspaces ($n{=}80$, norm-matched and un-normalized) shows that Sink-Value blocks score $0/80$ everywhere while the directional \textbf{Sink-Key $\times$ Off-Sink-Value} block ($P_{U_4}\deltaS(I{-}P_{V_4})$) drives \textbf{80/80 (100.0\%) strict raw JSON} ($10/10$ abstention) on the independent \texttt{WikiText-103} basis ($75/80$ on the pair basis) and still fires un-normalized at $0.46\times$ norm ($26/80$ pair, $14/80$ valid JSON [$9/80$ strict raw] on \texttt{WikiText-103} vs.\ $4/80$ Pure Complement and $0/80$ Haar-random; exact \texttt{Rank-8} both-cross-blocks drops the pair-basis score $26/80 \to 12/80$); composing $1.97$\,MB \texttt{Rank-4} $\deltaS_{\text{json}}$ over QSA-10 memory in $0.95$\,ms matches an explicit JSON system prompt ($80/80 = 100.0\%$ valid JSON, $98.2\%$ fact recall, $0$ bleeds) with $0$ JSON prompt tokens.
+\end{enumerate}
+
+\input{figures/fig1_overview.tex}
+
+\newpage
+% ============================================================================
+% 2. BACKGROUND, RELATED WORK & EXPERIMENTAL CONVENTIONS
+% ============================================================================
+\section{Background, Related Work, and Experimental Conventions}
+\label{sec:related}
+
+\paragraph{Hybrid Attention--Recurrence Architectures.}
+Gated DeltaNet~\cite{gated_deltanet} (building on DeltaNet~\cite{deltanet}) maintains a per-head associative memory matrix $S_t \in \mathbb{R}^{d_k \times d_v}$ updated via a gated Householder-like delta rule (written in the PyTorch $[d_k, d_v]$ layout of Qwen 4 and Qwen3.5):
+\begin{equation}
+    S_t = \gamma_t (I - \beta_t k_t k_t^\top) S_{t-1} + \beta_t k_t v_t^\top, \qquad o_t = S_t^\top q_t,
+    \label{eq:gdn}
+\end{equation}
+where $k_t, q_t \in \mathbb{R}^{d_k}$ are L2-normalized (with $q_t$ scaled by $1/\sqrt{d_k}$), $v_t, o_t \in \mathbb{R}^{d_v}$, $I \in \mathbb{R}^{d_k \times d_k}$, $\gamma_t \in (0,1)$ is the scalar decay gate, and $\beta_t \in (0,1)$ is the write step size; the left dimension ($d_k$) indexes keys/queries while the right dimension ($d_v$) projects values into the readout $o_t$ (a directional distinction that proves decisive in \S\ref{sec:steering}).
+Mamba-2~\cite{mamba2} uses a scalar-gated state-space duality (SSD) recurrence.
+Hybrid backbones interleave these $O(1)$-memory layers with periodic softmax attention: \texttt{Qwen4-35B-A3B}~\cite{qwen4} uses a 3:1 pattern of 30 Gated DeltaNet layers (each maintaining $S \in \mathbb{R}^{32 \times 128 \times 128}$ plus a 4-tap \texttt{conv1d} state) interleaved with 10 Qwen Sparse Attention (QSA) layers at 0-indexed positions $\{3, 7, 11, 15, 19, 23, 27, 31, 35, 39\}$.
+Each QSA layer uses \texttt{partial\_rotary\_factor}${=}0.25$ (attention keys split into \texttt{RoPE-64} + \texttt{NoPE-192}~\cite{rope,nope}; 16 Q / 2 KV heads, $d_h{=}256$) and a 4-token mean-pooled 128-dim indexer (4 Q / 1 KV head) split 50/50 into $[\text{RoPE-64} \mid \text{NoPE-64}]$ with a hard top-2,048 token budget.
+For BF16 cross-architecture controls, \texttt{Qwen3.5-9B}~\cite{qwen35} pairs 24 Gated DeltaNet layers ($S \in \mathbb{R}^{32 \times 128 \times 128}$) with 8 dense attention layers, \texttt{Nemotron-3-Nano-4B}~\cite{nemotron3_nano_4b} pairs 21 Mamba-2 layers ($S \in \mathbb{R}^{96 \times 80 \times 128}$) with 4 pure-NoPE dense attention layers (42 layers total including 17 MLP layers), and \texttt{Mistral-7B-Instruct-v0.3}~\cite{mistral7b} provides a 32-layer pure dense GQA transformer control (0 recurrence).
+
+\paragraph{Position-Independent Caching (PIC) \& Hybrid Division of Labor.}
+Pure-transformer PIC and KV-reuse systems---Prompt Cache~\cite{prompt_cache}, CacheBlend~\cite{cacheblend}, EPIC~\cite{epic}, Block-Attention~\cite{block_attention}, TurboRAG~\cite{turborag}, KVLink~\cite{kvlink}, MiniPIC~\cite{minipic}, and Xie et al.~\cite{xie2026pic_reasoning}---address cross-chunk degradation (including reasoning-model compilation offsets) via modular templates, selective recomputation, training-free dynamic RoPE, trainable link tokens, or fine-tuning; separately, Eyuboglu et al.~\cite{cartridges} train compressed offline KV ``Cartridges'' via self-study distillation, whereas our QSA-10 KV cartridges are completely \emph{training-free} (frozen weights, pre-RoPE \texttt{INT4-g64} KV quantization~\cite{kvquant,kivi} + native indexer keys).
+For hybrid models, \textsc{HYPIC}~\cite{hypic} (targeting full-attention hybrids) caches segment-cumulative linear transition operators $(T_C, S_{C|0})$ plus seam windows, \textsc{LinearKV}~\cite{linearkv} initializes from a single cached recurrent state (paired with PIC attention recomputation), and \textsc{Tail-Replay}~\cite{tail_replay} replays a short prefix suffix to approximate linear recurrent states at arbitrary prefix boundaries; mechanistically, Zeng et al.~\cite{who_asks} identify an Encode--Address circuit in sequential Qwen3.5 and Granite 4.0 where linear attention constructs retrieval queries for softmax attention.
+Our findings delineate both regimes: in \emph{sequential} caches, wiping recurrence breaks retrieval via state-coupled key drift (extending Zeng et al.~\cite{who_asks} by showing sequential keys also co-adapt to the running state), whereas under \emph{independent} QSA-10 encoding, throwaway-sink framing and top-2,048 sparse indexing let 0-DeltaNet suffice for single-hop and (under direct mounting) 2-hop (\texttt{qa\_2}) lookup without cross-chunk state stitching; on identical-template documents, the root failure is an encode-time key collapse that neither RoPE offsets fix nor \textsc{LinearKV}-style 1-state initialization resolves alone (\S\ref{sec:contrastive}).
+We benchmark against sequential Stock inference---the accuracy ceiling for lossless state-stitching systems such as \textsc{HYPIC} (which has no public QSA+GDN implementation)---alongside external dense/BM25 RAG and a direct \textsc{LinearKV}-style 1-state baseline (omitting \textsc{Tail-Replay}, which is a complementary suffix-replay technique for prefix caching rather than 0-DeltaNet independent slots).
+
+\paragraph{Sparse-Attention Indexers, KV Paging, and State Steering.}
+DeepSeek-V3.2 DSA~\cite{deepseek_dsa}, IndexCache~\cite{indexcache}, Quest~\cite{quest}, and Self-Indexing KVCache~\cite{self_indexing_kv} accelerate sparse token selection \emph{within} native context windows; InfLLM~\cite{infllm}, RetrievalAttention~\cite{retrieval_attention}, and ShadowKV~\cite{shadowkv} offload KV caches for block-level, vector-indexed, or low-rank serving; RNoPE~\cite{rnope} interleaves RoPE and NoPE layers for length generalization (contrasting with Qwen 4's within-head $[\text{RoPE-64} \mid \text{NoPE-64}]$ indexer split).
+On the mechanistic and control side, retrieval heads~\cite{retrieval_head}, copy-suppression heads~\cite{copy_suppression}, and single-direction refusal mechanisms~\cite{refusal_direction} illuminate how attention and inhibitory components interact; \textsc{SinkState}~\cite{sinkstate} discovers low-rank ``linear attention sinks'' in Mamba-2 and Gated DeltaNet for on-the-fly SVD state compression; activation steering~\cite{actadd,caa,repe} adds token-level vectors to transformer residual streams; and Paulo et al.~\cite{paulo2024rnn_interp}, Mohan et al.~\cite{ssm_bottleneck}, and Wang and Reid~\cite{mamba_workspace} transfer contrastive steering and Jacobian-lens workspace edits to Mamba and RWKV recurrent states.
+Unlike prior RNN steering and Jacobian-lens edits~\cite{paulo2024rnn_interp,mamba_workspace}, we build training-free \emph{matrix-valued} contrastive mode cartridges ($\deltaS = S_{\text{pos}} - S_{\text{neg}}$) compressed via rank-4 SVD ($1.97$\,MB), compose them orthogonally over sparse-attention KV memory in hybrid architectures, and localize causal control to the directional Sink-Key $\times$ Off-Sink-Value cross-subspace.
+
+\subsection{Experimental Conventions and Provenance}
+\label{sec:conventions}
+All layer indices are \textbf{0-indexed} throughout (\texttt{L0..L39} on Qwen 4, with QSA layers at $\{3,7,\dots,39\}$), and for brevity we abbreviate Gated DeltaNet as GDN or DeltaNet throughout.
+All storage and VRAM footprints use \textbf{decimal SI} units ($1\,\text{MB}=10^6\,\text{B}$, $1\,\text{GB}=10^9\,\text{B}$; binary \texttt{MiB}/\texttt{GiB} noted explicitly where relevant), while context-window ratios ($\%\,1\text{M}$) are computed relative to Qwen 4's binary native limit $2^{20}=1{,}048{,}576$ tokens.
+Experiments run on a single NVIDIA GB10 workstation (128\,GB unified memory) using frozen weights (training-free: no gradient updates).
+Our \texttt{INT4-g64} cartridges store pre-RoPE QSA KV quantized at rest and dequantize to \texttt{BF16} on mount, so attention decode kernels match Stock \texttt{BF16} precision.
+Unless noted otherwise, generation uses greedy decoding in Qwen 4's non-thinking mode (\texttt{effort=off}); on standardized benchmarks (Table~\ref{tab:ruler}), \texttt{QSA-10} places mounted context in the system turn with an abstention clause whereas \texttt{Stock} and external RAG place context in the user turn without one (tested via a $2{\times}2$ matched-prompt control in \S\ref{sec:eval}). Table~\ref{tab:ruler} uses \texttt{max\_new}${=}64$ on short-answer NIAH, QA, and NoLiMa tasks, and expanded \texttt{max\_new}${=}192$ on list-output variable tracking (\texttt{vt}) and common words extraction (\texttt{cwe}) (with \texttt{effort=low}, \texttt{max\_new}${=}256$ evaluated symmetrically on \texttt{NoLiMa-Hard@16k}; Table~\ref{tab:rag_granularity}'s fine-chunk RAG controls ran with \texttt{max\_new}${=}192$ across all three tasks).
+Unless noted otherwise, 95\% confidence intervals (CIs) are per-query nonparametric bootstrap intervals ($1{,}000\text{--}2{,}000$ resamples across evaluation scripts), and paired binary comparisons use exact two-sided McNemar tests.
+Public benchmarks comprise RULER~\cite{ruler} (built over SQuAD~\cite{squad} and HotpotQA~\cite{hotpotqa} for \texttt{qa\_1}/\texttt{qa\_2}), NoLiMa-Hard~\cite{nolima}, \texttt{WikiText-103}~\cite{wikitext103} (3.2M scaling), and Dolly-15k~\cite{dolly15k} \texttt{open\_qa}; our 30-entity personnel dossiers are a deterministic, publicly reproducible synthetic template suite; and the 103k/500k codebase+document scaling/indexer probes, 3/10-sheet lab, and \texttt{Agg\_Beacons} counting bank are internal diagnostic stress tests whose mechanisms are replicated on public benchmarks (exploratory inhibitory-veto controls over 11 diverse 96k corpora are summarized in \S\ref{sec:conclusion}).
+
+% ============================================================================
+% 3. QSA AS POSITION-FREE EPISODIC MEMORY
+% ============================================================================
+\section{Native Sparse Attention as a Position-Free Episodic Memory Bank}
+\label{sec:qsa_memory}
+
+\subsection{Throwaway-Sink Framing and \texttt{INT4-g64} Cartridges}
+Encoding isolated text chunks directly from position 0 leaves duplicate attention-sink mass~\cite{streamingllm,massive_activations} on each chunk's leading tokens, which can degrade naturalistic QA via false abstentions.
+To prevent sink duplication, we prepend a throwaway 19-token native system header, run a single forward pass, and discard the header before storing only the 10 QSA layers' pre-RoPE $K, V$ in symmetric \texttt{INT4-g64} format~\cite{kvquant,kivi} ($10 \times [2 \cdot 2 \cdot 256 \cdot 0.5 + 2 \cdot 2 \cdot 4 \cdot 2] = 5{,}440\,\text{B/tok} = 5.44\,\text{GB}/10^6\,\text{tok}$) alongside 4-token block \texttt{BF16} indexer keys \texttt{idx\_k} ($10 \times \frac{1}{4} \cdot 128 \cdot 2 = 640\,\text{B/tok} = 640\,\text{MB}/10^6\,\text{tok}$).
+At query time, a single shared header is mounted at $[0..18]$; our implementation also retains uncompressed per-token \texttt{idx\_k} ($2.56\,\text{GB}/10^6\,\text{tok}$) in host memory to re-pool slice boundaries (discardable if windows are pre-aligned to 4-token blocks).
+A directional 5-way encode-time header pilot ablation on \texttt{QSA-Direct} ($n{=}10$ at 16k) is consistent with position-0 sink absorption: while synthetic \texttt{niah\_single\_2@16k} scores $10/10$ in all arms, encoding raw chunks from position 0 drops SQuAD \texttt{qa\_1@16k} from $8/10$ (2 baseline abstentions) to $6/10$ (4 text abstentions, with or without a mount-time header; $n{=}10$ pilot, Fisher $p{=}0.63$), whereas dropping \emph{any} throwaway prefix---the 19-token native header ($8/10$), 19 tokens of unrelated neutral prose ($8/10$), or a single \texttt{<|im\_start|>} token ($9/10$)---directionally restores QA ($8/10\text{--}9/10$, in sharp contrast to schema-specific \texttt{STUB\_2DUMMY} in \S\ref{sec:contrastive}).
+At 100k tokens, \texttt{QSA-10 INT4-g64} mounts in $0.70$\,s ($225\times$ faster than Stock's $157.8$\,s sequential prefill) while improving recall from $12/16$ to $16/16$, and direct mounting scales cleanly to $502\text{k}$ ($13/16$ at $2.74$\,s; optional \texttt{win128\_16k} eviction accelerates 502k decode $7.3\times$ at parity; Appendix~\ref{app:scaling}, Table~\ref{tab:app_direct_500k}).
+
+\subsection{Scaling Beyond the 1M Native Limit: Zero-Context 128d \texttt{no\_rope} Paging (3.2M)}
+To scale beyond Qwen 4's 1M native window on a single GPU, we keep nibble-packed KV chunk-indexed in host memory and retain only the 10-layer 4-token block \texttt{idx\_k} ($640\,\text{MB}/10^6$ tokens) on GPU.
+At query time: (1) a zero-context query prefill (19-token header + query, $\sim\!130$\,ms) captures unrotated RMSNorm-normalized indexer queries $q_{\text{idx}}^{(\ell,h,t)} \in \mathbb{R}^{128}$ across all query tokens $t$ and 4 indexer heads $h$; (2) letting $k_{\text{norm}}^{(\ell,b)} \in \mathbb{R}^{128}$ denote the RMSNorm-normalized 4-token mean-pooled unrotated \texttt{idx\_k} vector for block $b$ at QSA layer $\ell$, full 128-dim unrotated late-interaction scoring ranks every block without positional decay,
+\begin{equation}
+    s_\ell(b) = \max_{t \in \text{query}} \frac{1}{\sqrt{128}} \sum_{h=1}^{4} \mathrm{ReLU}\!\left(\langle q_{\text{idx}}^{(\ell,h,t)},\, k_{\text{norm}}^{(\ell,b)} \rangle\right),
+    \label{eq:pager}
+\end{equation}
+with each QSA layer voting its top-512 blocks into 128-token (32-block) windows; and (3) the top-48 windows plus $\pm 1$ neighbor padding ($\le 18{,}432$ memory tokens, yielding $M_{\text{sub}} \le 18{,}451$ mounted tokens including the 19-token header) are dequantized and mounted at clean $[0..M_{\text{sub}})$ positions.
+
+Across $512\text{k} \to 1.0\text{M} \to 2.0\text{M} \to 3.2\text{M}$ unique \texttt{WikiText-103} tokens ($305.1\%$ of the $2^{20}$ native limit, $24{,}992$ windows; offline encoding $1{,}938$\,s / $32.3$\,min at $\sim\!1{,}651$\,tok/s), 15 of 16 multi-fact needles (64 facts total; 4 of 64 facts are specimen IDs that also appear in their prompts, giving $56/60 = 93.3\%$ excluding those 4 IDs) consistently rank in the top-48 (median rank $\#3\text{--}\#4$ out of $24{,}992$).
+This maintains a flat \textbf{60/64 (93.8\%) fact recall and 15/16 exact needle recall} from $1.0\text{M}$ to \textbf{3.2M tokens}, at $1.33$\,s median end-to-end TTFT, $14.9$\,tok/s decode, $2.05$\,GB GPU \texttt{idx\_k}, and $65.35$\,GB decimal SI ($60.86$\,GiB) peak VRAM (Table~\ref{tab:scaling_3m}; internal heterogeneous-corpus 3.2M check in Appendix~\ref{app:scaling}, Table~\ref{tab:app_repo_3m}), with $3/4\text{--}4/4$ manually verified semantic abstention on traps.
+Crucially, $3.2\text{M}$ is merely the top tier of our benchmark sweep rather than an architectural ceiling: because mounted windows always occupy clean $[0..M_{\text{sub}})$ positions, GPU index memory scales linearly with bank length $L$ at $640\,\text{MB}/10^6$ tokens, and chunk-indexed \texttt{INT4-g64} KV ($5.44\,\text{GB}/10^6$ tokens, $17.4$\,GB at $3.2\text{M}$) requires no full-bank concatenation, storage capacity extrapolates past $10\text{M}+$ tokens on standard 64--128\,GB workstations (with $O(L)$ scan time; retrieval crowding beyond $3.2\text{M}$ remains untested).
+The sole missed needle (\texttt{ENG\_04}, rank $\#60$) shares the common Wikipedia word ``Meridian,'' motivating our analysis of lexical/schema competition in \S\ref{sec:contrastive}.
+Max-pooling Eq.~\eqref{eq:pager} over \texttt{all\_q\_toks} acts as native ColBERT-style~\cite{colbert} late interaction, outperforming \texttt{last\_tok} by $5.75\times$ in block hits ($4/4$ vs.\ $2/4$ window coverage on the 4-needle 106k probe).
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{Beyond-Native Scaling on Public \texttt{WikiText-103}} (\texttt{Qwen4-35B-A3B-FP8}, training-free, 0-DeltaNet state, 16 multi-fact needles / 64 facts + 4 abstention traps; $\% 1\text{M}$ relative to $2^{20} = 1{,}048{,}576$, storage and VRAM in decimal SI [converted from PyTorch \texttt{GiB}: $56.05\text{--}60.86$\,GiB], \texttt{WinRec} = needles ranked in top-48 windows). Accuracy stays flat from $1.0\text{M}$ to $3.2\text{M}$ tokens ($305.1\%$ of native) at constant $\sim\!15$\,tok/s decode and linear GPU index size ($640\,\text{MB}/10^6\,\text{tok}$ \texttt{idx\_k}, $5.44\,\text{GB}/10^6\,\text{tok}$ \texttt{INT4-g64} KV; one-time offline encoding $32.3$\,min at $3.2\text{M}$). Manually verified semantic abstention (strict regex hits $0/4\text{--}2/4$ due to phrasing variants) is $3/4$ at $512\text{k}/1\text{M}/3.2\text{M}$ and $4/4$ at $2\text{M}$ (only \texttt{ABS\_01} splices an answerable needle).}
+\label{tab:scaling_3m}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rccccccccc}
+\toprule
+\textbf{Tokens} & \textbf{\% 1M} & \textbf{GPU \texttt{idx\_k}} & \textbf{VRAM (SI)} & \textbf{Scan} & \textbf{TTFT} & \textbf{Decode} & \textbf{WinRec} & \textbf{Needles} & \textbf{Fact Recall} \\
+\midrule
+512,000   & 48.8\%  & 328\,MB  & 60.18\,GB & 119\,ms & 0.84\,s & 15.0\,tok/s & \textbf{15/16} & 14/16 & 58/64 (90.6\%) \\
+999,424   & 95.3\%  & 640\,MB  & 61.12\,GB & 198\,ms & 0.88\,s & 15.1\,tok/s & \textbf{15/16} & \textbf{15/16} & \textbf{60/64 (93.8\%)} \\
+2,000,896 & 190.8\% & 1.28\,GB & 63.04\,GB & 446\,ms & 1.25\,s & 15.0\,tok/s & \textbf{15/16} & \textbf{15/16} & \textbf{60/64 (93.8\%)} \\
+3,198,976 & \textbf{305.1\%} & \textbf{2.05\,GB} & \textbf{65.35\,GB} & 631\,ms & \textbf{1.33\,s} & \textbf{14.9\,tok/s} & \textbf{15/16} & \textbf{15/16} & \textbf{60/64 (93.8\%)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Indexer Geometry: Why Unrotated RoPE-64 Still Matters}
+\label{sec:indexer_geom}
+Qwen 4's 128-dim indexer splits 50/50 into \texttt{RoPE-64} (dims $0..63$) and \texttt{NoPE-64} (dims $64..127$).
+Decomposing the active ReLU signal at 103k tokens shows that \emph{after} RoPE rotation, \texttt{NoPE-64} supplies $90.2\%\text{--}101.8\%$ of long-range needle excess signal, while \texttt{RoPE-64} acts as a local recency detector that decays sharply by $49\text{k}$ tokens (Figure~\ref{fig:indexer_geom}a; exact values in Appendix Table~\ref{tab:app_rope_nope}).
+However, slicing \texttt{idx\_k} to only the 64-dim NoPE half ($320\,\text{MB}/10^6$) \emph{degrades} 500k needle window ranks from $\#1,\#1,\#3,\#1$ ($14/16$ recall) down to $\#99,\#156,\#3,\#7$ ($4/16$ recall; Figure~\ref{fig:indexer_geom}b): skipping rotation evaluates \texttt{RoPE-64} at effective relative distance $\Delta p{=}0$ (where it carries $+4.19$ local excess on \texttt{N3\_Moss}), showing that \textbf{unrotated} dims $0..63$ retain essential semantic alignment and all 128 dims must be kept unrotated for position-invariant long-horizon paging.
+Inspecting top-scoring query tokens also reveals sharp layer specialization: early \texttt{L3} acts as a lexical/subword entity matcher (e.g., \texttt{\textquotesingle est\textquotesingle}/\texttt{\textquotesingle rel\textquotesingle}/\texttt{\textquotesingle\ K\textquotesingle}), whereas deeper \texttt{L23} shifts to structural cue tokens (\texttt{\textquotesingle <think>\textquotesingle}, \texttt{\textquotesingle\ context\textquotesingle}, \texttt{\textquotesingle\ above\textquotesingle})---forming a native late-interaction retriever (\texttt{L3}) + structural reranker (\texttt{L23}) that motivates our \texttt{L3+L7} entity router in \S\ref{sec:contrastive}.
+
+\input{figures/fig2_indexer_geom.tex}
+
+% ============================================================================
+% 4. HYBRID DIVISION OF LABOR: KEY DRIFT & TEMPLATE COLLAPSE
+% ============================================================================
+\section{Hybrid Division of Labor: Key Drift and Template Collapse}
+\label{sec:mechanics}
+
+\subsection{Resolving Recurrent-State Coupling: State-Coupled Key Drift}
+\label{sec:drift}
+Why does wiping recurrent states break sequential caches~\cite{who_asks} and degrade independent-chunk full-attention hybrids~\cite{hypic,linearkv}, while our 0-DeltaNet QSA-10 cartridges scale to 3.2M tokens?
+Causal wiping ablations separate \emph{sequential state coupling} from independent-chunk sparse-attention framing:
+wiping all recurrent ($S$) and \texttt{conv1d} states immediately before decode on a \emph{sequentially encoded} cache breaks long-range retrieval across dense-attention hybrid architectures in $n{=}3$ diagnostic probes at 16k on both \texttt{BF16} GDN \texttt{Qwen3.5-9B} ($3/3 \to 0/3$) and \texttt{BF16} Mamba-2 \texttt{Nemotron-3-Nano-4B} ($3/3 \to 0/3$).
+On sequential Qwen 4 at 103k, wiping all 30 DeltaNet layers' $S$ and \texttt{conv1d} states between context and query prefill (\texttt{zero\_all30}) similarly collapses QSA \texttt{L27} needle attention ($0.325 \to 0.029$, indexer hits $53 \to 36$), causing the model to refuse across the opening 64 tokens before recovering $4/4$ by token 160; keeping \texttt{conv1d} intact while wiping only matrix states $S$ avoids the 64-token opening refusal (consistent with sequential Qwen 4's partial resilience on \texttt{STOCK\_ZERO\_REC\_46K} in Appendix~\ref{app:template}, Table~\ref{tab:app_neg_ladder}, indicating that sparse QSA with intact \texttt{conv1d} tolerates $S$-only wiping better than dense-attention hybrids tolerate joint $S{+}\texttt{conv1d}$ pre-decode wiping).
+This occurs via \textbf{state-coupled key drift}: during sequential prefill, softmax attention keys and queries co-adapt to the running recurrent state (consistent with Zeng et al.'s~\cite{who_asks} Encode--Address circuit), so zeroing the recurrent state at query time pushes decode queries out of distribution relative to the cached keys.
+
+Independently encoded QSA-10 slots avoid key drift because their attention keys are never coupled to a long-horizon recurrent state: every slot is encoded from a clean 0-DeltaNet baseline with throwaway-sink framing, and Qwen 4's top-2,048 sparse indexer prevents dense-attention dilution across mounted chunks.
+This cleanly reconciles \textsc{HYPIC}~\cite{hypic} and Zeng et al.~\cite{who_asks} with our 3.2M results: 0-DeltaNet sparse cartridges suffice for position-free episodic lookup (and, under direct mounting, 2-hop \texttt{qa\_2}), while cleanly exposing the genuinely recurrence- and context-dependent tasks mapped below and in \S\ref{sec:eval} (we also note an exploratory Layer-12 inhibitory-veto observation from internal heterogeneous-corpus stress tests in \S\ref{sec:conclusion}).
+
+\subsection{Encode-Time Contrastive Mode-Switching and Identical-Template Bleed}
+\label{sec:contrastive}
+Small diagnostic boundary probes ($n{=}2\text{--}3$) at 34k tokens show that 0-DeltaNet QSA-10 preserves 3-hop leaf attributes ($3/3$ leaf facts; $3/4$ including the intermediate bridge name), temporal overrides ($2/2$), and cross-chunk pronoun coreference ($3/3$), while standardized benchmarks (Table~\ref{tab:ruler}) and stress tests expose four crisp division-of-labor boundaries: \textbf{multi-hop variable tracking} (\texttt{vt}), \textbf{associative bridging} (\texttt{NoLiMa-Hard}), \textbf{global counting} (\texttt{Agg\_Beacons}: $2/6$ at 34k vs.\ $6/6$ sequential, and $1/6$ on our 12-chunk $25.9\text{k}$ counting bank below; \texttt{cwe}), and \textbf{identical-template multi-entity dossiers} (\texttt{niah\_multikey\_2@64k}: $1.00 \to 0.52$; 30 identical-schema synthetic research personnel dossiers, $36.9\text{k}$ tokens, 90 factual queries / 260 facts + 10 traps: $7/260 = 2.7\%$, 29 factual bleeds [38 including traps], $1/10$ abstention).
+
+Mechanistic ablations on a 3-sheet diagnostic lab ($14\text{k}$; Appendix~\ref{app:template}, Table~\ref{tab:app_neg_ladder}) rule out query-time DeltaNet (\texttt{STOCK\_ZERO\_REC\_46K} still gets $16/16$ vitals, 0 bleeds), RoPE offsets (10--11 bleeds), and inline entity-keyed formatting (6 bleeds).
+Instead, cosine similarity of \texttt{Height:} QSA keys reveals severe \textbf{rank-1 template collapse} under isolated encoding (\texttt{L3}${=}0.989$, \texttt{L15}${=}0.923$, matched $N{=}3$ \texttt{L31 NoPE-192}${=}0.806$ vs.\ $0.588$ sequential; $N{=}10$ \texttt{RAW\_10}${=}0.761$; Appendix~\ref{app:template}, Table~\ref{tab:app_height_cos}).
+We replicate collapse across four distinct architectures (\texttt{Qwen4-35B-A3B-FP8} plus three \texttt{BF16} controls) on the exact same 3-dossier subset ($n{=}12$ queries / 30 facts; Table~\ref{tab:cross_arch_3dossiers}): \textbf{Qwen4-35B-A3B-FP8} ($30/30 \to 9/30$ at \texttt{max\_new}${=}80$, $11/30$ at $96$), \textbf{Mistral-7B-Instruct-v0.3-BF16}~\cite{mistral7b} (32L pure dense GQA, 0 recurrence: $30/30 \to 5/30 = 16.7\%$, 8 bleeds; pre-RoPE key cos \texttt{L15}${=}0.958$ on the 3-sheet diagnostic lab), \textbf{Qwen3.5-9B-BF16}~\cite{qwen35} (24 GDN + 8 Dense: $30/30 \to 10/30$, 8 bleeds), and \textbf{Nemotron-3-Nano-4B-BF16}~\cite{nemotron3_nano_4b} (21 Mamba-2 + 4 \textbf{pure-NoPE} attention layers: $30/30 \to 8/30$, 6 bleeds).
+Replicating collapse across both pure dense GQA and a 100\% NoPE backbone strongly indicates that identical-template bleed is general causal-attention physics rather than a hybrid or RoPE artifact.
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{Cross-Architecture 3-Dossier Template Collapse and Clean Stub Mitigations} (\S\ref{sec:contrastive}). Apples-to-apples evaluation on 3 identical-schema synthetic dossiers ($n{=}12$ queries / 30 facts; \texttt{max\_new}${=}80$ for hybrids [Qwen 4 also verified at $96$], $128$ for Mistral-7B; bold marks best independent 0-recurrence row per backbone) with clean, trap-disjoint realistic stubs (\texttt{STUB\_2DUMMY}, 445 Qwen 4 tokens): \texttt{STUB\_2DUMMY} rescues Qwen 4 ($30.0\% \to 93.3\%$, or $96.7\%$ at \texttt{max\_new}${=}96$) and restores pure dense GQA \texttt{Mistral-7B} to $100.0\%$ ($0$ bleeds), gives only a marginal gain on pure-NoPE \texttt{Nemotron-3} (tying \texttt{STUB\_2GENERIC}), and induces early-field false abstentions on dense-GDN \texttt{Qwen3.5-9B}.}
+\label{tab:cross_arch_3dossiers}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcc}
+\toprule
+\textbf{Backbone (3 Synthetic Dossiers)} & \textbf{Condition} & \textbf{Fact Recall} & \textbf{Errors / Exact} \\
+\midrule
+\multirow{4}{*}{\texttt{Qwen4-35B-A3B-FP8} (30 GDN + 10 QSA)}
+  & Indep.\ QSA-10 Raw & 9/30 (30.0\%) & 11 bleeds (Exact 0/12) \\
+  & $+\,\texttt{STUB\_2GENERIC}$ (bracketed, dropped) & 13/30 (43.3\%) & 10 bleeds (Exact 2/12) \\
+  & $+\,\texttt{STUB\_2DUMMY}$ (realistic, dropped) & \textbf{28/30 (93.3\%)} & \textbf{4 bleeds} (Exact \textbf{8/12}) \\
+  & Sequential Ceiling (\texttt{SEQ\_3}) & 30/30 (100.0\%) & 0 bleeds (Exact 12/12) \\
+\midrule
+\multirow{4}{*}{\texttt{Mistral-7B-BF16} (32L Dense GQA)}
+  & Indep.\ Raw (0 Recurrence) & 5/30 (16.7\%) & 8 bleeds (Exact 1/12) \\
+  & $+\,\texttt{STUB\_2GENERIC}$ (bracketed, dropped) & 25/30 (83.3\%) & 2 bleeds (Exact 9/12) \\
+  & $+\,\texttt{STUB\_2DUMMY}$ (realistic, dropped) & \textbf{30/30 (100.0\%)} & \textbf{0 bleeds} (Exact \textbf{12/12}) \\
+  & Sequential Ceiling (\texttt{SEQ\_3}) & 30/30 (100.0\%) & 0 bleeds (Exact 12/12) \\
+\midrule
+\multirow{4}{*}{\texttt{Nemotron-3-Nano-4B-BF16} (21 Mamba-2 + 4 NoPE)}
+  & Indep.\ Raw (0 Mamba-2) & 8/30 (26.7\%) & 6 bleeds (Exact 0/12) \\
+  & $+\,\texttt{STUB\_2GENERIC}$ (bracketed, dropped) & \textbf{10/30 (33.3\%)} & \textbf{2 bleeds} (Exact 1/12) \\
+  & $+\,\texttt{STUB\_2DUMMY}$ (realistic, dropped) & \textbf{10/30 (33.3\%)} & 3 bleeds (Exact \textbf{2/12}) \\
+  & Sequential Ceiling (\texttt{SEQ\_3}) & 30/30 (100.0\%) & 0 bleeds (Exact 12/12) \\
+\midrule
+\multirow{4}{*}{\texttt{Qwen3.5-9B-BF16} (24 GDN + 8 Dense)}
+  & Indep.\ Raw (0 GDN) & \textbf{10/30 (33.3\%)} & 8 bleeds (Exact 0/12) \\
+  & $+\,\texttt{STUB\_2GENERIC}$ (bracketed, dropped) & 8/30 (26.7\%) & 9 bleeds (Exact 1/12) \\
+  & $+\,\texttt{STUB\_2DUMMY}$ (realistic, dropped) & 2/30 (6.7\%) & 5 bleeds (Exact 1/12; early-field abs.) \\
+  & Sequential Ceiling (\texttt{SEQ\_3}) & 30/30 (100.0\%) & 0 bleeds (Exact 12/12) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Zero-Training Mitigations Across Three Serving Regimes.}
+Because modular document banks span distinct latency and schema regimes, we evaluate three complementary mitigations on our 30-dossier bank (90 factual queries / 260 facts + 10 traps; Table~\ref{tab:dossiers30}), using trap-disjoint realistic dummy profiles (\emph{Dr.\ Malcolm Caldwell} and \emph{Dr.\ Astrid Bergstrom}, 445 tokens, zero overlap with any bank entity or absent trap):
+\begin{itemize}
+    \item \textbf{Small co-mounted sets ($N{\le}3$) and global counting: realistic dropped stubs (\texttt{STUB\_2DUMMY}).} Prepending and dropping 2 realistic same-schema dummy dossiers flips encode-time attention from \emph{single-document mode} into \emph{multi-entity compendium mode}, rescuing 3 co-mounted dossiers on Qwen 4 ($30.0\% \to 93.3\%$ at \texttt{max\_new}${=}80$; $36.7\% \to 96.7\%$ at $96$) and \texttt{Mistral-7B} ($16.7\% \to 100.0\%$, 0 bleeds), and rescuing 12-chunk $25.9\text{k}$ \texttt{Agg\_Beacons} counting ($1/6 \to 6/6$ via \texttt{STUB\_ORDINAL} [requiring encode-time beacon ordinals $1..5$]; $5/6$ via shared \texttt{STUB\_2DUMMY} on beacon chunks; $3/6$ when applied blindly to all 12 chunks, Appendix Table~\ref{tab:app_beacons}). However, \texttt{STUB\_2DUMMY} fails when all 30 slots are co-mounted unrouted ($22/260 = 8.5\%$, 27 bleeds; Table~\ref{tab:dossiers30}) and triggers early-field false abstentions on dense-GDN \texttt{Qwen3.5-9B} ($10/30 \to 2/30$; on dense-attention hybrids exhibiting strong sequential key drift in \S\ref{sec:drift}, encoding after a 445-token dropped stub whose recurrent state is zeroed at mount time can induce prefix-driven key drift on early fields), delineating where dropped prefixes suffice.
+    \item \textbf{Zero-dummy, router-free bank scale ($N{=}30$): mini-batch co-encoding (\texttt{BATCH5\_WRAP}).} Encoding 30 dossiers in 6 forward passes of 5 real siblings (wrapping 2 preceding real corpus dossiers as a dropped prefix, \textbf{zero synthetic dummy text}) and slicing each into an independent \texttt{INT4-g64} QSA-10 slot lifts \emph{unrouted all-30 co-mounted} recall from $7/260$ ($2.7\%$) to \textbf{188/260 (72.3\%)} ($75.9\%$ single-entity, $52.5\%$ 2-entity comparisons), cuts factual bleeds $29 \to 12$, and achieves $10/10$ strict abstention without schema crafting.
+    \item \textbf{Routed bank scale ($N{=}30+$): realistic stubs + hubness-debiased adaptive isolation.} For each slot $s$, letting $\text{score}_\ell(t,b) = (1/\sqrt{128})\sum_{h=1}^{4}\mathrm{ReLU}(\langle q_{\text{idx}}^{(\ell,h,t)},\, k_{\text{norm}}^{(\ell,b)}\rangle)$ denote the per-token block score from Eq.~\eqref{eq:pager}, we aggregate early lexical layers $\ell \in \{3, 7\}$ by summing query-token excess above the 75th-percentile score across all bank slots $s'$ and subtracting the mean score $\bar{R}_{\text{null}}(s)$ over two schema-matched null queries ($\sim\!336$\,ms calibration, 0 labels; applying the calibration/hubness-debiasing principle of QB-Norm~\cite{qbnorm} and QRRetriever~\cite{qrhead}):
+    \begin{equation}
+        R(q, s) = \sum_{\ell \in \{3,7\}} \sum_{t \in q} \max\!\Big(0,\, \max_{b \in s}\text{score}_\ell(t, b) - \mathrm{p75}_{s'}\!\big(\max_{b \in s'}\text{score}_\ell(t, b)\big)\Big) - \bar{R}_{\text{null}}(s).
+        \label{eq:router}
+    \end{equation}
+    Over \texttt{STUB\_2DUMMY} slots, Eq.~\eqref{eq:router} achieves \textbf{80/80 (100.0\%)} single-entity Recall@1 (R@1) and \textbf{10/10 (100.0\%)} 2-entity exact Top-2 routing. Let $R_{(1)} \ge R_{(2)}$ be the top two slot scores for query $q$; adaptive isolation---mounting 0 slots if $R_{(1)} < 3.5$, 1 slot if $R_{(1)}/\max(0.25, R_{(2)}) \ge 1.75$, and 2 slots otherwise---reaches \textbf{256/260 (98.5\%) factual recall} (per-query macro 95\% CI $[95.6\%, 100.0\%]$; $218/220 = 99.1\%$ single-entity, $38/40 = 95.0\%$ 2-entity comparisons), \textbf{88/90 exact queries}, and \textbf{0 bleeds}. This matches the cold 36.9k sequential Stock ceiling (\textbf{258/260}, \textbf{88/90} exact, $38/40$ comparisons, $28.98$\,s cold end-to-end TTFT) at $27.9$\,ms mount and \textbf{309.0\,ms end-to-end TTFT} (median of per-query totals; component medians: $131.5$\,ms zero-context query + $1.4$\,ms route + $27.9$\,ms mount + $147.7$\,ms query prefill = $308.5$\,ms; {\bfseries\boldmath $94\times$ faster than cold Stock}); by comparison, a statically prefix-cached 36.9k Stock bank achieves $258$\,ms query TTFT, whereas QSA-10 enables dynamic per-query subset recomposition/insertion without re-prefilling and scales beyond 1M. Notice that \texttt{Raw + Adaptive} already solves single-entity recall ($92.3\%$) while \texttt{STUB\_2DUMMY} specifically rescues 2-slot comparisons ($37.5\% \to 95.0\%$). Pairing the router with zero-dummy \texttt{BATCH5\_WRAP} also achieves 0 bleeds ($85.0\%$ comparisons, $82.7\%$ overall), while dropping $\sim\!7.4\text{k}$ tokens of prior batch siblings induces mild drift on batch-final slots (\texttt{idx\,\%\,5\,==\,4}).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{Bank-Scale 30 Synthetic Personnel Dossiers (36.9k tokens, 90 factual queries / 260 facts + 10 abstention traps) and Global Counting (\texttt{Agg\_Beacons}, 12-chunk 25.9k).} Abbreviations: \emph{sgl} = single-entity recall (/220), \emph{cmp} = 2-entity comparison recall (/40), \emph{Exact} = bleed-free exact queries (/90), \emph{Bleeds} = cross-entity bleeds on the 90 factual queries (bottom counting block repurposes the \emph{Exact / Bleeds} column for italicized \texttt{L31} telemetry). All three adaptive rows apply the same $R_{(1)} < 3.5$ abstention gate. \texttt{STUB\_2DUMMY + Adaptive + Gate} ties Stock on exact queries ($88/90$) and comparisons ($38/40$) at $309$\,ms end-to-end TTFT ($94\times$ faster than cold Stock's $29.0$\,s; static prefix-cached Stock query TTFT is $258$\,ms).}
+\label{tab:dossiers30}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccc}
+\toprule
+\textbf{Benchmark} & \textbf{Condition} & \textbf{Fact Recall (sgl / cmp)} & \textbf{Exact / Bleeds} & \textbf{Abs.\ / E2E TTFT} \\
+\midrule
+\multirow{7}{*}{30 Dossiers (36.9k)}
+  & Stock Sequential Ceiling (\texttt{STOCK\_SEQ\_ALL30}) & \textbf{258/260 (99.2\%)} (100.0 / 95.0) & \textbf{88/90} / \textbf{0} & \textbf{10/10} / 28.98\,s \\
+  \cmidrule(lr){2-5}
+  & Indep.\ QSA-10 Raw (all 30, no router) & 7/260 (2.7\%) (3.2 / 0.0) & 0/90 / 29$^\ddagger$ & 1/10 / -- \\
+  & \texttt{STUB\_2DUMMY} (all 30, no router) & 22/260 (8.5\%) (9.5 / 2.5) & 0/90 / 27 & \textbf{10/10} / 0.45\,s \\
+  & \texttt{BATCH5\_WRAP} (zero dummy, all 30, no router) & 188/260 (72.3\%) (75.9 / 52.5) & 58/90 / 12 & \textbf{10/10} / -- \\
+  & Raw $+\,$Hubness-Debiased Adaptive + Gate & 218/260 (83.8\%) (92.3 / 37.5) & 73/90 / 4$^\ddagger$ & 9/10$^*$ / -- \\
+  & \texttt{BATCH5\_WRAP} (zero dummy) $+\,$Adaptive + Gate & 215/260 (82.7\%) (82.3 / 85.0) & 65/90 / \textbf{0} & \textbf{10/10}$^{**}$ / -- \\
+  & \textbf{\texttt{STUB\_2DUMMY} $+\,$Adaptive + Gate} & \textbf{256/260 (98.5\%)} (\textbf{99.1} / \textbf{95.0}) & \textbf{88/90} / \textbf{0} & 7/10 (\textbf{10/10}$^\dagger$) / \textbf{0.31\,s} \\
+\midrule
+\multirow{2}{*}{Counting (\texttt{Agg\_Beacons}, 25.9k)}
+  & Indep.\ QSA-10 Raw (0-DeltaNet) & 1/6 (16.7\%) & \emph{\texttt{L31} drops \texttt{B0..B3}} & -- \\
+  & $+\,\texttt{STUB\_ORDINAL}$ (dropped; requires ordinals) & \textbf{6/6 (100.0\%)} & \emph{\texttt{L31} retrieves all 5} & -- \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\begin{minipage}{\textwidth}
+\footnotesize\raggedright
+$^\ddagger$Factual-query bleeds (/90); including the 10 abstention traps gives $38$ total bleeds for Raw ($+9$ trap bleeds) and $5$ for Raw+Adaptive ($+1$ trap bleed). Raw rows ran at \texttt{max\_new}${=}80$ (\texttt{ratio}${=}1.80$); Stock, \texttt{STUB\_2DUMMY}, and \texttt{BATCH5\_WRAP} rows ran at \texttt{max\_new}${=}96$ (\texttt{ratio}${=}1.75$). $^*$Manual semantic abstention is $9/10$ ($6/10$ strict regex). $^{**}$Manual semantic abstention is $10/10$ ($6/10$ strict regex). $^\dagger$Automated semantic regex scores $10/10$ at \texttt{max\_new}${=}160$ (Table~\ref{tab:steering_dolly} baseline, where the split-last-token steering prefill harness scores $217/220$ single-entity facts vs.\ $218/220$ here) and $7/10$ ($6/10$ strict) at \texttt{max\_new}${=}96$ due to 96-token truncation on verbose refusals.
+\end{minipage}
+\end{table}
+
+\paragraph{Mechanistic Controls, LinearKV Baseline, and Opposite Geometry.}
+A 13-condition negative-control ladder on the 3-sheet lab (Appendix~\ref{app:template}, Table~\ref{tab:app_neg_ladder}) rules out chain-of-thought (CoT; \texttt{effort=low}: 9 bleeds), mount/encode RoPE offsets (10--11 bleeds), random DeltaNet seeds (9 bleeds), encode-time \texttt{DELTA\_S\_COMPENDIUM} ($9\text{--}12$ bleeds), and non-matching prose prefixes (150-token unique prose: 11 bleeds; \texttt{STUB\_NONBEACON\_CTL}: $1/6$, proving \emph{schema specificity}).
+Directly isolating the 1-cached-state initialization of \textsc{LinearKV}~\cite{linearkv} (seeding all 30 DeltaNet layers' recurrent and \texttt{conv1d} states from chunk 0 or chunk 2, without attention-layer selective token recomputation, uniform \texttt{max\_new}${=}96$) on the 3 dossiers confirms our diagnosis: on \texttt{INDEP\_RAW}, 1-state seeding alone fails to rescue collapse ($12/30 = 40.0\%$, 9 bleeds for chunk 0; $11/30 = 36.7\%$, 10 bleeds for chunk 2 vs.\ $11/30$, 12 bleeds for $S{=}0$), whereas once \texttt{STUB\_2DUMMY} resolves key collapse ($29/30 = 96.7\%$, 4 bleeds), 1-state seeding trades 2 fewer bleeds ($4 \to 2$, $8/12 \to 10/12$ exact) for slightly lower fact recall ($27/30 = 90.0\%$) and is unnecessary under routed isolation ($98.5\%$, 0 bleeds with $S{=}0$).
+In global counting (\texttt{Agg\_Beacons}, $25.9\text{k}$), same-schema stubs play the \emph{opposite} geometric role: \texttt{L23} already sees all 5 beacons while \texttt{L27/L31} drop \texttt{B0..B3} ($[0,3,2,4,14]$), and \texttt{STUB\_ORDINAL} injects a shared ``collection item'' direction in \texttt{L15/L23} (cos $0.748 \to 0.888$, $0.789 \to 0.896$) while separating lexical \texttt{L3} ($0.816 \to 0.774$).
+One practical caveat of dropped-prefix encoding is that surviving KV keys retain a faint causal trace of the dropped stub: on unrouted or border-gated missing-entity queries, the model can occasionally mention a dropped stub surname while abstaining on the queried entity, making trap-disjoint placeholder names essential.
+
+% ============================================================================
+% 5. ORTHOGONAL MATRIX-VALUED STATE STEERING
+% ============================================================================
+\section{Orthogonal Matrix-Valued State Steering (\texorpdfstring{\texttt{Rank-4} $\deltaS$}{Rank-4 Delta-S})}
+\label{sec:steering}
+
+Because independent QSA-10 slots leave the recurrent state unused, we repurpose it as an orthogonal zero-token behavioral steering lane via multi-topic contrastive state differences over $K$ prompt pairs (default $K{=}5$) with steering strength $\alpha$:
+\begin{equation}
+    \deltaS^{(\ell)} = \frac{1}{K} \sum_{i=1}^{K} \left( S_{\text{pos}, i}^{(\ell)} - S_{\text{neg}, i}^{(\ell)} \right), \qquad S_{\text{decode}}^{(\ell)} \leftarrow S_{\text{query}}^{(\ell)} + \alpha \,\widehat{\deltaS}_{r}^{(\ell)},
+    \label{eq:steering}
+\end{equation}
+where $\widehat{\deltaS}_{r}^{(\ell)}$ is the per-head rank-$r$ SVD truncation of $\deltaS^{(\ell)}$ (plain SVD truncation in Tables~\ref{tab:sinkstate_n80}--\ref{tab:steering_dolly} vs.\ norm-matched rank-4 in Appendix Table~\ref{tab:app_dolly50}). Applying Eq.~\eqref{eq:steering} after the first $Q{-}1$ prompt tokens (leaving the final prompt token to apply one recurrent step before emitting the first generated token; measured at \textbf{0.95\,ms} synchronized net pre-expanded dense state addition across all 30 layers, vs.\ $4.3$\,ms when including unsynchronized prefill tail) allows behavioral, formatting, and grounding modes to be hot-swapped, scaled, or removed per turn without editing model weights or re-prefilling mounted KV memory.
+
+\paragraph{Consistent Low-Rank Behavioral SVD Spectra vs.\ Null Controls (DeltaNet \& Mamba-2).}
+Across five unrelated behaviors on Qwen 4 Gated DeltaNet (\texttt{antislop} [concise/anti-clich\'e], \texttt{json}, \texttt{bard} [poetic/archaic], \texttt{compendium} [multi-entity comparison], \texttt{grounded} [evidence-citing/non-refusal]), the per-head SVD spectrum of $[32, 128, 128]$ $\deltaS$ clusters tightly: \textbf{rank-1 holds 47.7--49.7\%} of energy and \textbf{rank-4 holds 76.6--78.8\%} ($1.97$\,MB decimal / $1.88$\,MiB factored \texttt{FP16} storage at rest across 30 layers vs.\ $62.9$\,MB decimal / $60.0$\,MiB dense \texttt{FP32}).
+Under a unified open-assistant chat-template capture protocol ($K{=}5$ pairs; Figure~\ref{fig:svd_spectra}, full numbers, null controls, and depth profiles in Appendix~\ref{app:steering}, Tables~\ref{tab:app_svd_full}--\ref{tab:app_svd_depth}), BF16 \textbf{Qwen3.5-9B} (24 GDN layers) retains \textbf{59.6--62.4\% rank-1 / 86.1--88.2\% rank-4} and BF16 \textbf{Nemotron-3-Nano-4B} (21 Mamba-2 layers) retains \textbf{80.8--82.2\% rank-1 / 97.1--97.6\% rank-4}.
+Crucially, three controls rule out short-prompt decay artifacts: (1) \textbf{sign-canceled pairs} (4 balanced \texttt{json} pairs weighted $+1,-1,+1,-1$, canceling behavior while leaving topic differences) drop rank-4 concentration by $13.7$\,pp on Qwen 4 ($78.4\% \to 64.7\%$), $12.3$\,pp on Qwen3.5-9B ($86.9\% \to 74.6\%$), and $3.9$\,pp on Nemotron-3 ($97.1\% \to 93.2\%$, showing Mamba-2 is intrinsically very low-rank) while collapsing $\|\deltaS\|_F$ by $1.4\text{--}3.9\times$ ($1.7\text{--}3.9\times$ on \texttt{json}/\texttt{antislop}); (2) \textbf{unmatched neutral prose pairs} show an analogous drop ($69.7\%$, $81.1\%$, $95.3\%$ rank-4); and (3) \textbf{100\% topic- and tail-disjoint multi-paragraph pairs} ($\sim\!159\text{--}170$ total fed tokens [$141\text{--}147$ body + template], zero shared sentences) preserve the same gap above \emph{matched-length} multi-paragraph null controls: \textbf{76.1\%} rank-4 on Qwen 4 (vs.\ $65.7\%$ unmatched / $63.7\%$ sign-canceled, $+10.4\text{--}12.4$\,pp, $1.44\times$ norm), \textbf{84.8\%} on Qwen3.5-9B (vs.\ $77.5\%$/$74.2\%$, $+7.3\text{--}10.6$\,pp, $1.64\times$ norm), and \textbf{98.1\%} on Nemotron-3 (vs.\ $95.6\%$/$94.1\%$, $3.3\text{--}3.6\times$ norm; Appendix Table~\ref{tab:app_svd_full}).
+With unified pre-last-token injection on qualitative cross-model probes, stylistic registers (\texttt{bard} on both BF16 backbones, \texttt{antislop} on Nemotron-3) steer cleanly---whereas \texttt{Qwen3.5-9B} \texttt{antislop} collapses to empty outputs at $\alpha \ge 2.5$---and open-ended \texttt{json} acts as a soft format prior ($1/5$ fenced JSON with minor preamble stutter on Qwen3.5-9B at $\alpha{=}4.0$; preamble stripping on Nemotron-3), mirroring Qwen 4's open-ended Dolly-15k behavior below.
+
+\input{figures/fig4_svd_spectra.tex}
+
+\paragraph{Directional Subspace Coupling with SinkState ($n{=}80$ Causal Decomposition).}
+To determine whether contrastive $\deltaS$ merely rides the linear-attention sink subspace of \textsc{SinkState}~\cite{sinkstate}, we compute the per-layer, per-head top-4 left/right singular projectors $P_{U_4} = U_4 U_4^\top \in \mathbb{R}^{d_k \times d_k}$ and $P_{V_4} = V_4 V_4^\top \in \mathbb{R}^{d_v \times d_v}$ (suppressing layer $\ell$ and head $h$ indices) of both the pair-mean raw state $\bar{S}_{\text{raw}} = \frac{1}{2K}\sum_i (S_{\text{pos},i} + S_{\text{neg},i})$ ($78.6\%$ rank-1 / $92.1\%$ rank-4; \texttt{antislop} exhibits nearly identical partitioning at $92.3\%$ raw rank-4, $30.5\%$ core, $23.0\%$ complement) and an \textbf{independent neutral \texttt{WikiText-103}} state $\bar{S}_{\text{neutral}}$ averaged over 10 encyclopedic passages ($77.0\%$ rank-1 / $90.4\%$ rank-4).
+Decomposing $\deltaS_{\text{json}}$ into its four Frobenius-orthogonal matrix blocks (summing to $100.0\%$, rounded to $0.1\%$) and causally evaluating both per-layer norm-matched and \textbf{un-normalized (raw-energy)} cartridges across all $n{=}80$ routed dossier queries ($\alpha{=}6.0$; Table~\ref{tab:sinkstate_n80}) uncovers a sharp directional circuit governed directly by Eq.~\eqref{eq:gdn} ($o_t = S_t^\top q_t$):
+\begin{itemize}
+    \item \textbf{Zero steering in the Sink-Value subspace ($P_{V_4}$) on \emph{both} bases:} Both blocks projecting onto the right sink-value subspace---Pure Sink Core ($P_{U_4}\deltaS P_{V_4}$) and Off-Sink-Key $\times$ Sink-Value ($(I{-}P_{U_4})\deltaS P_{V_4}$)---produce \textbf{0/80 (0.0\%) valid JSON} on \emph{both} $\bar{S}_{\text{raw}}$ and independent \texttt{WikiText-103} $\bar{S}_{\text{neutral}}$ (even when norm-matched up by $\approx\!2.9\times$ from $9.1\%$ full-rank energy), while preserving $96.8\%\text{--}99.1\%$ factual recall.
+    \item \textbf{Sink-Key $\times$ Off-Sink-Value ($P_{U_4}\deltaS(I{-}P_{V_4})$) achieves 80/80 strict raw JSON on the independent \texttt{WikiText-103} basis:} Under norm-matching, $P_{U_4}\deltaS(I{-}P_{V_4})$ alone drives \textbf{80/80 (100.0\%) strict unfenced raw JSON} with \textbf{90.5\% fact recall}, \textbf{0 bleeds}, and \textbf{10/10 abstention} using the completely independent \texttt{WikiText-103} sink basis ($21.7\%$ energy)---exceeding full \texttt{Rank-4} $\deltaS_{\text{json}}$ on strict raw emission ($80/80$ vs.\ $53/80$)---and drives \textbf{75/80 (93.8\%) strict raw JSON} on pair $\bar{S}_{\text{raw}}$ ($19.8\%$ energy; where $\approx\!2.2\times$ norm-matching over-steers recall to $61.4\%$ and abstention to $2/10$). Because $o_t = S_t^\top q_t$, live decode queries $q_t$ reliably project onto the universal linear-attention sink key axes $U_4$, turning $P_{U_4} q_t$ into a persistent read carrier that emits the off-sink behavioral value direction $(I{-}P_{V_4})\deltaS^\top(P_{U_4} q_t)$ into the residual stream. On generic $\bar{S}_{\text{neutral}}$, task-specific off-WikiText keys in Pure Complement ($(I{-}P_{U_4})\deltaS(I{-}P_{V_4})$, $39.7\%$ energy) also read into $(I{-}P_{V_4})$ ($68/80$ valid JSON, $3/10$ abstention), whereas pair $\bar{S}_{\text{raw}}$ absorbs those task keys into $U_4$, dropping its complement to $0/80$.
+    \item \textbf{Un-normalized raw-energy \& exact \texttt{Rank-8} controls eliminate Haar inflation and separate antagonism from truncation:} The Haar-random cross control projects $\deltaS$ onto both cross blocks $P_{U_{\text{rand}}}\deltaS(I{-}P_{V_{\text{rand}}}) + (I{-}P_{U_{\text{rand}}})\deltaS P_{V_{\text{rand}}}$ of independent Haar-random 4-dim subspaces (expected energy $2\cdot\frac{4\cdot 124}{128^2}\approx 6.05\%$ and expectation $\approx 0.0605\,\deltaS$, so $\sim\!4\times$ Frobenius rescaling amplifies a coherent $\sim\!0.24\,\deltaS$ signal across 960 heads to $31/80$---making $0/80$ for norm-matched $P_{V_4}$ blocks even stronger evidence of orthogonality). Without Frobenius rescaling (fixed $\alpha{=}6.0$), this $6.1\%$-energy Haar-random control ($0.26\times$ norm) drops to \textbf{0/80 (0.0\%)}, and un-normalized \texttt{WikiText-103} Pure Complement---despite holding $39.7\%$ raw energy ($0.54\times$ norm)---fires only \textbf{4/80 (5.0\%)}, whereas un-normalized $P_{U_4}\deltaS(I{-}P_{V_4})$ alone at smaller {\bfseries\boldmath $0.46\times$ norm} fires \textbf{26/80 (32.5\%) strict raw JSON} on $\bar{S}_{\text{raw}}$ ($99.1\%$ recall, $10/10$ abstention) and \textbf{14/80 (17.5\%) valid JSON} ($9/80$ strict raw, $3.5\times$ the complement) on independent $\bar{S}_{\text{neutral}}$. Because $A = P_{U_4}\deltaS(I{-}P_{V_4})$ and $B = (I{-}P_{U_4})\deltaS P_{V_4}$ are mutually orthogonal ($A^\top B = A B^\top = 0$), truncating $A{+}B$ to rank 4 evicts $11\text{--}13\%$ of $A$'s energy ($86.9\%$ kept on $\bar{S}_{\text{raw}}$, $89.0\%$ on $\bar{S}_{\text{neutral}}$); evaluating \textbf{exact un-truncated \texttt{Rank-8} $A{+}B$} (zero eviction, zero rescaling) cleanly separates both effects: on $\bar{S}_{\text{raw}}$ ($0.75\times$ norm), adding exact $B$ on top of intact $A$ still halves JSON emission ({\bfseries\boldmath 26/80 $\to$ 12/80} strict raw, $99.1\%$ recall, $10/10$ abstention), confirming genuine Sink-Value ($P_{V_4}$) antagonism, whereas on $\bar{S}_{\text{neutral}}$ ($0.81\times$ norm), removing rank-4 eviction restores valid JSON relative to \texttt{Rank-4} $A{+}B$ ($0/80 \to 18/80$, $13$ fenced + $5$ strict raw) while still suppressing strict raw emission relative to $A$ alone ($9/80 \to 5/80$). Thus $P_{V_4}$ acts as a stabilizing prose/grounding counterweight against raw Off-Sink-Value format emission, while full \texttt{Rank-4} $\deltaS_{\text{json}}$ balances all four blocks at $80/80$ valid JSON, $98.2\%$ recall, and $10/10$ abstention.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{Causal 4-Block Decomposition of \texttt{Rank-4} $\deltaS_{\text{json}}$ Against Pair-Mean ($\bar{S}_{\text{raw}}$) and Independent \texttt{WikiText-103} ($\bar{S}_{\text{neutral}}$) Sink Bases} ($n{=}80$ routed single-entity queries / 220 facts + 10 traps, $\alpha{=}6.0$; top two groups rank-4 truncated then per-layer Frobenius norm-matched, bottom group \textbf{un-normalized raw energy} with zero rescaling, including un-truncated Rank-8 both-cross-blocks ($A{+}B$) controls; \emph{Energy} is pre-truncation mean per-head fraction of full-rank $\deltaS$ rounded to $0.1\%$, while \emph{Norm} is post-truncation mean per-layer Frobenius ratio vs.\ full \texttt{Rank-4} $\deltaS_{\text{json}}$). Both Sink-Value blocks ($P_{V_4}$) score $0/80$ on both bases, while \textbf{Sink-Key $\times$ Off-Sink-Value} ($P_{U_4}\deltaS(I{-}P_{V_4})$) drives \textbf{80/80 (100.0\%) strict raw JSON} on independent \texttt{WikiText-103} and outperforms higher-energy Pure Complement $3.5\times$ un-normalized ($14/80$ vs.\ $4/80$; $26/80$ on pair vs.\ $0/80$ Haar-random; all arms $0$ factual-query bleeds, $0.95$\,ms synced injection).}
+\label{tab:sinkstate_n80}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Subspace Block ($\alpha{=}6.0$; \texttt{Rank-4} unless noted)} & \textbf{Energy} & \textbf{Norm} & \textbf{Valid JSON} & \textbf{Strict Raw} & \textbf{Fact Recall} & \textbf{Abs.} \\
+\midrule
+Full \texttt{Rank-4} $\deltaS_{\text{json}}$ (baseline steering) & 100.0\% & $1.00\times$ & \textbf{80/80 (100.0\%)} & 53/80 (66.2\%) & 216/220 (98.2\%) & \textbf{10/10} \\
+\midrule
+\multicolumn{7}{l}{\textit{Norm-Matched \texttt{Rank-4}---Pair-Mean Basis $\bar{S}_{\text{raw}}$}} \\
+Pure Sink Core: $P_{U_4}\deltaS P_{V_4}$ & 31.1\% & $1.00\times$ & 0/80 (0.0\%) & 0/80 (0.0\%) & \textbf{218/220 (99.1\%)} & 9/10 \\
+Pure Complement: $(I{-}P_{U_4})\deltaS(I{-}P_{V_4})$ & 24.4\% & $1.00\times$ & 0/80 (0.0\%) & 0/80 (0.0\%) & 206/220 (93.6\%) & 9/10 \\
+Off-Sink-Key $\times$ Sink-Value: $(I{-}P_{U_4})\deltaS P_{V_4}$ & 24.8\% & $1.00\times$ & 0/80 (0.0\%) & 0/80 (0.0\%) & 215/220 (97.7\%) & 6/10 \\
+\textbf{Sink-Key $\times$ Off-Sink-Value: $P_{U_4}\deltaS(I{-}P_{V_4})$} & \textbf{19.8\%} & $1.00\times$ & \textbf{75/80 (93.8\%)} & \textbf{75/80 (93.8\%)} & 135/220 (61.4\%) & 2/10 \\
+Both Cross Terms (pair $\bar{S}_{\text{raw}}$) & 44.5\% & $1.00\times$ & 78/80 (97.5\%) & 76/80 (95.0\%) & 217/220 (98.6\%) & 1/10 \\
+Haar-Random Rank-4 Cross Control (inflated $\sim\!4\times$) & 6.1\% & $1.00\times$ & 31/80 (38.8\%) & 31/80 (38.8\%) & 214/220 (97.3\%) & 4/10 \\
+\midrule
+\multicolumn{7}{l}{\textit{Norm-Matched \texttt{Rank-4}---Independent \texttt{WikiText-103} Basis $\bar{S}_{\text{neutral}}$}} \\
+Pure Sink Core: $P_{U_4}\deltaS P_{V_4}$ & 9.1\% & $1.00\times$ & 0/80 (0.0\%) & 0/80 (0.0\%) & 213/220 (96.8\%) & 7/10 \\
+Pure Complement: $(I{-}P_{U_4})\deltaS(I{-}P_{V_4})$ & 39.7\% & $1.00\times$ & 68/80 (85.0\%) & 52/80 (65.0\%) & 207/220 (94.1\%) & 3/10 \\
+Off-Sink-Key $\times$ Sink-Value: $(I{-}P_{U_4})\deltaS P_{V_4}$ & 29.5\% & $1.00\times$ & 0/80 (0.0\%) & 0/80 (0.0\%) & 214/220 (97.3\%) & 9/10 \\
+\textbf{Sink-Key $\times$ Off-Sink-Value: $P_{U_4}\deltaS(I{-}P_{V_4})$} & \textbf{21.7\%} & $1.00\times$ & \textbf{80/80 (100.0\%)} & \textbf{80/80 (100.0\%)} & 199/220 (90.5\%) & \textbf{10/10} \\
+Both Cross Terms (indep.\ \texttt{WikiText-103} $\bar{S}_{\text{neutral}}$) & 51.2\% & $1.00\times$ & 45/80 (56.2\%) & 0/80 (0.0\%) & \textbf{218/220 (99.1\%)} & 9/10 \\
+\midrule
+\multicolumn{7}{l}{\textit{Un-Normalized Raw-Energy Controls ($\alpha{=}6.0$, Zero Rescaling Inflation)}} \\
+\textbf{Sink-Key $\times$ Off-Sink-Value (pair $\bar{S}_{\text{raw}}$)} & 19.8\% & $0.46\times$ & \textbf{26/80 (32.5\%)} & \textbf{26/80 (32.5\%)} & \textbf{218/220 (99.1\%)} & \textbf{10/10} \\
+Both Cross Terms (pair $\bar{S}_{\text{raw}}$, \texttt{Rank-4} / exact \texttt{Rank-8}) & 44.5\% & $0.70\text{/}0.75\times$ & 18/80 / 12/80 & 18/80 / 12/80 & \textbf{218/220} (both) & 6/10 / \textbf{10/10} \\
+\textbf{Sink-Key $\times$ Off-Sink-Value (indep.\ $\bar{S}_{\text{neutral}}$)} & 21.7\% & $0.46\times$ & \textbf{14/80 (17.5\%)} & \textbf{9/80 (11.2\%)} & \textbf{218/220 (99.1\%)} & 9/10 \\
+Pure Complement (indep.\ $\bar{S}_{\text{neutral}}$, \texttt{Rank-4}) & 39.7\% & $0.54\times$ & 4/80 (5.0\%) & 4/80 (5.0\%) & \textbf{218/220 (99.1\%)} & \textbf{10/10} \\
+Both Cross Terms (indep.\ $\bar{S}_{\text{neutral}}$, \texttt{Rank-4} / exact \texttt{Rank-8}) & 51.2\% & $0.78\text{/}0.81\times$ & 0/80 / 18/80 & 0/80 / 5/80 & 218/220 / 212/220 & 8/10 / \textbf{10/10} \\
+Haar-Random Rank-4 Cross Control (raw energy) & 6.1\% & $0.26\times$ & 0/80 (0.0\%) & 0/80 (0.0\%) & \textbf{218/220 (99.1\%)} & \textbf{10/10} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\paragraph{Mid vs.\ Late Layer Split and Orthogonal Memory Composition.}
+Qualitative layer-band steering probes on Qwen 4 show that despite late DeltaNet layers (\texttt{L28..38}) carrying roughly $2\times$ larger $\|\deltaS\|_F$ than mid layers (mirroring the late-vs-mid norm ratio on \texttt{Qwen3.5-9B} and \texttt{Nemotron-3} in Appendix~\ref{app:steering}, Table~\ref{tab:app_svd_depth}), \textbf{mid layers (\texttt{L12..26}) govern discourse, format, and grounding mode} while \textbf{late layers (\texttt{L28..38}) execute topic-leakage-free surface realization}; multi-topic averaging eliminates mid-layer topic leakage on prose behaviors up to $\alpha{=}5.0$ (and yields $0$ bleeds on \texttt{json} at $\alpha{=}6.0$).
+Composing a $1.97$\,MB \texttt{Rank-4} $\deltaS_{\text{json}}$ cartridge ($\alpha{=}6.0$, $0.95$\,ms synchronized net injection, 0 JSON prompt tokens) orthogonally with our clean \texttt{STUB\_2DUMMY} 30-entity adaptive-routed QSA-10 bank ($n{=}80$ single-entity queries / 220 facts + 10 traps; Table~\ref{tab:steering_dolly}, verbatim samples in Appendix~\ref{app:steering}, Table~\ref{tab:app_qual_samples}) matches an explicit JSON system prompt on format compliance (\textbf{80/80 = 100.0\% valid JSON}, $53/80 = 66.2\%$ strict raw vs.\ $80/80$ and $52/80 = 65.0\%$) while achieving \textbf{216/220 (98.2\%)} fact recall (per-query macro 95\% CI $[95.0\%, 100.0\%]$ vs.\ $209/220 = 95.0\%$ for the explicit prompt and $217/220 = 98.6\%$ unsteered), \textbf{0 bleeds}, and \textbf{10/10 semantic abstention}.
+Because a cached system-prompt header can also be swapped cheaply, $\deltaS$'s practical advantage is zero prompt-token footprint, continuous $\alpha$ strength dialing (bullets $\to$ Markdown table at $\alpha{=}1.5\text{--}4.0$ $\to$ JSON at $\alpha{=}6.0$; even rank-1 at $\sim\!492$\,kB shifts an unseen factual prompt about \texttt{Japan} into a table), and algebraic blending/negation (negating $\deltaS_{\text{antislop}}$ elicits purple prose on command).
+Conversely, on open-ended prose QA without structured KV memory ($n{=}50$ unseen Dolly-15k \texttt{open\_qa}; Appendix Table~\ref{tab:app_dolly50}), domain-mismatched entity pairs score only $0\%$ strict / $2\%$ fenced JSON (\texttt{max\_new}${=}128$, $2\%$ JSON-opening), while QA-matched \texttt{Rank-4} (\texttt{max\_new}${=}512$) tracks full-rank ($30\%$ vs.\ $34\%$ JSON-opening; $14\%$ vs.\ $20\%$ valid \texttt{json.loads()} vs.\ $48\%$ for an explicit prompt), delineating soft open-ended format bias from $100\%$ serialization of structured KV memory.
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{Zero-Prompt-Token JSON Steering via \texttt{Rank-4} $\deltaS_{\text{json}}$ ($1.97$\,MB \texttt{FP16}, $0.95$\,ms synchronized injection)} composed orthogonally over our clean \texttt{STUB\_2DUMMY} 30-entity adaptive-routed QSA-10 bank ($n{=}80$ single-entity queries / 220 facts + 10 traps, \texttt{max\_new}${=}160$; the split-last-token steering prefill harness accounts for the 1-fact baseline difference vs.\ Table~\ref{tab:dossiers30}'s $218/220$). At $\alpha{=}6.0$ with \textbf{0 JSON prompt tokens}, \texttt{Rank-4} $\deltaS_{\text{json}}$ matches an explicit JSON system prompt ($100.0\%$ valid JSON, $66.2\%$ vs.\ $65.0\%$ strict raw) while preserving $98.2\%$ micro-average fact recall (per-query macro $95\%$ bootstrap CI in brackets), $0$ factual-query bleeds, and $10/10$ semantic abstention (counting \texttt{"found": false}; border-gated traps can occasionally echo a dropped-stub or neighbor surname in their refusal text, \S\ref{sec:contrastive}). $^*$Explicit prompt uses $0$\,MB recurrent state but consumes extra prompt tokens.}
+\label{tab:steering_dolly}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Condition (0 JSON Prompt Tokens unless noted)} & \textbf{State} & \textbf{Valid JSON} & \textbf{Strict Raw JSON} & \textbf{Fact Recall [95\% CI]} & \textbf{Bleeds / Abs.} \\
+\midrule
+Baseline (QSA-10 \texttt{STUB\_2DUMMY}, no $\deltaS$) & 0\,MB     & 0/80 (0.0\%)   & 0/80 (0.0\%)   & \textbf{217/220 (98.6\%)} [95.4, 100.0] & 0 / 10/10 \\
+Explicit JSON System Prompt (\texttt{sys\_prompt})     & 0\,MB$^*$ & \textbf{80/80 (100.0\%)} & 52/80 (65.0\%) & 209/220 (95.0\%) [87.5, 98.8]  & 0 / 10/10 \\
+\texttt{Rank-4} $\deltaS_{\text{json}}$ ($\alpha{=}4.0$) & 1.97\,MB & 61/80 (76.2\%) & 18/80 (22.5\%) & 214/220 (97.3\%) [93.8, 99.6]  & 0 / 10/10 \\
+\texttt{Rank-4} $\deltaS_{\text{json}}$ ($\alpha{=}6.0$) & 1.97\,MB & \textbf{80/80 (100.0\%)} & \textbf{53/80 (66.2\%)} & 216/220 (98.2\%) [95.0, 100.0] & 0 / 10/10 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ============================================================================
+% 6. BENCHMARKS & EVALUATION
+% ============================================================================
+\section{Standardized Benchmarks and Evaluation}
+\label{sec:eval}
+
+We evaluate standardized RULER~\cite{ruler} and NoLiMa-Hard~\cite{nolima} benchmarks ($n{=}25$ per cell) on \texttt{Qwen4-35B-A3B-FP8} against Stock sequential inference, slot-matched external dense RAG (\texttt{ExtRAG-2k}: \texttt{Qwen3-Embedding-0.6B}~\cite{qwen3_embedding} retrieving top-8 of the shared word-estimated 2,048-token-target RULER chunks into sequential Qwen 4 using Stock's user-turn template---causing numbered \texttt{cwe} word lists to expand well past 2k tokens/chunk, matching Stock's $\sim\!30$\,s prefill on \texttt{cwe@16k}), and fine-chunk external RAG controls (\texttt{ExtRAG-256} and lexical Okapi \texttt{BM25-256}~\cite{bm25}: $\le\!192$-word [$\sim\!256$-token-target] passages, budget-matched top-56 $\approx 8.5\text{--}10.8\text{k}$ tokens on NIAH/QA [expanding to $\sim\!580$ tokens/passage on numbered \texttt{cwe} lists], eliminating chunk dilution and \texttt{cwe} truncation).
+Three findings stand out from Tables~\ref{tab:ruler}--\ref{tab:rag_granularity} and Figure~\ref{fig:scaling}:
+\begin{enumerate}
+    \item \textbf{End-to-end online speedup and flat VRAM/decode:} Counting \emph{all} online stages---zero-context query prefill + GPU index scan + window mount + mounted query prefill---\texttt{QSA-Paged} achieves \textbf{0.51--0.53\,s end-to-end TTFT} at 64k ($0.33\text{--}0.34$\,s retrieval+mount), running {\bfseries\boldmath $17\text{--}20\times$ faster end-to-end} ($26\text{--}31\times$ faster retrieval+mount) than \texttt{ExtRAG-2k} ($8.91\text{--}10.16$\,s), {\bfseries\boldmath $\sim\!10\text{--}13\times$ faster end-to-end} than budget-matched fine-chunk (top-56) \texttt{ExtRAG-256} ($5.11\text{--}6.47$\,s) and \texttt{BM25-256} ($6.05\text{--}6.66$\,s; smaller \texttt{top-k} such as $5\text{--}10$ would lower single-hop RAG prefill at a recall/generality tradeoff), and {\bfseries\boldmath $103\text{--}129\times$ faster} than Stock ($54.8\text{--}66.0$\,s), while keeping peak VRAM flat ($59.1$\,GB decimal SI [$55.0$\,GiB] vs.\ Stock $61.1\text{--}61.9$\,GB [$56.9\text{--}57.6$\,GiB] single-cache at 64k) and decode flat ($15.4\text{--}16.8$\,tok/s vs.\ Stock $15.6 \to 9.8$\,tok/s). Offline cartridge encoding ($35\text{--}42$\,s at 64k vs.\ $4.5\text{--}5.0$\,s for dense embedding) breaks even after $\sim\!1$ query vs.\ Stock and $\sim\!6\text{--}7$ queries vs.\ \texttt{ExtRAG-256}/\texttt{BM25-256}.
+    \item \textbf{Granularity ablation (Table~\ref{tab:rag_granularity}):} At matched 2,048-token chunk size, \texttt{QSA-Paged}'s 4-token micro-block late-interaction indexer avoids single-vector dilution ($+48.0$\,pp on \texttt{niah\_single\_2@64k}; $+12.0$\,pp, paired McNemar exact $p{=}0.25$ on \texttt{qa\_1@64k}). Fine-chunking external RAG to $\le\!192$-word ($\sim\!256$-token-target) passages closes the single-hop accuracy gap (\texttt{ExtRAG-256}: $0.96$ NIAH, $1.00$ SQuAD; \texttt{BM25-256}: $1.00$ NIAH, $0.92$ SQuAD), but external text RAG still pays $5.1\text{--}6.7$\,s of online LLM text re-prefill over the retrieved passages on every query.
+    \item \textbf{Division-of-labor boundaries (\texttt{vt}, \texttt{cwe}, \texttt{qa\_2}, \texttt{NoLiMa-Hard}):} Removing the 64-token output cap (\texttt{max\_new}${=}192$) doubles \texttt{QSA-Direct} on global frequency counting \texttt{cwe@64k} ($0.35 \to 0.70$ vs.\ \texttt{QSA-Paged} $0.14$), validating that dense global aggregation requires direct mounting rather than sparse top-48 selection. On 2-hop \texttt{qa\_2@64k}, \texttt{QSA-Direct} ties Stock ($0.72$), whereas a preliminary naive 2-pass bridge-extraction paging test under \texttt{effort=off} slightly degraded \texttt{QSA-Paged} ($0.44 \to 0.40$, \texttt{WinRec} $0.32 \to 0.22$, retrieval+mount latency $317 \to 600$\,ms, excluding the 48-token hop-1 bridge decode and final query prefill). Finally, on \texttt{NoLiMa-Hard@16k} ($n{=}25$), \texttt{QSA-Paged} matches \texttt{QSA-Direct} exactly under both \texttt{effort=off} ($0.00$ despite $0.92$ \texttt{WinRec}) and \texttt{effort=low} (\textbf{0.24 vs.\ 0.24}, at the cost of $\sim\!204$ reasoning tokens / $\sim\!12.3$\,s decode), while symmetric \texttt{effort=low} on sequential 30-DeltaNet models climbs higher (\texttt{Stock} $0.64$, \texttt{ExtRAG-2k} $0.68$)---cleanly isolating test-time CoT recovery ($0.00 \to 0.24$) from sequential recurrent-state associative priming ($0.24 \to 0.64$). A matched-prompt control ($n{=}25$) rules out the chat-template role/abstention difference (\S\ref{sec:conventions}) as the sole cause of the Stock vs.\ QSA gap: giving \texttt{QSA-Direct} Stock's exact user-turn template still yields $0/25$ ($0.00$) under \texttt{effort=off} (and drops \texttt{effort=low} from $0.24$ to $1/25 = 0.04$), while giving \texttt{Stock} QSA's system+abstention template under \texttt{effort=off} halves Stock's score from $0.24$ to $3/25$ ($0.12$) yet still exceeds \texttt{QSA-Direct}'s $0.00$ (\texttt{effort=low} was cross-checked only in the \texttt{QSA-Direct} $\to$ user-turn direction).
+\end{enumerate}
+
+\input{figures/fig5_scaling.tex}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.88}
+\captionsetup{font=footnotesize,skip=2pt}
+\caption{\textbf{Standardized Division-of-Labor Map ($n{=}25$ per cell):} RULER and NoLiMa-Hard on \texttt{Qwen4-35B-A3B-FP8} (\texttt{effort=off} unless noted; \texttt{QSA-10} mounts context in the system turn with an abstention clause while \texttt{Stock}/\texttt{ExtRAG-2k} use the user turn, \S\ref{sec:conventions}), comparing the full-context sequential ceiling (\texttt{Stock}) against external-memory retrieval (\texttt{ExtRAG-2k} vs.\ \texttt{QSA-Dir/Pag}). \textbf{E2E TTFT (s)} reports consistent end-to-end online TTFT (for \texttt{QSA-Pag}: zero-context query + scan + mount + query prefill; excluding one-time offline indexing/encoding for both \texttt{ExtRAG-2k} [$1.1\text{--}4.8$\,s] and \texttt{QSA-Pag} [$8.4\text{--}41.9$\,s]). \texttt{WinRec} measures post-padding ($\pm 1$ neighbor) mounted window recall ($\ge 50\%$ overlap across all gold spans; `--' indicates unlogged 16k QA runs or non-span \texttt{cwe} word counting; \texttt{qa\_1@64k} \texttt{QSA-Pag} $0.96 > \texttt{WinRec}\,0.92$ reflects $<\!50\%$ partial gold-span overlap or parametric SQuAD recall). \texttt{vt} and \texttt{cwe} rows use expanded \texttt{max\_new}${=}192$ across all four methods (removing 64-token list truncation; numbered \texttt{cwe} word lists expand word-estimated chunks to $\sim\!39.1\text{k}$ and $\sim\!78.9\text{k}$ total tokens at 16k/64k nominal targets, explaining \texttt{ExtRAG-2k}'s $\sim\!30$\,s \texttt{cwe} prefill). At $n{=}25$, binomial 95\% CIs span roughly $\pm 10\text{--}20$\,pp on intermediate accuracies (exact per-cell CIs in the companion repository's JSON logs).}
+\label{tab:ruler}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc c rrr}
+\toprule
+ & & & & & & \multicolumn{3}{c}{\textbf{E2E Online TTFT (s)}} \\
+\cmidrule(lr){7-9}
+{\bfseries\boldmath Task @ Len ($n{=}25$)} & \textbf{Stock} & \textbf{ExtRAG-2k} & \textbf{QSA-Dir} & \textbf{QSA-Pag} & \textbf{WinRec} & \textbf{Stk} & \textbf{RAG} & \textbf{Pag} \\
+\midrule
+\multicolumn{9}{l}{\textit{Episodic Lookup (0-DeltaNet Excels)}} \\
+\texttt{niah\_single\_2}@16k   & \textbf{1.00} & 0.88 & \textbf{1.00} & \textbf{1.00} & 1.00 & 9.29 & 8.30 & \textbf{0.46} \\
+\texttt{niah\_single\_2}@64k   & \textbf{1.00} & 0.52 & \textbf{1.00} & \textbf{1.00} & 1.00 & 54.82 & 8.91 & \textbf{0.53} \\
+\texttt{qa\_1} (SQuAD)@16k     & \textbf{0.96} & \textbf{0.96} & 0.92 & \textbf{0.96} & --   & 10.81 & 9.44 & \textbf{0.46} \\
+\texttt{qa\_1} (SQuAD)@64k     & \textbf{1.00} & 0.84 & 0.92 & 0.96 & 0.92 & 65.96 & 10.16 & \textbf{0.51} \\
+\texttt{qa\_2} (HotpotQA)@16k  & \textbf{0.72} & \textbf{0.72} & 0.68 & 0.68 & --   & 11.88 & 10.49 & \textbf{0.44} \\
+\texttt{qa\_2} (HotpotQA)@64k  & \textbf{0.72} & 0.44 & \textbf{0.72} & 0.44 & 0.32 & 75.93 & 11.40 & \textbf{0.54} \\
+\midrule
+\multicolumn{9}{l}{\textit{Division-of-Labor Boundaries (Template Collision, Multi-Hop Tracking, Counting, Associative Bridging)}} \\
+\texttt{niah\_multikey\_2}@16k & \textbf{1.00} & 0.96 & 0.96 & \textbf{1.00} & 1.00 & 9.47 & 8.56 & \textbf{0.46} \\
+\texttt{niah\_multikey\_2}@64k & \textbf{1.00} & 0.32 & 0.52 & 0.32 & 0.40 & 56.03 & 9.36 & \textbf{0.51} \\
+\texttt{vt} (4-hop, 192 tok)@16k & \textbf{0.94} & 0.81 & 0.39 & 0.46 & 0.98 & 9.61 & 8.41 & \textbf{0.47} \\
+\texttt{vt} (4-hop, 192 tok)@64k & \textbf{0.92} & 0.38 & 0.36 & 0.22 & 0.41 & 55.18 & 8.90 & \textbf{0.54} \\
+\texttt{cwe} (192 tok)@16k       & \textbf{1.00} & \textbf{1.00} & 0.53 & 0.61 & --   & 30.12 & 30.02 & \textbf{0.44} \\
+\texttt{cwe} (192 tok)@64k       & \textbf{1.00} & \textbf{1.00} & 0.70 & 0.14 & --   & 80.71 & 30.66 & \textbf{0.47} \\
+\texttt{NoLiMa-Hard}@16k (\texttt{effort=off}) & \textbf{0.24} & \textbf{0.24} & 0.00 & 0.00 & 0.92 & 10.10 & 9.97 & \textbf{0.41} \\
+\texttt{NoLiMa-Hard}@16k (\texttt{effort=low}) & 0.64 & \textbf{0.68} & 0.24 & 0.24 & 0.92 & 10.45 & 10.43 & \textbf{0.41} \\
+\texttt{NoLiMa-Hard}@64k (\texttt{effort=off}) & \textbf{0.12} & 0.08 & 0.00 & 0.00 & 0.40 & 62.41 & 10.15 & \textbf{0.47} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.88}
+\captionsetup{font=footnotesize,skip=2pt}
+\caption{\textbf{External RAG Granularity Control at 64k ($n{=}25$, \texttt{Qwen4-35B-A3B-FP8}):} Slot-matched 2,048-token dense RAG (\texttt{ExtRAG-2k}) vs.\ fine-chunk $\le\!192$-word ($\sim\!256$-token-target) dense (\texttt{ExtRAG-256}) and lexical (\texttt{BM25-256}) RAG (top-56 passages: $\sim\!8.5\text{--}10.8\text{k}$ tok on NIAH/QA vs.\ \texttt{QSA-Paged}'s $15.3\text{k}$ budget; $\sim\!32.0\text{--}32.9\text{k}$ on \texttt{cwe} [numbered lists tokenize to $\sim\!580$ tok/passage, $78.9\text{k}$ total] vs.\ $11.2\text{k}$; smaller \texttt{top-k} such as $5\text{--}10$ trades recall/generality for lower single-hop prefill) vs.\ \texttt{QSA-Paged} (ours). Fine chunking removes \texttt{ExtRAG-2k}'s NIAH dilution ($0.52 \to 0.96\text{--}1.00$; \texttt{ExtRAG-256} \texttt{cwe} $0.996 \to 1.00$), but external text RAG still pays $5.1\text{--}6.7$\,s of online re-prefill, leaving \texttt{QSA-Paged} {\bfseries\boldmath $\sim\!10\text{--}13\times$ faster end-to-end} under eager prefill with 0 external embedder.}
+\label{tab:rag_granularity}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{\texttt{niah\_single\_2}@64k}} & \multicolumn{2}{c}{\textbf{\texttt{qa\_1} (SQuAD)@64k}} & \multicolumn{2}{c}{\textbf{\texttt{cwe}@64k (192 tok)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\textbf{Method (Offline Index Time @ 64k)} & \textbf{Score} & \textbf{E2E TTFT} & \textbf{Score} & \textbf{E2E TTFT} & \textbf{Score} & \textbf{E2E TTFT} \\
+\midrule
+\texttt{ExtRAG-2k} (\texttt{Qwen3-Emb-0.6B}, $2.1\text{--}4.8$\,s off.) & 0.52 & 8.91\,s & 0.84 & 10.16\,s & \textbf{1.00} & 30.66\,s \\
+\texttt{ExtRAG-256} (\texttt{Qwen3-Emb-0.6B}, $4.5\text{--}5.0$\,s off.) & 0.96 & 5.11\,s & \textbf{1.00} & 6.47\,s & \textbf{1.00} & 24.12\,s \\
+\texttt{BM25-256} (lexical Okapi BM25, $0.01$\,s off.) & \textbf{1.00} & 6.05\,s & 0.92 & 6.66\,s & 0.99 & 23.29\,s \\
+\textbf{\texttt{QSA-Paged} (Ours, 0 embedder, $34.9\text{--}41.9$\,s off.)} & \textbf{1.00} & \textbf{0.53\,s} & 0.96 & \textbf{0.51\,s} & 0.14 & \textbf{0.47\,s} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\clearpage
+% ============================================================================
+% 7. DISCUSSION, LIMITATIONS & CONCLUSION
+% ============================================================================
+\section{Discussion, Limitations, and Conclusion}
+\label{sec:conclusion}
+
+\paragraph{Limitations.}
+(1) \emph{Offline encoding, serving harness, and hardware:} Pre-encoding \texttt{INT4-g64} QSA cartridges requires $35\text{--}42$\,s at 64k ($32.3$\,min at $3.2\text{M}$) and $6.08\,\text{GB}/10^6$ tokens ($8.64\,\text{GB}/10^6$ with uncompressed host \texttt{idx\_k}), making cartridges advantageous only when corpora are queried repeatedly ($\ge 6\text{--}7$ queries vs.\ budget-matched top-56 \texttt{ExtRAG-256}/\texttt{BM25-256}, $\ge 1$ query vs.\ Stock; retrieving smaller \texttt{top-k} such as $5\text{--}10$ passages reduces single-hop external RAG prefill latency at a recall/generality tradeoff). All timings were measured on a unified-memory NVIDIA GB10 using unbatched eager HuggingFace \texttt{step}${=}1024$ prefill loops rather than a fused-kernel serving engine (vLLM~\cite{vllm}/SGLang~\cite{sglang}); discrete-GPU PCIe/NVMe streaming overheads and a \texttt{BM25-256 + QSA-10 KV} hybrid baseline also remain to be measured directly.
+(2) \emph{Architectural scope and sample sizes:} Beyond-native paging was evaluated on one sparse-indexed backbone (\texttt{Qwen4-35B-A3B-FP8}, due to 128\,GB memory constraints; BF16 controls on \texttt{Qwen3.5-9B}, \texttt{Nemotron-3-Nano-4B}, and \texttt{Mistral-7B} confirm key drift, template collapse, and low-rank SVD are not FP8 artifacts), and our 3.2M sweep evaluates unique-entity needles without a 3.2M BM25/dense-RAG baseline; small-$n$ cells ($n{=}10\text{--}25$) carry overlapping confidence intervals on modest gaps (e.g., \texttt{qa\_1@64k}).
+(3) \emph{Multi-hop, counting, and associative boundaries:} Single-shot zero-context paging cannot score unseen intermediate variables (\texttt{vt}) or dense global counts (\texttt{cwe}, where direct mounting recovers $0.70$), and naive \texttt{effort=off} 2-pass bridge extraction slightly degraded \texttt{qa\_2@64k} ($0.44 \to 0.40$); on \texttt{NoLiMa-Hard}, 0-DeltaNet trails sequential recurrence under symmetric \texttt{effort=low} ($0.24$ vs.\ $0.64$).
+(4) \emph{Schema specificity and stub boundaries:} \texttt{STUB\_2DUMMY}, \texttt{STUB\_ORDINAL}, and schema-matched null calibration queries require knowing the document template and tuned routing thresholds ($3.5$, $1.75$), fail on unrouted $N{=}30$ co-mounting ($8.5\%$) and dense-GDN \texttt{Qwen3.5-9B} ($10/30 \to 2/30$), and leave a faint dropped-stub surname trace on border-gated absent queries.
+(5) \emph{Steering scope and safety:} \texttt{Rank-4} $\deltaS_{\text{json}}$ achieves $100\%$ schema-free JSON over structured QSA memory but acts only as a weak soft prior on unconstrained Dolly-15k prose ($14\%$ valid / $30\%$ JSON-opening; $2\%$ valid [$0\%$ strict] / $2\%$ JSON-opening when domain-mismatched), and quantitative steering was only benchmarked on Qwen 4. Because latent state injection can override prompt-level formatting instructions without visible prompt tokens, production deployments should gate state-cartridge access symmetrically with system-prompt privileges.
+
+\paragraph{Looking Ahead and Preliminary Observations.}
+Decoupling episodic memory from global mode points to co-designed hybrid architectures and inference primitives: training sparse-attention indexers with multi-document contrastive objectives to eliminate template collapse natively; pairing sparse KV banks with explicitly low-rank recurrent mode registers; targeting the \textbf{Sink-Key $\times$ Off-Sink-Value} cross-subspace directly for interpretable per-turn control; and exploring specialized dropped encode-time tokens (\texttt{<tool\_response>}, \texttt{<|object\_ref\_start|>}, \texttt{<|box\_start|>}) as lightweight structural primers for KV key manifolds.
+
+Separately, during internal exploratory stress tests on a heterogeneous 103k document+codebase cache containing refusal-priming text, we observed an intriguing edge-case inhibitory circuit in which mid-layer Gated DeltaNet (\texttt{L12}) overrode intact QSA retrieval (\texttt{L27}/\texttt{L31} locking onto a tail needle with $53/53$ indexer hits) to trigger false abstention ($0/4$, analogous to inhibitory suppression circuits~\cite{copy_suppression,refusal_direction}), rescued by scaling a single recurrent state ($S_{\text{L12}} \leftarrow 0.25\,S_{\text{L12}}$, lifting $11/16 \to 16/16$ at \texttt{max\_new}${=}64$ and $12/16 \to 16/16$ uncapped) or injecting $+4.0\,\deltaS_{\text{grounded}}$ into \texttt{L12}.
+However, this veto did not reproduce across 11 diverse 96k control haystacks (9 public corpora---\texttt{WikiText-103} [$\times 6$], \texttt{GSM8K}~\cite{gsm8k}, \texttt{transformers} Python source [$\times 2$]---plus 2 synthetic refusal-priming haystacks; $0/53$ Stock false abstentions, tied at $199/212$ facts for $S_{\text{L12}}\times 0.25$, and $0/20$ under strong negative $\deltaS_{\text{grounded}}$ injection on 16k \texttt{WikiText-103}; on RULER+NoLiMa, $S_{\text{L12}}\times 0.25$ tied or improved all $14/14$ \texttt{effort=off} cells [$+0.7$\,pp mean] while dropping $16$\,pp under \texttt{effort=low} on \texttt{NoLiMa-Hard@16k}).
+Characterizing when real-world heterogeneous contexts trigger inhibitory recurrent-state vetoes---and building reproducible public benchmarks that isolate them---remains an open direction for future work.
+
+\paragraph{Conclusion.}
+Sparse-indexed hybrid attention--recurrence LLMs naturally separate \emph{position-free episodic memory} (sparse attention) from \emph{low-rank global mode} (recurrence).
+Exploiting this decoupling yields training-free beyond-native memory cartridges (evaluated up to $3.2\text{M}$ tokens, $>3\times$ native; $\sim\!10\text{--}13\times$ faster online than budget-matched fine-chunk RAG under eager prefill) and zero-training mitigations for identical-template bleed evaluated across four architectures (rescuing Qwen 4 and Mistral-7B, with marginal/negative effects on Nemotron-3 and Qwen3.5-9B).
+Orthogonally, $1.97$\,MB \texttt{Rank-4} state cartridges turn the idle recurrent pathway into a zero-token mode-control lane operating through a directional sink-key cross-subspace circuit.
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+
+\input{appendix}
+
+\end{document}

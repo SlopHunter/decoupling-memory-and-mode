@@ -1,0 +1,12 @@
+torch>=2.5.0
+transformers>=5.26.0
+accelerate
+datasets
+huggingface_hub
+numpy
+scipy
+tqdm
+safetensors
+sentencepiece
+protobuf
+einops

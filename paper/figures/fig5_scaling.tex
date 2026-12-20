@@ -1,0 +1,85 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[baseline=(axA.south)]
+\begin{axis}[
+    name=axA,
+    width=0.45\textwidth,
+    height=4.0cm,
+    xmode=log,
+    ymode=log,
+    log basis x=10,
+    log basis y=10,
+    xlabel={Context Length (Tokens)},
+    ylabel={End-to-End Online TTFT (s)},
+    xlabel style={font=\scriptsize},
+    ylabel style={font=\scriptsize},
+    xtick={16000, 64000, 512000, 1000000, 3200000},
+    xticklabels={16k, 64k, \hspace{-5pt}512k, \hspace{4pt}1M, 3.2M},
+    xticklabel style={font=\scriptsize},
+    yticklabel style={font=\scriptsize},
+    xmin=12000, xmax=4200000,
+    ymin=0.20, ymax=600,
+    grid=major,
+    grid style={dashed, gray!35},
+    legend style={at={(0.98,0.97)}, anchor=north east, legend columns=1, font=\tiny, draw=black!30, fill=white, cells={anchor=west}},
+    title={\footnotesize (a) End-to-End Online TTFT (16k $\to$ 3.2M)},
+    title style={font=\footnotesize\bfseries, yshift=-3pt},
+]
+\addplot[very thick, red!75!black, mark=square*, mark size=2pt] coordinates {
+    (16384, 9.29) (65536, 54.82) (103300, 158.2)
+};
+\addplot[very thick, orange!80!black, dashed, mark=triangle*, mark size=2pt, mark options={solid}] coordinates {
+    (16384, 8.30) (65536, 8.91)
+};
+\addplot[only marks, purple!75!black, mark=diamond*, mark size=2.3pt] coordinates {
+    (65536, 5.11)
+};
+\addplot[very thick, blue!70!black, mark=*, mark size=2pt] coordinates {
+    (16384, 0.46) (65536, 0.53) (512000, 0.84) (999424, 0.88) (2000896, 1.25) (3198976, 1.33)
+};
+\legend{Stock Sequential, \texttt{ExtRAG-2k} (online), \texttt{ExtRAG-256} (64k), \texttt{QSA-Paged} (ours)}
+\draw[dotted, black!60, thick] (axis cs:1048576, 0.20) -- (axis cs:1048576, 600);
+\node[font=\tiny, rotate=90, anchor=south west, text=black!65, fill=white, inner sep=1pt] at (axis cs:1048576, 1.45) {1M limit};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[baseline=(axB.south)]
+\begin{axis}[
+    name=axB,
+    width=0.45\textwidth,
+    height=4.0cm,
+    xmode=log,
+    log basis x=10,
+    xlabel={Context Length (Tokens)},
+    ylabel={Decode Speed (tok/s)},
+    xlabel style={font=\scriptsize},
+    ylabel style={font=\scriptsize},
+    xtick={16000, 64000, 512000, 1000000, 3200000},
+    xticklabels={16k, 64k, \hspace{-5pt}512k, \hspace{4pt}1M, 3.2M},
+    xticklabel style={font=\scriptsize},
+    yticklabel style={font=\scriptsize},
+    xmin=12000, xmax=4200000,
+    ymin=0, ymax=21,
+    grid=major,
+    grid style={dashed, gray!35},
+    legend style={at={(0.03,0.04)}, anchor=south west, legend columns=1, font=\tiny, draw=black!30, fill=white, cells={anchor=west}},
+    title={\footnotesize (b) Flat Decode Throughput vs.\ Stock Decay},
+    title style={font=\footnotesize\bfseries, yshift=-3pt},
+]
+\addplot[very thick, red!75!black, mark=square*, mark size=2pt] coordinates {
+    (16384, 15.6) (65536, 9.8) (103300, 7.2)
+};
+\addplot[very thick, teal!70!black, dashed, mark=diamond*, mark size=2pt, mark options={solid}] coordinates {
+    (100600, 7.4) (202700, 4.5) (352600, 2.9) (502100, 2.1)
+};
+\addplot[very thick, blue!70!black, mark=*, mark size=2pt] coordinates {
+    (16384, 16.6) (65536, 15.5) (512000, 15.0) (999424, 15.1) (2000896, 15.0) (3198976, 14.9)
+};
+\legend{Stock, \texttt{QSA-Direct}, \texttt{QSA-Paged}}
+\draw[dotted, black!60, thick] (axis cs:1048576, 0) -- (axis cs:1048576, 21);
+\node[font=\tiny, rotate=90, anchor=south, text=black!65, fill=white, inner sep=1pt] at (axis cs:1048576, 7.5) {1M native limit};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{End-to-End Online TTFT and Decode Throughput Scaling ($16\text{k} \to 3.2\text{M}$, \S\ref{sec:qsa_memory}, \S\ref{sec:eval}).} (a) Full end-to-end online TTFT (zero-context query prefill + index scan + window mount + mounted query prefill) for \texttt{QSA-Paged} scales smoothly from $0.46$\,s at 16k and $0.53$\,s at 64k to $1.33$\,s at $3.2\text{M}$ tokens ($>3\times$ Qwen 4's native 1M limit), running $16.8\times$ faster end-to-end than \texttt{ExtRAG-2k}, $9.6\times$ faster than budget-matched \texttt{ExtRAG-256} ($5.11$\,s on NIAH@64k), and $103\times$ faster than Stock at 64k ($158.2$\,s at 103.3k includes $157.8$\,s context prefill + $0.4$\,s query prefill; one-time offline encoding excluded). (b) Because only top-48 windows ($\sim\!18\text{k}$ tokens) are mounted, decode throughput remains flat at $14.9\text{--}16.6$\,tok/s across $16\text{k} \to 3.2\text{M}$ tokens ($65.35$\,GB decimal SI / $60.86$\,GiB peak VRAM at $3.2\text{M}$), avoiding both Stock's $15.6 \to 7.2$\,tok/s decay and unpaged direct-mount slowdown ($7.4 \to 2.1$\,tok/s at 502k).}
+\label{fig:scaling}
+\end{figure}

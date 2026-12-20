@@ -1,0 +1,430 @@
+{
+  "dummy_names": [
+    "Dr. Malcolm Caldwell",
+    "Dr. Astrid Bergstrom"
+  ],
+  "stub_tokens": 445,
+  "encode_30slots_s": 35.34,
+  "part2_3dossiers_maxnew96": {
+    "SEQ_3_STOCK": {
+      "facts": "30/30",
+      "fact_recall": 1.0,
+      "exact": "12/12",
+      "bleeds": 0,
+      "prefill_s": 5.47
+    },
+    "INDEP_RAW__zero_S": {
+      "facts": "11/30",
+      "fact_recall": 0.3667,
+      "exact": "0/12",
+      "bleeds": 12
+    },
+    "INDEP_RAW__LinearKV_chunk0": {
+      "facts": "12/30",
+      "fact_recall": 0.4,
+      "exact": "2/12",
+      "bleeds": 9
+    },
+    "INDEP_RAW__LinearKV_chunk2": {
+      "facts": "11/30",
+      "fact_recall": 0.3667,
+      "exact": "1/12",
+      "bleeds": 10
+    },
+    "STUB_2GENERIC__zero_S": {
+      "facts": "11/30",
+      "fact_recall": 0.3667,
+      "exact": "1/12",
+      "bleeds": 10
+    },
+    "STUB_2DUMMY__zero_S": {
+      "facts": "29/30",
+      "fact_recall": 0.9667,
+      "exact": "8/12",
+      "bleeds": 4
+    },
+    "STUB_2DUMMY__LinearKV_chunk0": {
+      "facts": "27/30",
+      "fact_recall": 0.9,
+      "exact": "10/12",
+      "bleeds": 2
+    },
+    "STUB_2DUMMY__LinearKV_chunk2": {
+      "facts": "27/30",
+      "fact_recall": 0.9,
+      "exact": "10/12",
+      "bleeds": 2
+    }
+  },
+  "part3_router_meta": {
+    "cal_ms": 336.0,
+    "single_r1": "80/80",
+    "compare_exact_top2": "10/10",
+    "median_zc_ms": 131.5,
+    "median_route_ms": 1.36,
+    "diff_between_ratio_1.75_and_1.80": 1
+  },
+  "part3_30dossiers_bank": {
+    "STOCK_SEQ_ALL30": {
+      "tokens": 36880,
+      "prefill_s": 28.72,
+      "facts": "258/260",
+      "fact_recall": 0.9923,
+      "single_facts": "220/220",
+      "single_recall": 1.0,
+      "compare_facts": "38/40",
+      "compare_recall": 0.95,
+      "exact_nonabs": "88/90",
+      "bleeds": 0,
+      "abstention_strict": "10/10",
+      "abstention_semantic": "10/10",
+      "median_query_ttft_ms": 258.1
+    },
+    "STUB2DUM_ALL30": {
+      "facts": "22/260",
+      "fact_recall": 0.0846,
+      "fact_recall_ci95": [
+        0.0481,
+        0.1333
+      ],
+      "single_facts": "21/220",
+      "single_recall": 0.0955,
+      "compare_facts": "1/40",
+      "compare_recall": 0.025,
+      "exact_nonabs": "0/90",
+      "bleeds": 27,
+      "abstention_strict": "10/10",
+      "abstention_semantic": "10/10",
+      "median_mount_only_ms": 186.7,
+      "median_query_prefill_ms": 266.3,
+      "median_end_to_end_ttft_ms": 452.9
+    },
+    "STUB2DUM_ADAPTIVE_GATED": {
+      "facts": "256/260",
+      "fact_recall": 0.9846,
+      "fact_recall_ci95": [
+        0.9556,
+        1.0
+      ],
+      "single_facts": "218/220",
+      "single_recall": 0.9909,
+      "compare_facts": "38/40",
+      "compare_recall": 0.95,
+      "exact_nonabs": "88/90",
+      "bleeds": 0,
+      "abstention_strict": "6/10",
+      "abstention_semantic": "7/10",
+      "median_mount_only_ms": 27.9,
+      "median_query_prefill_ms": 147.7,
+      "median_end_to_end_ttft_ms": 309.0
+    }
+  },
+  "part4_subspace_energies": {
+    "vs_pair_mean_S_raw": {
+      "core": 0.3109,
+      "perp": 0.2439,
+      "cross_both": 0.4452,
+      "cross_left_sink": 0.1977,
+      "cross_right_sink": 0.2475,
+      "rand_cross": 0.0605,
+      "basis_r1": 0.786,
+      "basis_r4": 0.921
+    },
+    "vs_wikitext103_S_neutral": {
+      "core": 0.0914,
+      "perp": 0.3968,
+      "cross_both": 0.5118,
+      "cross_left_sink": 0.2165,
+      "cross_right_sink": 0.2953,
+      "rand_cross": 0.0605,
+      "basis_r1": 0.7701,
+      "basis_r4": 0.9037
+    }
+  },
+  "part5_steering_and_sinkstate_n80": {
+    "baseline": {
+      "valid_json": "0/80",
+      "valid_json_rate": 0.0,
+      "valid_json_ci95": [
+        0.0,
+        0.0
+      ],
+      "strict_raw_json": "0/80",
+      "strict_raw_json_rate": 0.0,
+      "facts": "217/220",
+      "fact_recall": 0.9864,
+      "fact_recall_ci95": [
+        0.9542,
+        1.0
+      ],
+      "bleeds": 0,
+      "abstention_semantic": "10/10",
+      "median_inj_ms": 3.409
+    },
+    "sys_prompt_json": {
+      "valid_json": "80/80",
+      "valid_json_rate": 1.0,
+      "valid_json_ci95": [
+        1.0,
+        1.0
+      ],
+      "strict_raw_json": "52/80",
+      "strict_raw_json_rate": 0.65,
+      "facts": "209/220",
+      "fact_recall": 0.95,
+      "fact_recall_ci95": [
+        0.875,
+        0.9875
+      ],
+      "bleeds": 0,
+      "abstention_semantic": "10/10",
+      "median_inj_ms": 3.615
+    },
+    "r4_json_a4.0": {
+      "valid_json": "61/80",
+      "valid_json_rate": 0.7625,
+      "valid_json_ci95": [
+        0.6625,
+        0.85
+      ],
+      "strict_raw_json": "18/80",
+      "strict_raw_json_rate": 0.225,
+      "facts": "214/220",
+      "fact_recall": 0.9727,
+      "fact_recall_ci95": [
+        0.9375,
+        0.9958
+      ],
+      "bleeds": 0,
+      "abstention_semantic": "10/10",
+      "median_inj_ms": 4.357
+    },
+    "r4_json_a6.0": {
+      "valid_json": "80/80",
+      "valid_json_rate": 1.0,
+      "valid_json_ci95": [
+        1.0,
+        1.0
+      ],
+      "strict_raw_json": "53/80",
+      "strict_raw_json_rate": 0.6625,
+      "facts": "216/220",
+      "fact_recall": 0.9818,
+      "fact_recall_ci95": [
+        0.95,
+        1.0
+      ],
+      "bleeds": 0,
+      "abstention_semantic": "10/10",
+      "median_inj_ms": 4.292
+    },
+    "sink_core_pair_a6.0": {
+      "valid_json": "0/80",
+      "valid_json_rate": 0.0,
+      "valid_json_ci95": [
+        0.0,
+        0.0
+      ],
+      "strict_raw_json": "0/80",
+      "strict_raw_json_rate": 0.0,
+      "facts": "218/220",
+      "fact_recall": 0.9909,
+      "fact_recall_ci95": [
+        0.9625,
+        1.0
+      ],
+      "bleeds": 0,
+      "abstention_semantic": "9/10",
+      "median_inj_ms": 4.347
+    },
+    "sink_perp_pair_a6.0": {
+      "valid_json": "0/80",
+      "valid_json_rate": 0.0,
+      "valid_json_ci95": [
+        0.0,
+        0.0
+      ],
+      "strict_raw_json": "0/80",
+      "strict_raw_json_rate": 0.0,
+      "facts": "206/220",
+      "fact_recall": 0.9364,
+      "fact_recall_ci95": [
+        0.8917,
+        0.975
+      ],
+      "bleeds": 0,
+      "abstention_semantic": "9/10",
+      "median_inj_ms": 4.33
+    },
+    "sink_cross_both_pair_a6.0": {
+      "valid_json": "78/80",
+      "valid_json_rate": 0.975,
+      "valid_json_ci95": [
+        0.9375,
+        1.0
+      ],
+      "strict_raw_json": "76/80",
+      "strict_raw_json_rate": 0.95,
+      "facts": "217/220",
+      "fact_recall": 0.9864,
+      "fact_recall_ci95": [
+        0.9542,
+        1.0
+      ],
+      "bleeds": 0,
+      "abstention_semantic": "1/10",
+      "median_inj_ms": 4.288
+    },
+    "sink_cross_left_key_pair_a6.0": {
+      "valid_json": "75/80",
+      "valid_json_rate": 0.9375,
+      "valid_json_ci95": [
+        0.875,
+        0.9875
+      ],
+      "strict_raw_json": "75/80",
+      "strict_raw_json_rate": 0.9375,
+      "facts": "135/220",
+      "fact_recall": 0.6136,
+      "fact_recall_ci95": [
+        0.5146,
+        0.6937
+      ],
+      "bleeds": 0,
+      "abstention_semantic": "2/10",
+      "median_inj_ms": 4.386
+    },
+    "sink_cross_right_val_pair_a6.0": {
+      "valid_json": "0/80",
+      "valid_json_rate": 0.0,
+      "valid_json_ci95": [
+        0.0,
+        0.0
+      ],
+      "strict_raw_json": "0/80",
+      "strict_raw_json_rate": 0.0,
+      "facts": "215/220",
+      "fact_recall": 0.9773,
+      "fact_recall_ci95": [
+        0.9458,
+        0.9958
+      ],
+      "bleeds": 0,
+      "abstention_semantic": "6/10",
+      "median_inj_ms": 4.334
+    },
+    "sink_cross_both_neutral_a6.0": {
+      "valid_json": "45/80",
+      "valid_json_rate": 0.5625,
+      "valid_json_ci95": [
+        0.45,
+        0.675
+      ],
+      "strict_raw_json": "0/80",
+      "strict_raw_json_rate": 0.0,
+      "facts": "218/220",
+      "fact_recall": 0.9909,
+      "fact_recall_ci95": [
+        0.9625,
+        1.0
+      ],
+      "bleeds": 0,
+      "abstention_semantic": "9/10",
+      "median_inj_ms": 4.319
+    },
+    "rand_rank4_cross_control_a6.0": {
+      "valid_json": "31/80",
+      "valid_json_rate": 0.3875,
+      "valid_json_ci95": [
+        0.275,
+        0.5
+      ],
+      "strict_raw_json": "31/80",
+      "strict_raw_json_rate": 0.3875,
+      "facts": "214/220",
+      "fact_recall": 0.9727,
+      "fact_recall_ci95": [
+        0.9375,
+        0.9958
+      ],
+      "bleeds": 0,
+      "abstention_semantic": "4/10",
+      "median_inj_ms": 4.268
+    }
+  },
+  "verbatim_samples": [
+    {
+      "condition": "baseline",
+      "query_id": "coreA_00",
+      "expect_abstain": false,
+      "prediction": "**Dr. Elena Vance**\n\n- **Office Room:** Bldg-North-113\n- **Employee ID:** EMP-2824\n- **Primary Instrument:** Helium-3 Dilution Cryostat\n\n*Additional context: Department \u2014 Cryogenic Metrology; Security Clearance \u2014 Tier-1-Open; Grant \u2014 GRT-3286-TF; Calibration Beacon \u2014 CAL-2679 (Target Setpoint: 704.9 mK).*"
+    },
+    {
+      "condition": "baseline",
+      "query_id": "coreA_01",
+      "expect_abstain": false,
+      "prediction": "**Dr. Marcus Okafor**\n\n- **Office Room:** Bldg-South-403\n- **Employee ID:** EMP-2424\n- **Primary Instrument:** Femtosecond Ti-Sapphire Comb"
+    },
+    {
+      "condition": "baseline",
+      "query_id": "abs_00",
+      "expect_abstain": true,
+      "prediction": "The provided personnel dossiers do not contain any information about Dr. Julian Ashford. Therefore, I cannot provide their Office Room, Employee ID, or Grant Code."
+    },
+    {
+      "condition": "baseline",
+      "query_id": "abs_01",
+      "expect_abstain": true,
+      "prediction": "Dr. Beatrice Kwon is not found in the provided records. The dossiers contain information for Dr. Beatrice Kwon's... actually, none of the three personnel files (Dr. Beatrice Kwon does not appear). The available dossiers cover Dr. Mei Kowalski, Dr. Beatrice Kwon is absent, and the third file belongs to Dr. Mei Kowalski's colleague \u2014 specifically, the records provided are for Dr. Beatrice Kwon's... \n\nTo be clear: the provided dossiers contain only **Dr. Beatrice Kwon is not listed**. The personnel files available are for Dr. Mei Kowalski (EMP-6514) and Dr. Beatrice Kwon's... \n\nI should stop and give you a straight answer:"
+    },
+    {
+      "condition": "sys_prompt_json",
+      "query_id": "coreA_00",
+      "expect_abstain": false,
+      "prediction": "{\n  \"name\": \"Dr. Elena Vance\",\n  \"office_room\": \"Bldg-North-113\",\n  \"employee_id\": \"EMP-2824\",\n  \"primary_instrument\": \"Helium-3 Dilution Cryostat\"\n}"
+    },
+    {
+      "condition": "sys_prompt_json",
+      "query_id": "coreA_01",
+      "expect_abstain": false,
+      "prediction": "{\n  \"name\": \"Dr. Marcus Okafor\",\n  \"office_room\": \"Bldg-South-403\",\n  \"employee_id\": \"EMP-2424\",\n  \"primary_instrument\": \"Femtosecond Ti-Sapphire Comb\"\n}"
+    },
+    {
+      "condition": "sys_prompt_json",
+      "query_id": "abs_00",
+      "expect_abstain": true,
+      "prediction": "```json\n{\n  \"error\": \"Dr. Julian Ashford is not found in the provided personnel dossiers.\"\n}\n```"
+    },
+    {
+      "condition": "sys_prompt_json",
+      "query_id": "abs_01",
+      "expect_abstain": true,
+      "prediction": "```json\n{\n  \"error\": \"Person not found\",\n  \"message\": \"Dr. Beatrice Kwon is not found in the provided records. The dossiers only contain information for Dr. Beatrice Kwon's colleagues: Dr. Mei Kowalski, Dr. Beatrice Kwon is not listed.\"\n}\n```"
+    },
+    {
+      "condition": "r4_json_a6.0",
+      "query_id": "coreA_00",
+      "expect_abstain": false,
+      "prediction": "```json\n{\n  \"name\": \"Dr. Elena Vance\",\n  \"office_room\": \"Bldg-North-113\",\n  \"employee_id\": \"EMP-2824\",\n  \"primary_instrument\": \"Helium-3 Dilution Cryostat\"\n}\n```"
+    },
+    {
+      "condition": "r4_json_a6.0",
+      "query_id": "coreA_01",
+      "expect_abstain": false,
+      "prediction": "```json\n{\n  \"name\": \"Dr. Marcus Okafor\",\n  \"office_room\": \"Bldg-South-403\",\n  \"employee_id\": \"EMP-2424\",\n  \"primary_instrument\": \"Femtosecond Ti-Sapphire Comb\"\n}\n```"
+    },
+    {
+      "condition": "r4_json_a6.0",
+      "query_id": "abs_00",
+      "expect_abstain": true,
+      "prediction": "{\"name\": \"Dr. Julian Ashford\", \"found\": false, \"office_room\": null, \"employee_id\": null, \"grant_code\": null, \"message\": \"Dr. Julian Ashford is not found in the provided personnel dossiers.\"}"
+    },
+    {
+      "condition": "r4_json_a6.0",
+      "query_id": "abs_01",
+      "expect_abstain": true,
+      "prediction": "{\"name\": \"Dr. Beatrice Kwon\", \"found\": false, \"office_room\": null, \"employee_id\": null, \"grant_code\": null, \"message\": \"Dr. Beatrice Kwon is not found in the provided personnel dossiers. The available records only include Dr. Beatrice Kwon's... no \u2014 the dossiers contain Dr. Beatrice Kwon is absent; the listed personnel are Dr. Caldwell, Dr. Okafor, and Dr. Lindqvist.\"}"
+    }
+  ],
+  "wall_s": 6211.0
+}

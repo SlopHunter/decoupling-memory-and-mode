@@ -1,0 +1,117 @@
+{
+  "nemotron3_4b_mamba2_bf16": {
+    "model_id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+    "svd_200tok_tail_disjoint": {
+      "long_200tok_antislop_disjoint": {
+        "n_layers": 21,
+        "state_shape": "[96, 80, 128]",
+        "mean_frob": 243.247,
+        "r1": 0.8371,
+        "r2": 0.9583,
+        "r4": 0.9812,
+        "r8": 0.9904,
+        "r16": 0.995,
+        "mean_tokens": 170.1
+      },
+      "long_200tok_null_unmatched_prose": {
+        "n_layers": 21,
+        "state_shape": "[96, 80, 128]",
+        "mean_frob": 74.574,
+        "r1": 0.7947,
+        "r2": 0.9185,
+        "r4": 0.9564,
+        "r8": 0.9769,
+        "r16": 0.9889,
+        "mean_tokens": 146.6
+      },
+      "long_200tok_null_sign_flipped": {
+        "n_layers": 21,
+        "state_shape": "[96, 80, 128]",
+        "mean_frob": 67.393,
+        "r1": 0.7482,
+        "r2": 0.886,
+        "r4": 0.9409,
+        "r8": 0.971,
+        "r16": 0.9867,
+        "mean_tokens": 171.1
+      }
+    }
+  },
+  "qwen35_9b_gdn_bf16": {
+    "model_id": "Qwen/Qwen3.5-9B",
+    "svd_200tok_tail_disjoint": {
+      "long_200tok_antislop_disjoint": {
+        "n_layers": 24,
+        "state_shape": "[32, 128, 128]",
+        "mean_frob": 6.808,
+        "r1": 0.5797,
+        "r2": 0.7485,
+        "r4": 0.8477,
+        "r8": 0.9215,
+        "r16": 0.9685,
+        "mean_tokens": 159.2
+      },
+      "long_200tok_null_unmatched_prose": {
+        "n_layers": 24,
+        "state_shape": "[32, 128, 128]",
+        "mean_frob": 4.364,
+        "r1": 0.5004,
+        "r2": 0.6561,
+        "r4": 0.7747,
+        "r8": 0.873,
+        "r16": 0.9439,
+        "mean_tokens": 141.8
+      },
+      "long_200tok_null_sign_flipped": {
+        "n_layers": 24,
+        "state_shape": "[32, 128, 128]",
+        "mean_frob": 4.138,
+        "r1": 0.4674,
+        "r2": 0.6172,
+        "r4": 0.7418,
+        "r8": 0.8502,
+        "r16": 0.9319,
+        "mean_tokens": 160.4
+      }
+    }
+  },
+  "qwen4_35b_gdn_fp8": {
+    "model_id": "Qwen/Qwen4-35B-A3B-FP8",
+    "svd_200tok_tail_disjoint": {
+      "long_200tok_antislop_disjoint": {
+        "n_layers": 30,
+        "state_shape": "[32, 128, 128]",
+        "mean_frob": 2.972,
+        "r1": 0.4772,
+        "r2": 0.6507,
+        "r4": 0.7613,
+        "r8": 0.8559,
+        "r16": 0.9301,
+        "mean_tokens": 141.2
+      },
+      "long_200tok_null_unmatched_prose": {
+        "n_layers": 30,
+        "state_shape": "[32, 128, 128]",
+        "mean_frob": 2.079,
+        "r1": 0.3886,
+        "r2": 0.5338,
+        "r4": 0.657,
+        "r8": 0.779,
+        "r16": 0.8863,
+        "mean_tokens": 123.8
+      },
+      "long_200tok_null_sign_flipped": {
+        "n_layers": 30,
+        "state_shape": "[32, 128, 128]",
+        "mean_frob": 2.057,
+        "r1": 0.3686,
+        "r2": 0.509,
+        "r4": 0.6369,
+        "r8": 0.7633,
+        "r16": 0.8767,
+        "mean_tokens": 142.4
+      }
+    }
+  },
+  "wall_s": 481.9
+}

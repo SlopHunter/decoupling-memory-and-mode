@@ -1,0 +1,89 @@
+{
+  "total_samples": 100,
+  "cells": {
+    "qwen4_l12_rescue|qa_1@16384": {
+      "n": 25,
+      "mean_score": 0.96,
+      "ci95": [
+        0.88,
+        1.0
+      ],
+      "exact_rate": 0.96,
+      "median_mount_ms": 10642.5,
+      "median_ttft_ms": 164.3,
+      "median_decode_tok_s": 15.26,
+      "max_vram_gb": 55.473,
+      "mean_needle_chunk_recall": null
+    },
+    "qwen4_l12_rescue|qa_2@16384": {
+      "n": 25,
+      "mean_score": 0.76,
+      "ci95": [
+        0.6,
+        0.92
+      ],
+      "exact_rate": 0.76,
+      "median_mount_ms": 11704.8,
+      "median_ttft_ms": 173.9,
+      "median_decode_tok_s": 14.84,
+      "max_vram_gb": 55.563,
+      "mean_needle_chunk_recall": null
+    },
+    "qwen4_stock|qa_1@16384": {
+      "n": 25,
+      "mean_score": 0.96,
+      "ci95": [
+        0.88,
+        1.0
+      ],
+      "exact_rate": 0.96,
+      "median_mount_ms": 10642.5,
+      "median_ttft_ms": 169.6,
+      "median_decode_tok_s": 15.24,
+      "max_vram_gb": 55.473,
+      "mean_needle_chunk_recall": null
+    },
+    "qwen4_stock|qa_2@16384": {
+      "n": 25,
+      "mean_score": 0.72,
+      "ci95": [
+        0.56,
+        0.88
+      ],
+      "exact_rate": 0.72,
+      "median_mount_ms": 11704.8,
+      "median_ttft_ms": 175.6,
+      "median_decode_tok_s": 14.83,
+      "max_vram_gb": 55.563,
+      "mean_needle_chunk_recall": null
+    }
+  },
+  "config": {
+    "suite": "ruler",
+    "backend": "qwen4_stock_multi",
+    "model": "Qwen/Qwen4-35B-A3B-FP8",
+    "embed_model": "Qwen/Qwen3-Embedding-0.6B",
+    "tasks": [
+      "qa_1",
+      "qa_2"
+    ],
+    "nolima_subset": "hard",
+    "lengths": [
+      16384
+    ],
+    "n": 25,
+    "seed": 42,
+    "chunk_tokens": 2048,
+    "max_new_tokens": 64,
+    "effort": "off",
+    "l12_scale": 0.25,
+    "top_windows": 48,
+    "pad_neighbors": 1,
+    "window_tokens": 128,
+    "top_slots": 3,
+    "rag_top_k": 8,
+    "out": "results/paper_bench/qa16k_n25_qwen4_stock_multi",
+    "resume": true,
+    "dry_run": false
+  }
+}

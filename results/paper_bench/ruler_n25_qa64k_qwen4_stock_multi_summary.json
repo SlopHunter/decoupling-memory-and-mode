@@ -1,0 +1,99 @@
+{
+  "total_samples": 100,
+  "cells": {
+    "qwen4_l12_rescue|qa_1@65536": {
+      "n": 25,
+      "mean_score": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "exact_rate": 1.0,
+      "median_mount_ms": 65623.8,
+      "median_ttft_ms": 339.7,
+      "median_decode_tok_s": 9.15,
+      "max_vram_gb": 58.279,
+      "mean_needle_chunk_recall": null,
+      "mean_needle_window_recall": null
+    },
+    "qwen4_l12_rescue|qa_2@65536": {
+      "n": 25,
+      "mean_score": 0.72,
+      "ci95": [
+        0.52,
+        0.88
+      ],
+      "exact_rate": 0.72,
+      "median_mount_ms": 75587.6,
+      "median_ttft_ms": 360.3,
+      "median_decode_tok_s": 8.69,
+      "max_vram_gb": 58.721,
+      "mean_needle_chunk_recall": null,
+      "mean_needle_window_recall": null
+    },
+    "qwen4_stock|qa_1@65536": {
+      "n": 25,
+      "mean_score": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "exact_rate": 1.0,
+      "median_mount_ms": 65623.8,
+      "median_ttft_ms": 302.1,
+      "median_decode_tok_s": 9.12,
+      "max_vram_gb": 58.279,
+      "mean_needle_chunk_recall": null,
+      "mean_needle_window_recall": null
+    },
+    "qwen4_stock|qa_2@65536": {
+      "n": 25,
+      "mean_score": 0.72,
+      "ci95": [
+        0.52,
+        0.88
+      ],
+      "exact_rate": 0.72,
+      "median_mount_ms": 75587.6,
+      "median_ttft_ms": 320.4,
+      "median_decode_tok_s": 8.71,
+      "max_vram_gb": 58.721,
+      "mean_needle_chunk_recall": null,
+      "mean_needle_window_recall": null
+    }
+  },
+  "config": {
+    "suite": "ruler",
+    "backend": "qwen4_stock_multi",
+    "model": "Qwen/Qwen4-35B-A3B-FP8",
+    "embed_model": "Qwen/Qwen3-Embedding-0.6B",
+    "tasks": [
+      "qa_1",
+      "qa_2"
+    ],
+    "nolima_subset": "hard",
+    "lengths": [
+      65536
+    ],
+    "n": 25,
+    "seed": 42,
+    "chunk_tokens": 2048,
+    "max_new_tokens": 64,
+    "effort": "off",
+    "l12_scale": 0.25,
+    "top_windows": 48,
+    "pad_neighbors": 1,
+    "window_tokens": 128,
+    "top_slots": 3,
+    "qsa_modes": [
+      "direct",
+      "paged",
+      "debiased"
+    ],
+    "temp_limit": 82,
+    "rag_top_k": 8,
+    "out": "results/paper_bench/ruler_n25_qa64k_qwen4_stock_multi",
+    "resume": true,
+    "dry_run": false
+  }
+}

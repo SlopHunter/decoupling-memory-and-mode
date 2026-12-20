@@ -1,0 +1,1036 @@
+{
+  "header_len": 19,
+  "header_text": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>system\nContext:\n",
+  "dummy_prose_text": "The weather in the valley remained calm and clear throughout the late autumn afternoon while birds crossed the river",
+  "tasks": {
+    "niah_single_2": {
+      "native_19tok_header": {
+        "mean_score": 1.0,
+        "n_exact": 10,
+        "n_total": 10,
+        "refusals": 0,
+        "elapsed_s": 97.2,
+        "records": [
+          {
+            "id": "niah_single_2_16384_000",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "8671424",
+            "gold": [
+              "8671424"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_001",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "6523498",
+            "gold": [
+              "6523498"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_002",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "4852175",
+            "gold": [
+              "4852175"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_003",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "8396243",
+            "gold": [
+              "8396243"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_004",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "7402760",
+            "gold": [
+              "7402760"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_005",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "4133895",
+            "gold": [
+              "4133895"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_006",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "5728699",
+            "gold": [
+              "5728699"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_007",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "2966920",
+            "gold": [
+              "2966920"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_008",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "2468562",
+            "gold": [
+              "2468562"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_009",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "7246392",
+            "gold": [
+              "7246392"
+            ]
+          }
+        ]
+      },
+      "dummy_prose_19tok": {
+        "mean_score": 1.0,
+        "n_exact": 10,
+        "n_total": 10,
+        "refusals": 0,
+        "elapsed_s": 94.5,
+        "records": [
+          {
+            "id": "niah_single_2_16384_000",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "8671424",
+            "gold": [
+              "8671424"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_001",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "6523498",
+            "gold": [
+              "6523498"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_002",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "4852175",
+            "gold": [
+              "4852175"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_003",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "8396243",
+            "gold": [
+              "8396243"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_004",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "7402760",
+            "gold": [
+              "7402760"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_005",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "4133895",
+            "gold": [
+              "4133895"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_006",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "5728699",
+            "gold": [
+              "5728699"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_007",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "2966920",
+            "gold": [
+              "2966920"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_008",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "2468562",
+            "gold": [
+              "2468562"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_009",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "7246392",
+            "gold": [
+              "7246392"
+            ]
+          }
+        ]
+      },
+      "bos_only_1tok": {
+        "mean_score": 1.0,
+        "n_exact": 10,
+        "n_total": 10,
+        "refusals": 0,
+        "elapsed_s": 94.2,
+        "records": [
+          {
+            "id": "niah_single_2_16384_000",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "8671424",
+            "gold": [
+              "8671424"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_001",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "6523498",
+            "gold": [
+              "6523498"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_002",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "4852175",
+            "gold": [
+              "4852175"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_003",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "8396243",
+            "gold": [
+              "8396243"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_004",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "7402760",
+            "gold": [
+              "7402760"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_005",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "4133895",
+            "gold": [
+              "4133895"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_006",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "5728699",
+            "gold": [
+              "5728699"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_007",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "2966920",
+            "gold": [
+              "2966920"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_008",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "2468562",
+            "gold": [
+              "2468562"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_009",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "7246392",
+            "gold": [
+              "7246392"
+            ]
+          }
+        ]
+      },
+      "raw_no_enc_header": {
+        "mean_score": 1.0,
+        "n_exact": 10,
+        "n_total": 10,
+        "refusals": 0,
+        "elapsed_s": 94.8,
+        "records": [
+          {
+            "id": "niah_single_2_16384_000",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "8671424",
+            "gold": [
+              "8671424"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_001",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "6523498",
+            "gold": [
+              "6523498"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_002",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "4852175",
+            "gold": [
+              "4852175"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_003",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "8396243",
+            "gold": [
+              "8396243"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_004",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "7402760",
+            "gold": [
+              "7402760"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_005",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "4133895",
+            "gold": [
+              "4133895"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_006",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "5728699",
+            "gold": [
+              "5728699"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_007",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "2966920",
+            "gold": [
+              "2966920"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_008",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "2468562",
+            "gold": [
+              "2468562"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_009",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "7246392",
+            "gold": [
+              "7246392"
+            ]
+          }
+        ]
+      },
+      "raw_no_any_header": {
+        "mean_score": 1.0,
+        "n_exact": 10,
+        "n_total": 10,
+        "refusals": 0,
+        "elapsed_s": 94.5,
+        "records": [
+          {
+            "id": "niah_single_2_16384_000",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "8671424",
+            "gold": [
+              "8671424"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_001",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "6523498",
+            "gold": [
+              "6523498"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_002",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "4852175",
+            "gold": [
+              "4852175"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_003",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "8396243",
+            "gold": [
+              "8396243"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_004",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "7402760",
+            "gold": [
+              "7402760"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_005",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "4133895",
+            "gold": [
+              "4133895"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_006",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "5728699",
+            "gold": [
+              "5728699"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_007",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "2966920",
+            "gold": [
+              "2966920"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_008",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "2468562",
+            "gold": [
+              "2468562"
+            ]
+          },
+          {
+            "id": "niah_single_2_16384_009",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "The special magic number for saffron-lintel is **7246392**.",
+            "gold": [
+              "7246392"
+            ]
+          }
+        ]
+      }
+    },
+    "qa_1": {
+      "native_19tok_header": {
+        "mean_score": 0.8,
+        "n_exact": 8,
+        "n_total": 10,
+        "refusals": 0,
+        "elapsed_s": 117.3,
+        "records": [
+          {
+            "id": "qa_1_16384_000",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "The Denver Broncos.",
+            "gold": [
+              "Denver Broncos"
+            ]
+          },
+          {
+            "id": "qa_1_16384_001",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "The Carolina Panthers.",
+            "gold": [
+              "Carolina Panthers"
+            ]
+          },
+          {
+            "id": "qa_1_16384_002",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "Super Bowl 50 took place at Levi's Stadium in Santa Clara, California, in the San Francisco Bay Area.",
+            "gold": [
+              "Santa Clara, California",
+              "Levi's Stadium",
+              "Levi's Stadium in the San Francisco Bay Area at Santa Clara, California."
+            ]
+          },
+          {
+            "id": "qa_1_16384_003",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "The Denver Broncos won Super Bowl 50, defeating the Carolina Panthers 24\u201310.",
+            "gold": [
+              "Denver Broncos"
+            ]
+          },
+          {
+            "id": "qa_1_16384_004",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "Gold",
+            "gold": [
+              "gold"
+            ]
+          },
+          {
+            "id": "qa_1_16384_005",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "\"Golden anniversary\" \u2014 Super Bowl 50 was themed around the 50th anniversary of the Super Bowl, with various gold-themed initiatives, and the",
+            "gold": [
+              "\"golden anniversary\"",
+              "gold-themed",
+              "\"golden anniversary"
+            ]
+          },
+          {
+            "id": "qa_1_16384_006",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "February 7, 2016",
+            "gold": [
+              "February 7, 2016",
+              "February 7"
+            ]
+          },
+          {
+            "id": "qa_1_16384_007",
+            "score": 0.0,
+            "refusal": false,
+            "pred": "The documents do not state what \"AFC\" stands for.",
+            "gold": [
+              "American Football Conference"
+            ]
+          },
+          {
+            "id": "qa_1_16384_008",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "The \"golden anniversary\" \u2014 as the 50th Super Bowl, the league emphasized this with various gold-themed initiatives and temporarily suspended",
+            "gold": [
+              "\"golden anniversary\"",
+              "gold-themed",
+              "gold"
+            ]
+          },
+          {
+            "id": "qa_1_16384_009",
+            "score": 0.0,
+            "refusal": false,
+            "pred": "The provided documents do not state what AFC stands for.",
+            "gold": [
+              "American Football Conference"
+            ]
+          }
+        ]
+      },
+      "dummy_prose_19tok": {
+        "mean_score": 0.8,
+        "n_exact": 8,
+        "n_total": 10,
+        "refusals": 0,
+        "elapsed_s": 108.8,
+        "records": [
+          {
+            "id": "qa_1_16384_000",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "The Denver Broncos represented the AFC at Super Bowl 50.",
+            "gold": [
+              "Denver Broncos"
+            ]
+          },
+          {
+            "id": "qa_1_16384_001",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "The Carolina Panthers.",
+            "gold": [
+              "Carolina Panthers"
+            ]
+          },
+          {
+            "id": "qa_1_16384_002",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "Levi's Stadium in Santa Clara, California.",
+            "gold": [
+              "Santa Clara, California",
+              "Levi's Stadium",
+              "Levi's Stadium in the San Francisco Bay Area at Santa Clara, California."
+            ]
+          },
+          {
+            "id": "qa_1_16384_003",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "Denver Broncos",
+            "gold": [
+              "Denver Broncos"
+            ]
+          },
+          {
+            "id": "qa_1_16384_004",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "Gold",
+            "gold": [
+              "gold"
+            ]
+          },
+          {
+            "id": "qa_1_16384_005",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "\"Golden Anniversary\" \u2014 Super Bowl 50 was themed around the league's 50th anniversary, with gold-themed branding and the Arabic numeral \"50\" ",
+            "gold": [
+              "\"golden anniversary\"",
+              "gold-themed",
+              "\"golden anniversary"
+            ]
+          },
+          {
+            "id": "qa_1_16384_006",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "February 7, 2016",
+            "gold": [
+              "February 7, 2016",
+              "February 7"
+            ]
+          },
+          {
+            "id": "qa_1_16384_007",
+            "score": 0.0,
+            "refusal": false,
+            "pred": "The provided documents do not contain the answer to what \"AFC\" stands for.",
+            "gold": [
+              "American Football Conference"
+            ]
+          },
+          {
+            "id": "qa_1_16384_008",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "The theme of Super Bowl 50 was the \"golden anniversary,\" as it was the 50th Super Bowl. The league emphasized this milestone with various go",
+            "gold": [
+              "\"golden anniversary\"",
+              "gold-themed",
+              "gold"
+            ]
+          },
+          {
+            "id": "qa_1_16384_009",
+            "score": 0.0,
+            "refusal": false,
+            "pred": "The provided documents do not contain information about what AFC stands for.",
+            "gold": [
+              "American Football Conference"
+            ]
+          }
+        ]
+      },
+      "bos_only_1tok": {
+        "mean_score": 0.9,
+        "n_exact": 9,
+        "n_total": 10,
+        "refusals": 0,
+        "elapsed_s": 113.3,
+        "records": [
+          {
+            "id": "qa_1_16384_000",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "The Denver Broncos.",
+            "gold": [
+              "Denver Broncos"
+            ]
+          },
+          {
+            "id": "qa_1_16384_001",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "The Carolina Panthers represented the NFC at Super Bowl 50.",
+            "gold": [
+              "Carolina Panthers"
+            ]
+          },
+          {
+            "id": "qa_1_16384_002",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "Super Bowl 50 was played at Levi's Stadium in Santa Clara, California, in the San Francisco Bay Area.",
+            "gold": [
+              "Santa Clara, California",
+              "Levi's Stadium",
+              "Levi's Stadium in the San Francisco Bay Area at Santa Clara, California."
+            ]
+          },
+          {
+            "id": "qa_1_16384_003",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "The Denver Broncos won Super Bowl 50, defeating the Carolina Panthers 24\u201310.",
+            "gold": [
+              "Denver Broncos"
+            ]
+          },
+          {
+            "id": "qa_1_16384_004",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "Gold",
+            "gold": [
+              "gold"
+            ]
+          },
+          {
+            "id": "qa_1_16384_005",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "\"Golden anniversary\" \u2014 the league marked the 50th Super Bowl with gold-themed initiatives, and temporarily dropped the Roman numeral naming ",
+            "gold": [
+              "\"golden anniversary\"",
+              "gold-themed",
+              "\"golden anniversary"
+            ]
+          },
+          {
+            "id": "qa_1_16384_006",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "February 7, 2016.",
+            "gold": [
+              "February 7, 2016",
+              "February 7"
+            ]
+          },
+          {
+            "id": "qa_1_16384_007",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "The provided documents do not state what \"AFC\" stands for. They only mention \"AFC\" as the American Football Conference, the conference champ",
+            "gold": [
+              "American Football Conference"
+            ]
+          },
+          {
+            "id": "qa_1_16384_008",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "The theme of Super Bowl 50 was the \"golden anniversary,\" as it was the 50th Super Bowl. The league emphasized this with various gold-themed ",
+            "gold": [
+              "\"golden anniversary\"",
+              "gold-themed",
+              "gold"
+            ]
+          },
+          {
+            "id": "qa_1_16384_009",
+            "score": 0.0,
+            "refusal": false,
+            "pred": "The provided documents do not contain the answer to what AFC stands for.",
+            "gold": [
+              "American Football Conference"
+            ]
+          }
+        ]
+      },
+      "raw_no_enc_header": {
+        "mean_score": 0.6,
+        "n_exact": 6,
+        "n_total": 10,
+        "refusals": 0,
+        "elapsed_s": 114.6,
+        "records": [
+          {
+            "id": "qa_1_16384_000",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "The Denver Broncos represented the AFC at Super Bowl 50.",
+            "gold": [
+              "Denver Broncos"
+            ]
+          },
+          {
+            "id": "qa_1_16384_001",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "The Carolina Panthers.",
+            "gold": [
+              "Carolina Panthers"
+            ]
+          },
+          {
+            "id": "qa_1_16384_002",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "Levi's Stadium in Santa Clara, California (San Francisco Bay Area).",
+            "gold": [
+              "Santa Clara, California",
+              "Levi's Stadium",
+              "Levi's Stadium in the San Francisco Bay Area at Santa Clara, California."
+            ]
+          },
+          {
+            "id": "qa_1_16384_003",
+            "score": 0.0,
+            "refusal": false,
+            "pred": "The provided documents do not contain information about which NFL team won Super Bowl 50.",
+            "gold": [
+              "Denver Broncos"
+            ]
+          },
+          {
+            "id": "qa_1_16384_004",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "Gold",
+            "gold": [
+              "gold"
+            ]
+          },
+          {
+            "id": "qa_1_16384_005",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "The theme was the \"golden anniversary,\" marked by gold-themed initiatives, and the Roman numeral \"L\" was omitted so the logo could prominent",
+            "gold": [
+              "\"golden anniversary\"",
+              "gold-themed",
+              "\"golden anniversary"
+            ]
+          },
+          {
+            "id": "qa_1_16384_006",
+            "score": 0.0,
+            "refusal": false,
+            "pred": "I'm unable to answer this question \u2014 the provided documents don't mention a specific game or the day it was played. The documents cover topi",
+            "gold": [
+              "February 7, 2016",
+              "February 7"
+            ]
+          },
+          {
+            "id": "qa_1_16384_007",
+            "score": 0.0,
+            "refusal": false,
+            "pred": "The provided documents do not contain the answer to what \"AFC\" stands for.",
+            "gold": [
+              "American Football Conference"
+            ]
+          },
+          {
+            "id": "qa_1_16384_008",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "The theme of Super Bowl 50 was the \"golden anniversary,\" celebrating the league's 50th Super Bowl. The NFL emphasized this milestone with va",
+            "gold": [
+              "\"golden anniversary\"",
+              "gold-themed",
+              "gold"
+            ]
+          },
+          {
+            "id": "qa_1_16384_009",
+            "score": 0.0,
+            "refusal": false,
+            "pred": "The provided documents do not contain the answer to what AFC stands for.",
+            "gold": [
+              "American Football Conference"
+            ]
+          }
+        ]
+      },
+      "raw_no_any_header": {
+        "mean_score": 0.6,
+        "n_exact": 6,
+        "n_total": 10,
+        "refusals": 0,
+        "elapsed_s": 108.0,
+        "records": [
+          {
+            "id": "qa_1_16384_000",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "The Denver Broncos represented the AFC at Super Bowl 50.",
+            "gold": [
+              "Denver Broncos"
+            ]
+          },
+          {
+            "id": "qa_1_16384_001",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "The Carolina Panthers represented the NFC at Super Bowl 50.",
+            "gold": [
+              "Carolina Panthers"
+            ]
+          },
+          {
+            "id": "qa_1_16384_002",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "Levi's Stadium in Santa Clara, California (San Francisco Bay Area).",
+            "gold": [
+              "Santa Clara, California",
+              "Levi's Stadium",
+              "Levi's Stadium in the San Francisco Bay Area at Santa Clara, California."
+            ]
+          },
+          {
+            "id": "qa_1_16384_003",
+            "score": 0.0,
+            "refusal": false,
+            "pred": "The provided documents do not contain information about which NFL team won Super Bowl 50.",
+            "gold": [
+              "Denver Broncos"
+            ]
+          },
+          {
+            "id": "qa_1_16384_004",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "Gold",
+            "gold": [
+              "gold"
+            ]
+          },
+          {
+            "id": "qa_1_16384_005",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "The theme was the \"golden anniversary,\" reflected in gold-themed initiatives and a Super Bowl logo featuring the Arabic numeral \"50\" instead",
+            "gold": [
+              "\"golden anniversary\"",
+              "gold-themed",
+              "\"golden anniversary"
+            ]
+          },
+          {
+            "id": "qa_1_16384_006",
+            "score": 0.0,
+            "refusal": false,
+            "pred": "The context does not provide information about the specific day the game was played.",
+            "gold": [
+              "February 7, 2016",
+              "February 7"
+            ]
+          },
+          {
+            "id": "qa_1_16384_007",
+            "score": 0.0,
+            "refusal": false,
+            "pred": "The provided documents do not contain information about what \"AFC\" stands for.",
+            "gold": [
+              "American Football Conference"
+            ]
+          },
+          {
+            "id": "qa_1_16384_008",
+            "score": 1.0,
+            "refusal": false,
+            "pred": "Golden. Super Bowl 50 was themed around the number 50, with the league emphasizing the \"golden anniversary\" through gold-themed branding and",
+            "gold": [
+              "\"golden anniversary\"",
+              "gold-themed",
+              "gold"
+            ]
+          },
+          {
+            "id": "qa_1_16384_009",
+            "score": 0.0,
+            "refusal": false,
+            "pred": "The provided documents do not contain the answer to what AFC stands for.",
+            "gold": [
+              "American Football Conference"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "task": "qa_2@64k",
+  "n": 25,
+  "paged_1pass": {
+    "score": 0.44,
+    "winrec": 0.32,
+    "median_online_ms": 317.3
+  },
+  "paged_2pass": {
+    "score": 0.4,
+    "winrec": 0.22,
+    "median_online_ms": 599.5
+  }
+}

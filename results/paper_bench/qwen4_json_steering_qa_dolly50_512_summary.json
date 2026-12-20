@@ -1,0 +1,57 @@
+{
+  "model_id": "Qwen/Qwen4-35B-A3B-FP8",
+  "dataset": "databricks/databricks-dolly-15k (open_qa, 0 format tokens, identical seed=42)",
+  "n_prompts": 50,
+  "seed": 42,
+  "max_new_tokens": 512,
+  "selected_alpha": 6.0,
+  "qa_delta_mean_frob": 2.1854,
+  "rank4_energy_kept": 0.8026,
+  "conditions": {
+    "sys_prompt_512": {
+      "n": 50,
+      "strict_json_rate": 0.32,
+      "strict_json_ci95": [
+        0.18,
+        0.46
+      ],
+      "fenced_json_rate": 0.48,
+      "fenced_json_ci95": [
+        0.34,
+        0.62
+      ],
+      "fenced_dict_rate": 0.48,
+      "starts_json_rate": 0.6
+    },
+    "deltaS_qa_full_a6": {
+      "n": 50,
+      "strict_json_rate": 0.2,
+      "strict_json_ci95": [
+        0.1,
+        0.32
+      ],
+      "fenced_json_rate": 0.2,
+      "fenced_json_ci95": [
+        0.1,
+        0.32
+      ],
+      "fenced_dict_rate": 0.2,
+      "starts_json_rate": 0.34
+    },
+    "deltaS_qa_rank4_norm_a6": {
+      "n": 50,
+      "strict_json_rate": 0.14,
+      "strict_json_ci95": [
+        0.06,
+        0.24
+      ],
+      "fenced_json_rate": 0.14,
+      "fenced_json_ci95": [
+        0.06,
+        0.24
+      ],
+      "fenced_dict_rate": 0.14,
+      "starts_json_rate": 0.3
+    }
+  }
+}

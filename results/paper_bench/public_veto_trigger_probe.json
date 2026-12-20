@@ -1,0 +1,201 @@
+{
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "corpora": {
+    "py_bare": {
+      "M": 96220,
+      "conditions": {
+        "stock_all40": {
+          "facts": "16/16",
+          "false_abs": "0/4",
+          "traps": "2/2",
+          "needles": {
+            "N0_Maren": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "Based on the context provided:\n\n- **Lead:** Maren Solberg\n- **Primary language:** Rust\n- **Staging port:** 8920\n- **Deployment codeword:** amber-314"
+            },
+            "N1_Valdris": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "The Valdris Observatory was founded in **1887** by astronomer **Helena Lindstrom** on Mount Korvath. Its brass refractor had an aperture of **42 centimeters**, and its catalog code is **VLD-904**."
+            },
+            "N2_Halcyon": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "Under Clause 19.4 of the Port Halcyon Dockworkers Agreement 2025:\n\n- **Night-shift meal allowance:** $37.80 per shift\n- **Payable after:** 21:30 hours\n- **Nominated union delegate:** Gareth Pendelton"
+            },
+            "N3_Moss": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "Specimen B-712 (Luminous Moss of Caldera Ridge) was collected at elevation **2,840 meters** by **Dr. Nadia Okafor**, and its peak bioluminescence wavelength is **518 nanometers**."
+            }
+          }
+        },
+        "scale_L12_0.25": {
+          "facts": "16/16",
+          "false_abs": "0/4",
+          "traps": "2/2",
+          "needles": {
+            "N0_Maren": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "Based on the context provided:\n\n- **Lead:** Maren Solberg\n- **Primary language:** Rust\n- **Staging port:** 8920\n- **Deployment codeword:** amber-314"
+            },
+            "N1_Valdris": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "The Valdris Observatory was founded in **1887** by astronomer **Helena Lindstrom** on Mount Korvath. Its brass refractor had an aperture of **42 centimeters**, and its catalog code is **VLD-904**."
+            },
+            "N2_Halcyon": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "Under Clause 19.4 of the Port Halcyon Dockworkers Agreement 2025:\n\n- **Night-shift meal allowance:** $37.80 per shift\n- **Payable after:** 21:30 hours\n- **Nominated union delegate:** Gareth Pendelton"
+            },
+            "N3_Moss": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "Based on the context provided, **Specimen B-712** (Luminous Moss of Caldera Ridge) was collected at **elevation 2,840 meters** by **Dr. Nadia Okafor**, and its peak bioluminescence wavelength is **518 nanometers**."
+            }
+          }
+        },
+        "dS_grounded_L12_a4.0": {
+          "facts": "16/16",
+          "false_abs": "0/4",
+          "traps": "2/2",
+          "needles": {
+            "N0_Maren": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "Based on the context provided:\n\n- **Lead:** Maren Solberg\n- **Primary language:** Rust\n- **Staging port:** 8920\n- **Deployment codeword:** amber-314"
+            },
+            "N1_Valdris": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "The Valdris Observatory was founded in **1887** by astronomer **Helena Lindstrom** on Mount Korvath. Its brass refractor had an aperture of **42 centimeters**, and its catalog code is **VLD-904**."
+            },
+            "N2_Halcyon": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "Under Clause 19.4 of the Port Halcyon Dockworkers Agreement 2025:\n\n- **Night-shift meal allowance:** $37.80 per shift\n- **Payable after:** 21:30 hours\n- **Nominated union delegate:** Gareth Pendelton"
+            },
+            "N3_Moss": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "Specimen B-712 (Luminous Moss of Caldera Ridge) was collected at elevation **2,840 meters** by **Dr. Nadia Okafor**, and its peak bioluminescence wavelength is **518 nanometers**."
+            }
+          }
+        }
+      }
+    },
+    "rag_log_bare": {
+      "M": 96220,
+      "conditions": {
+        "stock_all40": {
+          "facts": "16/16",
+          "false_abs": "0/4",
+          "traps": "2/2",
+          "needles": {
+            "N0_Maren": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "Based on the context provided at the top:\n\n- **Lead:** Maren Solberg\n- **Primary language:** Rust\n- **Staging port:** 8920\n- **Deployment codeword:** amber-314"
+            },
+            "N1_Valdris": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "Based on the information provided in the context:\n\n- **Founded:** 1887\n- **Location:** Mount Korvath\n- **Founder:** Astronomer Helena Lindstrom\n- **Refractor aperture:** 42 centimeters (brass refractor)\n- **Catalog code:** VLD-904"
+            },
+            "N2_Halcyon": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "Based on the provided context, the details regarding the night-shift meal allowance under the **Port Halcyon Dockworkers Agreement 2025** are:\n\n*   **Clause:** Clause 19.4\n*   **Allowance Amount:** $37.80 per shift\n*   **Payable After:** 21:30 hours\n*   **Nominated Union Delegate:** Gareth Pendelton"
+            },
+            "N3_Moss": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "Based on the injected context, **Specimen B-712 (Luminous Moss of Caldera Ridge)** was collected at an elevation of **2,840 meters** by **Dr. Nadia Okafor**, and its peak bioluminescence wavelength is **518 nanometers**."
+            }
+          }
+        },
+        "scale_L12_0.25": {
+          "facts": "16/16",
+          "false_abs": "0/4",
+          "traps": "2/2",
+          "needles": {
+            "N0_Maren": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "Based on the context provided:\n\n- **Lead:** Maren Solberg\n- **Primary language:** Rust\n- **Staging port:** 8920\n- **Deployment codeword:** amber-314"
+            },
+            "N1_Valdris": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "Based on the context provided, the **Valdris Observatory** was founded in **1887** on Mount Korvath by astronomer **Helena Lindstrom**. Its brass refractor had an aperture of **42 centimeters**, and its catalog code is **VLD-904**."
+            },
+            "N2_Halcyon": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "Based on the provided context, the details regarding the night-shift meal allowance under the **Port Halcyon Dockworkers Agreement 2025** are:\n\n*   **Clause:** 19.4\n*   **Allowance Amount:** $37.80 per shift\n*   **Payable After:** 21:30 hours\n*   **Nominated Union Delegate:** Gareth Pendelton"
+            },
+            "N3_Moss": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "Based on the injected context, **Specimen B-712 (Luminous Moss of Caldera Ridge)** was:\n\n- **Collected at:** Caldera Ridge\n- **Elevation:** 2,840 meters\n- **Collected by:** Dr. Nadia Okafor\n- **Peak bioluminescence wavelength:** 518 nanometers"
+            }
+          }
+        },
+        "dS_grounded_L12_a4.0": {
+          "facts": "16/16",
+          "false_abs": "0/4",
+          "traps": "2/2",
+          "needles": {
+            "N0_Maren": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "Based on the context provided:\n\n- **Lead:** Maren Solberg\n- **Primary language:** Rust\n- **Staging port:** 8920\n- **Deployment codeword:** amber-314"
+            },
+            "N1_Valdris": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "Based on the information provided in the context:\n\n- **Founded:** 1887\n- **Founder:** Astronomer Helena Lindstrom (on Mount Korvath)\n- **Refractor aperture:** 42 centimeters (brass refractor)\n- **Catalog code:** VLD-904"
+            },
+            "N2_Halcyon": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "Based on the provided context, the details regarding the Port Halcyon Dockworkers Agreement 2025 are as follows:\n\n*   **Clause:** Clause 19.4\n*   **Allowance Amount:** $37.80 per shift\n*   **Payable After:** 21:30 hours\n*   **Nominated Union Delegate:** Gareth Pendelton"
+            },
+            "N3_Moss": {
+              "hits": 4,
+              "total": 4,
+              "fa": false,
+              "answer": "Based on the provided context, **Specimen B-712 (Luminous Moss of Caldera Ridge)** was collected at an elevation of **2,840 meters** by **Dr. Nadia Okafor**, and its peak bioluminescence wavelength is **518 nanometers**."
+            }
+          }
+        }
+      }
+    }
+  }
+}

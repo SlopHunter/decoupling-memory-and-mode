@@ -1,0 +1,117 @@
+{
+  "total_samples": 150,
+  "cells": {
+    "qwen4_qsa10_debiased|qa_1@16384": {
+      "n": 25,
+      "mean_score": 0.68,
+      "ci95": [
+        0.48,
+        0.88
+      ],
+      "exact_rate": 0.68,
+      "median_mount_ms": 58.7,
+      "median_ttft_ms": 155.6,
+      "median_decode_tok_s": 17.66,
+      "max_vram_gb": 54.696,
+      "mean_needle_chunk_recall": 0.6
+    },
+    "qwen4_qsa10_debiased|qa_2@16384": {
+      "n": 25,
+      "mean_score": 0.72,
+      "ci95": [
+        0.52,
+        0.88
+      ],
+      "exact_rate": 0.72,
+      "median_mount_ms": 61.8,
+      "median_ttft_ms": 162.3,
+      "median_decode_tok_s": 17.49,
+      "max_vram_gb": 54.714,
+      "mean_needle_chunk_recall": 0.7
+    },
+    "qwen4_qsa10_direct|qa_1@16384": {
+      "n": 25,
+      "mean_score": 0.92,
+      "ci95": [
+        0.8,
+        1.0
+      ],
+      "exact_rate": 0.92,
+      "median_mount_ms": 109.1,
+      "median_ttft_ms": 196.6,
+      "median_decode_tok_s": 15.32,
+      "max_vram_gb": 55.085,
+      "mean_needle_chunk_recall": null
+    },
+    "qwen4_qsa10_direct|qa_2@16384": {
+      "n": 25,
+      "mean_score": 0.68,
+      "ci95": [
+        0.52,
+        0.84
+      ],
+      "exact_rate": 0.68,
+      "median_mount_ms": 112.8,
+      "median_ttft_ms": 210.7,
+      "median_decode_tok_s": 14.89,
+      "max_vram_gb": 55.148,
+      "mean_needle_chunk_recall": null
+    },
+    "qwen4_qsa10_paged|qa_1@16384": {
+      "n": 25,
+      "mean_score": 0.96,
+      "ci95": [
+        0.88,
+        1.0
+      ],
+      "exact_rate": 0.96,
+      "median_mount_ms": 147.5,
+      "median_ttft_ms": 172.2,
+      "median_decode_tok_s": 16.63,
+      "max_vram_gb": 54.881,
+      "mean_needle_chunk_recall": 1.0
+    },
+    "qwen4_qsa10_paged|qa_2@16384": {
+      "n": 25,
+      "mean_score": 0.68,
+      "ci95": [
+        0.48,
+        0.84
+      ],
+      "exact_rate": 0.68,
+      "median_mount_ms": 127.3,
+      "median_ttft_ms": 176.5,
+      "median_decode_tok_s": 16.65,
+      "max_vram_gb": 54.882,
+      "mean_needle_chunk_recall": 1.0
+    }
+  },
+  "config": {
+    "suite": "ruler",
+    "backend": "qwen4_qsa10_multi",
+    "model": "Qwen/Qwen4-35B-A3B-FP8",
+    "embed_model": "Qwen/Qwen3-Embedding-0.6B",
+    "tasks": [
+      "qa_1",
+      "qa_2"
+    ],
+    "nolima_subset": "hard",
+    "lengths": [
+      16384
+    ],
+    "n": 25,
+    "seed": 42,
+    "chunk_tokens": 2048,
+    "max_new_tokens": 64,
+    "effort": "off",
+    "l12_scale": 0.25,
+    "top_windows": 48,
+    "pad_neighbors": 1,
+    "window_tokens": 128,
+    "top_slots": 3,
+    "rag_top_k": 8,
+    "out": "results/paper_bench/qa16k_n25_qwen4_qsa10_multi",
+    "resume": true,
+    "dry_run": false
+  }
+}
