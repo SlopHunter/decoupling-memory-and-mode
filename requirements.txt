@@ -10,3 +10,4 @@ safetensors
 sentencepiece
 protobuf
 einops
+rich

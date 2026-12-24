@@ -37,9 +37,24 @@ Sparse-indexed hybrid attention–recurrence LLMs (`Qwen4-35B-A3B`, with BF16 cr
 
 ---
 
+## Interactive Demo
+
+[demo.py](demo.py) provides an interactive CLI for testing QSA-10 paged banks (`dossiers`, `200k`, `2m`, or your own `.txt`/`.md` files) and hot-swapping 1.97 MB `Rank-4` $\Delta S$ steering cartridges (`json`, `bard`, `noir`, `dry`, `antislop`, `grounded`, plus linear blends like `/steer bard:3.5+antislop:2.0`):
+
+```bash
+python demo.py --preset dossiers   # Quick start (~15s first-time encode, cached in .demo_cache/)
+python demo.py --preset 200k       # 200k WikiText-103 bank + 6 dossiers (~3 min one-time encode)
+python demo.py --preset 2m         # 2.0M WikiText-103 bank (~22 min one-time encode)
+python demo.py --load ./my_docs    # Encode your own text/markdown folder (--minibatch for templated files)
+python demo.py --race 200k         # Side-by-side QSA-10 vs. Stock sequential measurement + 1x replay
+```
+
+---
+
 ## Repository Map
 
 ```text
+demo.py                                   # Interactive CLI & side-by-side race demo
 paper/
   main.pdf                                # Compiled paper (14 pp. main + 4 pp. refs + 4 pp. appendix)
   main.tex / appendix.tex / references.bib

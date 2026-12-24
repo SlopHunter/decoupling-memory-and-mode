@@ -17,3 +17,4 @@ paper/*.lof
 paper/*.lot
 
 results/paper_bench_repro/
+.demo_cache/
